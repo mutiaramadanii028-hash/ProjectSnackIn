@@ -11,10 +11,10 @@ const CATEGORY_ITEMS = [
     emoji: '🍟'
   },
   {
-    id: 'keripik-kaca',
-    name: 'Keripik Kaca',
-    image: '/krp.full.jpeg',
-    emoji: '🥓'
+    id: 'makaroni-pedas',
+    name: 'Makaroni Pedas',
+    image: '/mp.full.jpg',
+    emoji: '🌶️'
   },
   {
     id: 'sosis-goreng',
@@ -23,10 +23,16 @@ const CATEGORY_ITEMS = [
     emoji: '🌭'
   },
   {
-    id: 'makaroni-pedas',
-    name: 'Makaroni Pedas',
-    image: '/mp.full.jpg',
-    emoji: '🌶️'
+    id: 'paket-bundling',
+    name: 'Paket Hemat',
+    image: '/ak_hematkos 75.png',
+    emoji: '📦'
+  },
+  {
+    id: 'keripik-kaca',
+    name: 'Keripik Kaca',
+    image: '/krp.full.jpeg',
+    emoji: '🥓'
   },
   {
     id: 'camilan-lain',

@@ -75,7 +75,7 @@ const Navbar = () => {
             <SnakLogo size="md" />
           </Link>
 
-          {/* Navigation Menu Tengah */}
+          {/* Navigation Menu Tengah (Desktop) */}
           <nav className="header-nav-center">
             {/* Beranda */}
             <Link
@@ -86,7 +86,12 @@ const Navbar = () => {
             </Link>
 
             {/* Dropdown Produk */}
-            <div className="nav-dropdown-wrap" ref={productMenuRef}>
+            <div 
+              className="nav-dropdown-wrap" 
+              ref={productMenuRef}
+              onMouseEnter={() => setIsProductOpen(true)}
+              onMouseLeave={() => setIsProductOpen(false)}
+            >
               <button
                 type="button"
                 className={`nav-menu-btn ${isProductOpen || location.pathname.startsWith('/katalog') ? 'active-text' : ''}`}
@@ -100,6 +105,56 @@ const Navbar = () => {
               {isProductOpen && (
                 <div className="nav-dropdown-card">
                   <Link
+                    to="/katalog?kategori=basreng"
+                    className="dropdown-card-item"
+                    onClick={() => setIsProductOpen(false)}
+                  >
+                    <span className="cat-drop-emoji">🍟</span>
+                    <div>
+                      <div className="dropdown-item-title">Basreng (Bakso Goreng)</div>
+                      <div className="dropdown-item-sub">Pedas Daun Jeruk, Original, Balado (75g & 150g)</div>
+                    </div>
+                  </Link>
+
+                  <Link
+                    to="/katalog?kategori=makaroni-pedas"
+                    className="dropdown-card-item"
+                    onClick={() => setIsProductOpen(false)}
+                  >
+                    <span className="cat-drop-emoji">🌶️</span>
+                    <div>
+                      <div className="dropdown-item-title">Makaroni Pedas</div>
+                      <div className="dropdown-item-sub">Pedas Daun Jeruk, Original, Balado (75g & 150g)</div>
+                    </div>
+                  </Link>
+
+                  <Link
+                    to="/katalog?kategori=sosis-goreng"
+                    className="dropdown-card-item"
+                    onClick={() => setIsProductOpen(false)}
+                  >
+                    <span className="cat-drop-emoji">🌭</span>
+                    <div>
+                      <div className="dropdown-item-title">Sosis Goreng (Sosreng)</div>
+                      <div className="dropdown-item-sub">Original, Pedas Daun Jeruk, Balado (75g & 150g)</div>
+                    </div>
+                  </Link>
+
+                  <Link
+                    to="/katalog?kategori=paket-bundling"
+                    className="dropdown-card-item"
+                    onClick={() => setIsProductOpen(false)}
+                  >
+                    <span className="cat-drop-emoji">📦</span>
+                    <div>
+                      <div className="dropdown-item-title">Paket Hemat Camilan</div>
+                      <div className="dropdown-item-sub">Paket 2 Pouch & 3 Pouch 150g Murah</div>
+                    </div>
+                  </Link>
+
+                  <div style={{ height: '1px', background: 'var(--snak-cream-border)', margin: '4px 0' }} />
+
+                  <Link
                     to="/katalog"
                     className="dropdown-card-item"
                     onClick={() => setIsProductOpen(false)}
@@ -107,7 +162,7 @@ const Navbar = () => {
                     <Sparkles size={16} color="var(--snak-brick)" />
                     <div>
                       <div className="dropdown-item-title">Semua Katalog Camilan</div>
-                      <div className="dropdown-item-sub">Lihat semua camilan kiloan</div>
+                      <div className="dropdown-item-sub">Lihat seluruh produk & varian Snack.in</div>
                     </div>
                   </Link>
                 </div>
@@ -115,7 +170,12 @@ const Navbar = () => {
             </div>
 
             {/* Dropdown Kategori */}
-            <div className="nav-dropdown-wrap" ref={categoryMenuRef}>
+            <div 
+              className="nav-dropdown-wrap" 
+              ref={categoryMenuRef}
+              onMouseEnter={() => setIsCategoryOpen(true)}
+              onMouseLeave={() => setIsCategoryOpen(false)}
+            >
               <button
                 type="button"
                 className={`nav-menu-btn ${isCategoryOpen ? 'active-text' : ''}`}
@@ -152,16 +212,6 @@ const Navbar = () => {
               className={`nav-menu-pill ${location.pathname.startsWith('/pesanan') ? 'active' : ''}`}
             >
               Pesanan
-            </Link>
-
-            {/* Menu Admin Terintegrasi */}
-            <Link
-              to="/admin"
-              className={`nav-menu-pill nav-admin-pill ${location.pathname.startsWith('/admin') ? 'active' : ''}`}
-              title="Masuk ke Panel Pengelolaan Admin"
-            >
-              <ShieldCheck size={15} />
-              <span>Admin</span>
             </Link>
           </nav>
 
@@ -203,6 +253,55 @@ const Navbar = () => {
               )}
             </Link>
           </div>
+        </div>
+      </div>
+
+      {/* Sub-bar Navigasi Menu Responsif (Tampil di Layar HP & Tablet agar Menu Selalu Terlihat di Deploy) */}
+      <div className="header-mobile-nav">
+        <div className="container header-mobile-nav-inner">
+          <Link
+            to="/"
+            className={`mobile-nav-pill ${location.pathname === '/' ? 'active' : ''}`}
+          >
+            Beranda
+          </Link>
+          <Link
+            to="/katalog"
+            className={`mobile-nav-pill ${location.pathname.startsWith('/katalog') ? 'active' : ''}`}
+          >
+            Produk
+          </Link>
+          <div className="mobile-nav-cat-dropdown">
+            <button
+              type="button"
+              className={`mobile-nav-pill ${isCategoryOpen ? 'active' : ''}`}
+              onClick={() => setIsCategoryOpen(!isCategoryOpen)}
+            >
+              <span>Kategori</span>
+              <ChevronDown size={12} className={isCategoryOpen ? 'rotate' : ''} />
+            </button>
+            {isCategoryOpen && (
+              <div className="mobile-dropdown-card">
+                {CATEGORIES.map((cat) => (
+                  <Link
+                    key={cat.id}
+                    to={cat.id === 'semua' ? '/katalog' : `/katalog?kategori=${cat.id}`}
+                    className="mobile-dropdown-item"
+                    onClick={() => setIsCategoryOpen(false)}
+                  >
+                    <span>{cat.emoji}</span>
+                    <span>{cat.name}</span>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+          <Link
+            to="/pesanan"
+            className={`mobile-nav-pill ${location.pathname.startsWith('/pesanan') ? 'active' : ''}`}
+          >
+            Pesanan
+          </Link>
         </div>
       </div>
     </header>

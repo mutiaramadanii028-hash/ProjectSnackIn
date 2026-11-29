@@ -62,8 +62,10 @@ function AppLayout() {
 }
 
 function App() {
+  const routerBase = import.meta.env.BASE_URL || '/';
+
   return (
-    <Router>
+    <Router basename={routerBase}>
       <ToastProvider>
         <AuthProvider>
           <CartProvider>
