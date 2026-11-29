@@ -1,0 +1,229 @@
+﻿/* Profile Page Styling - Snack.in */
+.profile-page-wrap {
+  padding: 30px 0 60px;
+}
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* Profile Sidebar */
+.profile-sidebar-card {
+  background: #FFFFFF;
+  border-radius: var(--snak-radius-sm);
+  border: 1px solid #ECECEC;
+  padding: 20px;
+  box-shadow: var(--snak-shadow-xs);
+}
+
+.profile-user-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #F0F0F0;
+  margin-bottom: 16px;
+}
+
+.profile-avatar-lg {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--snak-orange-soft);
+}
+
+.profile-user-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--snak-text-dark);
+}
+
+.profile-user-status {
+  font-size: 0.76rem;
+  color: var(--snak-orange);
+  font-weight: 600;
+}
+
+.profile-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.profile-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--snak-radius-xs);
+  background: none;
+  border: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--snak-text-body);
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: all 0.2s;
+}
+
+.profile-nav-btn:hover {
+  background: var(--snak-orange-light);
+  color: var(--snak-orange);
+}
+
+.profile-nav-btn.active {
+  background: var(--snak-orange);
+  color: #FFFFFF;
+}
+
+.profile-nav-btn.logout {
+  color: var(--snak-red);
+  margin-top: 12px;
+  border-top: 1px solid #F0F0F0;
+  border-radius: 0;
+  padding-top: 14px;
+}
+
+.profile-nav-btn.logout:hover {
+  background: #FFEBEE;
+}
+
+/* Profile Main Content Box */
+.profile-main-card {
+  background: #FFFFFF;
+  border-radius: var(--snak-radius-sm);
+  border: 1px solid #ECECEC;
+  padding: 24px;
+  box-shadow: var(--snak-shadow-xs);
+}
+
+.profile-tab-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--snak-text-dark);
+  margin-bottom: 4px;
+}
+
+.profile-tab-desc {
+  font-size: 0.84rem;
+  color: var(--snak-text-muted);
+  padding-bottom: 16px;
+  border-bottom: 1px solid #F0F0F0;
+  margin-bottom: 24px;
+}
+
+/* Form Biodata */
+.profile-form-grid {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  row-gap: 18px;
+  column-gap: 20px;
+  align-items: center;
+  max-width: 650px;
+}
+
+.profile-field-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--snak-text-muted);
+}
+
+/* Address List */
+.address-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.address-item-card {
+  border: 1px solid #E5E5E5;
+  border-radius: var(--snak-radius-sm);
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  transition: border-color 0.2s;
+}
+
+.address-item-card.default {
+  border-color: var(--snak-orange);
+  background: #FFFDFB;
+}
+
+.address-badge-default {
+  background: var(--snak-orange-light);
+  color: var(--snak-orange);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--snak-orange);
+}
+
+/* Orders History List */
+.order-history-card {
+  border: 1px solid #EBEBEB;
+  border-radius: var(--snak-radius-sm);
+  padding: 18px;
+  margin-bottom: 16px;
+  background: #FFFFFF;
+}
+
+.order-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #F0F0F0;
+  margin-bottom: 14px;
+}
+
+.order-badge-status {
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.order-badge-status.success {
+  background: #E8F5E9;
+  color: #2E7D32;
+}
+
+.order-badge-status.warning {
+  background: #FFF8E1;
+  color: #F57F17;
+}
+
+.order-item-mini {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.order-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px dashed #E5E5E5;
+  margin-top: 12px;
+}
+
+@media (max-width: 860px) {
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-form-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+

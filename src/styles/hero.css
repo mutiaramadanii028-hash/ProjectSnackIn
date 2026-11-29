@@ -1,0 +1,444 @@
+/* ===================================================================
+   Hero Section Styling — Bersih, Modern, Ceria Sesuai Logo Asli
+   Identitas: Latar Krem & Putih Bersih, Aksen Merah Cabai & Oranye
+   =================================================================== */
+
+.snak-hero-clean-section {
+  position: relative;
+  background-color: #FAF4EB;
+  background-image: url('/snak-main-bg.png');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  padding: 48px 0 58px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(239, 228, 214, 0.8);
+}
+
+.hero-clean-container {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: center;
+  gap: 40px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Kolom Kiri */
+.hero-clean-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hero-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #FFFFFF;
+  border: 1px solid var(--snak-yellow-border);
+  padding: 6px 16px;
+  border-radius: var(--snak-radius-full);
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(32, 20, 13, 0.04);
+}
+
+.hero-badge-flame {
+  font-size: 1rem;
+}
+
+.hero-badge-text {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--snak-orange-dark);
+}
+
+.hero-title-group {
+  margin-bottom: 14px;
+}
+
+.hero-heading-top {
+  font-size: 3.2rem;
+  font-weight: 900;
+  color: var(--snak-text-dark);
+  line-height: 1.05;
+  letter-spacing: -1px;
+}
+
+.hero-heading-main {
+  font-size: 3.8rem;
+  font-weight: 900;
+  color: var(--snak-red);
+  line-height: 1.05;
+  letter-spacing: -1px;
+  margin-top: 2px;
+}
+
+.hero-body-text {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--snak-text-body);
+  margin-bottom: 28px;
+  line-height: 1.6;
+  max-width: 480px;
+}
+
+.hero-body-text strong {
+  color: var(--snak-red);
+  font-weight: 800;
+}
+
+/* Tombol Aksi */
+.hero-cta-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.btn-hero-primary {
+  background: var(--snak-red);
+  color: #FFFFFF;
+  padding: 13px 26px;
+  border-radius: var(--snak-radius-full);
+  font-weight: 800;
+  font-size: 0.94rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 16px rgba(211, 47, 47, 0.28);
+  transition: all 0.25s ease;
+}
+
+.btn-hero-primary:hover {
+  background: var(--snak-red-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(211, 47, 47, 0.38);
+}
+
+.btn-hero-wa {
+  background: #FFFFFF;
+  color: var(--snak-text-dark);
+  border: 1.5px solid var(--snak-cream-border);
+  padding: 12px 24px;
+  border-radius: var(--snak-radius-full);
+  font-weight: 700;
+  font-size: 0.94rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 2px 8px rgba(32, 20, 13, 0.04);
+  transition: all 0.25s ease;
+}
+
+.btn-hero-wa:hover {
+  border-color: var(--snak-wa);
+  background: var(--snak-wa-light);
+  transform: translateY(-2px);
+}
+
+/* 3 Pilar Kepercayaan */
+.hero-trust-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.trust-card-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #FFFFFF;
+  border: 1px solid var(--snak-cream-border);
+  padding: 8px 14px;
+  border-radius: var(--snak-radius-full);
+  box-shadow: 0 2px 6px rgba(32, 20, 13, 0.03);
+}
+
+.trust-icon-pill {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trust-icon-pill.icon-red {
+  background: var(--snak-red-light);
+}
+
+.trust-icon-pill.icon-orange {
+  background: var(--snak-orange-light);
+}
+
+.trust-icon-pill.icon-yellow {
+  background: var(--snak-yellow-light);
+}
+
+.trust-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.trust-info strong {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--snak-text-dark);
+}
+
+.trust-info span {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--snak-text-muted);
+}
+
+/* Kolom Kanan: Showcase Box */
+.hero-clean-right {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-warm-glow {
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(255, 184, 0, 0.16) 0%, rgba(255, 122, 0, 0.08) 50%, transparent 70%);
+  filter: blur(24px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-showcase-box {
+  position: relative;
+  width: 100%;
+  max-width: 490px;
+  height: 400px;
+  z-index: 2;
+}
+
+/* Pouch Cards */
+.hero-pouch-card {
+  position: absolute;
+  width: 185px;
+  height: 275px;
+  background: #FFFFFF;
+  border-radius: var(--snak-radius-md);
+  border: 2px solid var(--snak-cream-border);
+  box-shadow: 0 10px 28px rgba(32, 20, 13, 0.1);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+}
+
+.pouch-front {
+  top: 15px;
+  left: 55px;
+  transform: rotate(-3deg);
+  z-index: 2;
+}
+
+.pouch-front:hover {
+  transform: rotate(-1deg) scale(1.02);
+}
+
+.pouch-back {
+  top: 5px;
+  right: 45px;
+  transform: rotate(4deg);
+  z-index: 1;
+}
+
+.pouch-back:hover {
+  transform: rotate(2deg) scale(1.02);
+}
+
+.pouch-top-tag {
+  text-align: center;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--snak-cream-soft);
+}
+
+.pouch-brand-tag {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: var(--snak-red);
+}
+
+.pouch-flavor-tag {
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: var(--snak-orange);
+  letter-spacing: 0.4px;
+}
+
+.pouch-photo {
+  width: 100%;
+  flex: 1;
+  object-fit: cover;
+  border-radius: 8px;
+  margin: 6px 0;
+}
+
+.pouch-footer-tag {
+  background: var(--snak-cream-soft);
+  color: var(--snak-text-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 4px;
+  border-radius: var(--snak-radius-full);
+}
+
+/* Mangkok Camilan di Depan */
+.hero-bowl-card {
+  position: absolute;
+  bottom: 0px;
+  left: 95px;
+  width: 250px;
+  height: 175px;
+  z-index: 4;
+  border-radius: 50% 50% 40% 40%;
+  overflow: hidden;
+  border: 4px solid #FFFFFF;
+  background: #2E1D13;
+  box-shadow: 0 14px 30px rgba(32, 20, 13, 0.22);
+}
+
+.bowl-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bowl-ribbon {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(32, 20, 13, 0.88);
+  backdrop-filter: blur(4px);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: var(--snak-radius-full);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+/* Floating Bubbles */
+.floating-bubble {
+  position: absolute;
+  font-size: 1.5rem;
+  user-select: none;
+  animation: floatSoft 3s ease-in-out infinite alternate;
+}
+
+.bubble-1 {
+  top: 10px;
+  left: 10px;
+  animation-delay: 0s;
+}
+
+.bubble-2 {
+  bottom: 45px;
+  left: 20px;
+  animation-delay: 0.8s;
+}
+
+.bubble-3 {
+  top: 30px;
+  right: 15px;
+  animation-delay: 1.5s;
+}
+
+@keyframes floatSoft {
+  from {
+    transform: translateY(0px);
+  }
+  to {
+    transform: translateY(-8px);
+  }
+}
+
+/* Responsiveness */
+@media (max-width: 992px) {
+  .snak-hero-clean-section {
+    padding: 36px 0 46px;
+    background-position: center top;
+  }
+  .hero-clean-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .hero-clean-left {
+    align-items: center;
+  }
+  .hero-heading-top {
+    font-size: 2.6rem;
+  }
+  .hero-heading-main {
+    font-size: 3.2rem;
+  }
+  .hero-showcase-box {
+    margin: 0 auto;
+    max-width: 440px;
+    height: 350px;
+  }
+  .hero-pouch-card {
+    width: 160px;
+    height: 240px;
+  }
+  .hero-bowl-card {
+    width: 210px;
+    height: 145px;
+    left: 80px;
+  }
+}
+
+@media (max-width: 576px) {
+  .snak-hero-clean-section {
+    padding: 26px 0 34px;
+    background-position: top center;
+  }
+  .hero-heading-top {
+    font-size: 2.1rem;
+  }
+  .hero-heading-main {
+    font-size: 2.6rem;
+  }
+  .hero-body-text {
+    font-size: 0.92rem;
+  }
+  .hero-showcase-box {
+    max-width: 320px;
+    height: 290px;
+  }
+  .hero-pouch-card {
+    width: 130px;
+    height: 195px;
+  }
+  .pouch-front {
+    left: 20px;
+  }
+  .pouch-back {
+    right: 15px;
+  }
+  .hero-bowl-card {
+    width: 180px;
+    height: 125px;
+    left: 45px;
+  }
+}

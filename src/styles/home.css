@@ -1,0 +1,344 @@
+﻿/* ===================================================================
+   Home Page Styling — Snack.in Brand Design System
+   Palet: Merah Cabai (#D32F2F), Oranye (#FF7A00), Kuning (#FFB800), Krem (#FAF6F0)
+   =================================================================== */
+
+.home-page-wrap {
+  width: 100%;
+}
+
+/* Section Headers Sesuai Brand Snack.in */
+.section-reference-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.section-reference-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-title-icon {
+  font-size: 1.35rem;
+}
+
+.section-reference-title h2 {
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: var(--snak-text-dark, #20140D);
+}
+
+.section-reference-link {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--snak-red, #D32F2F);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.section-reference-link:hover {
+  color: var(--snak-orange, #FF7A00);
+  transform: translateX(3px);
+}
+
+/* ===================================================================
+   Banner Promosi Lengkung ("Snack Enak, Harga Bersahabat!")
+   =================================================================== */
+.promo-banner-reference-bar {
+  background: linear-gradient(135deg, #FFF5EA 0%, #FFEBD9 50%, #FFE1C8 100%);
+  border: 1px solid #FFD6B8;
+  border-radius: var(--snak-radius-xl, 24px);
+  padding: 24px 36px;
+  margin: 36px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(255, 122, 0, 0.08);
+}
+
+.promo-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  z-index: 2;
+}
+
+.promo-banner-flame-blob {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF7A00 0%, #D32F2F 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(211, 47, 47, 0.25);
+}
+
+.promo-banner-text h3 {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--snak-text-dark, #20140D);
+  line-height: 1.2;
+}
+
+.promo-banner-text p {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--snak-text-body, #4A3528);
+  margin-top: 4px;
+}
+
+.promo-banner-middle {
+  z-index: 2;
+}
+
+.promo-banner-btn {
+  background: var(--snak-red, #D32F2F);
+  color: #FFFFFF;
+  padding: 12px 26px;
+  border-radius: var(--snak-radius-full, 9999px);
+  font-weight: 800;
+  font-size: 0.92rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(211, 47, 47, 0.32);
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.promo-banner-btn:hover {
+  background: var(--snak-red-hover, #C62828);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(211, 47, 47, 0.42);
+}
+
+.promo-banner-right-art {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 2;
+  position: relative;
+}
+
+.promo-crown-doodle {
+  font-size: 1.8rem;
+  animation: floatCrown 2.5s ease-in-out infinite alternate;
+}
+
+.promo-chips-art {
+  font-size: 2.2rem;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.12));
+}
+
+@keyframes floatCrown {
+  from {
+    transform: translateY(0) rotate(0deg);
+  }
+  to {
+    transform: translateY(-6px) rotate(-8deg);
+  }
+}
+
+/* ===================================================================
+   Kenapa Pilih Snack.in? (4 Kartu Fitur Bersih & Modern)
+   =================================================================== */
+.why-snakin-section {
+  margin: 36px auto 48px;
+}
+
+.why-snakin-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.why-snakin-card {
+  background: #FFFFFF;
+  border: 1px solid var(--snak-cream-border, #EFE4D6);
+  border-radius: var(--snak-radius-md, 16px);
+  padding: 20px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 4px 14px rgba(32, 20, 13, 0.04);
+  transition: all 0.25s ease;
+}
+
+.why-snakin-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--snak-orange, #FF7A00);
+  box-shadow: 0 8px 22px rgba(255, 122, 0, 0.12);
+}
+
+.why-icon-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.why-icon-box.coral-circle {
+  background: var(--snak-red-light, #FEECEB);
+  color: var(--snak-red, #D32F2F);
+}
+
+.why-icon-box.green-circle {
+  background: #DCFCE7;
+  color: #16A34A;
+}
+
+.why-icon-box.amber-circle {
+  background: var(--snak-yellow-light, #FFF9E6);
+  color: #D97706;
+}
+
+.why-icon-box.peach-circle {
+  background: var(--snak-orange-light, #FFF4E8);
+  color: var(--snak-orange, #FF7A00);
+}
+
+.why-card-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.why-card-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--snak-text-dark, #20140D);
+}
+
+.why-card-sub {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--snak-text-muted, #7D6B5E);
+  margin-top: 2px;
+}
+
+/* ===================================================================
+   Flash Sale Section Styling
+   =================================================================== */
+.flash-sale-wrapper {
+  background: #FFFFFF;
+  border-radius: var(--snak-radius-lg, 20px);
+  border: 1px solid #FFE4D4;
+  padding: 24px;
+  box-shadow: var(--snak-shadow-sm, 0 4px 14px rgba(32, 20, 13, 0.05));
+  margin-bottom: 40px;
+}
+
+.flash-sale-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.flash-sale-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.flash-sale-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #D32F2F 0%, #FF7A00 100%);
+  color: #FFFFFF;
+  font-weight: 900;
+  font-size: 0.92rem;
+  padding: 7px 16px;
+  border-radius: var(--snak-radius-full, 9999px);
+  box-shadow: 0 4px 12px rgba(211, 47, 47, 0.28);
+  letter-spacing: 0.2px;
+}
+
+.countdown-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--snak-text-dark, #20140D);
+  background: #FFF4E8;
+  padding: 6px 14px;
+  border-radius: var(--snak-radius-full, 9999px);
+  border: 1px solid #FFD4BA;
+}
+
+.countdown-number {
+  background: #20140D;
+  color: #FFB800;
+  font-weight: 900;
+  font-size: 0.88rem;
+  padding: 3px 7px;
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+  display: inline-block;
+  min-width: 22px;
+  text-align: center;
+}
+
+.flash-sale-view-all {
+  color: var(--snak-red, #D32F2F);
+  font-weight: 800;
+  font-size: 0.88rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.flash-sale-view-all:hover {
+  color: var(--snak-orange, #FF7A00);
+  transform: translateX(3px);
+}
+
+/* Responsiveness */
+@media (max-width: 992px) {
+  .why-snakin-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .promo-banner-reference-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 22px;
+  }
+}
+
+@media (max-width: 576px) {
+  .why-snakin-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .promo-banner-left {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+

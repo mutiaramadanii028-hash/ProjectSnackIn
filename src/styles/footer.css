@@ -1,0 +1,227 @@
+﻿/* ===================================================================
+   Footer Styling — Snack.in Brand Design System
+   Palet: Dark Cocoa Warm Surface (#24160E), Red Accent (#D32F2F), Gold (#FFB800)
+   =================================================================== */
+
+.snak-reference-footer {
+  background: var(--snak-footer-bg, #24160E);
+  color: #FFFFFF;
+  padding: 48px 0 0;
+  margin-top: auto;
+  border-top: 2px solid #3D2518;
+}
+
+.footer-reference-container {
+  display: grid;
+  grid-template-columns: 1.5fr 0.9fr 0.9fr 1.2fr 1.5fr;
+  gap: 32px;
+  padding-bottom: 40px;
+}
+
+/* Kolom 1: Brand Logo & Tagline */
+.footer-col-brand-reference {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-brand-logo-ref {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.footer-brand-text-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-brand-title-ref {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #FFFFFF;
+  letter-spacing: -0.3px;
+  line-height: 1.1;
+}
+
+.footer-brand-subtag {
+  font-size: 0.72rem;
+  color: var(--snak-yellow, #FFB800);
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.footer-brand-tagline-ref {
+  font-size: 0.85rem;
+  color: #D4C2B8;
+  line-height: 1.55;
+  max-width: 270px;
+}
+
+/* Kolom Navigasi */
+.footer-col-nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-col-heading {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-bottom: 14px;
+  position: relative;
+}
+
+.footer-links-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-links-list a {
+  color: #CBB6AA;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.footer-links-list a:hover {
+  color: var(--snak-yellow, #FFB800);
+  transform: translateX(3px);
+}
+
+/* Kontak List */
+.footer-contact-list-ref {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-contact-list-ref li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.86rem;
+  color: #CBB6AA;
+}
+
+.contact-icon-ref {
+  color: var(--snak-orange, #FF7A00);
+  flex-shrink: 0;
+}
+
+.footer-contact-list-ref a {
+  color: #CBB6AA;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-contact-list-ref a:hover {
+  color: #FFFFFF;
+}
+
+/* Kolom Promo & Newsletter */
+.footer-col-promo-ref {
+  display: flex;
+  flex-direction: column;
+}
+
+.promo-heading-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.heart-doodle {
+  color: var(--snak-yellow, #FFB800);
+  animation: pulseHeart 1.5s infinite alternate;
+}
+
+.promo-subtext {
+  font-size: 0.84rem;
+  color: #CBB6AA;
+  margin-bottom: 12px;
+}
+
+.footer-email-form {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: var(--snak-radius-full, 9999px);
+  padding: 4px 5px 4px 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  max-width: 280px;
+}
+
+.footer-email-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 0.85rem;
+  color: var(--snak-text-dark, #20140D);
+  font-family: inherit;
+}
+
+.footer-email-input::placeholder {
+  color: #9C8B82;
+  font-size: 0.8rem;
+}
+
+.footer-email-btn {
+  background: var(--snak-red, #D32F2F);
+  color: #FFFFFF;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.footer-email-btn:hover {
+  background: var(--snak-orange, #FF7A00);
+  transform: scale(1.08);
+}
+
+/* Copyright Bar */
+.footer-bottom-reference {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 18px 0;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #A69287;
+}
+
+@keyframes pulseHeart {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.15);
+  }
+}
+
+/* Responsiveness */
+@media (max-width: 992px) {
+  .footer-reference-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+}
+
+@media (max-width: 576px) {
+  .footer-reference-container {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+

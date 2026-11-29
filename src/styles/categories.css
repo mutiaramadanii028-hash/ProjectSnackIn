@@ -1,0 +1,145 @@
+﻿/* ===================================================================
+   Category Section Styling — Sesuai Identitas Asli Logo Snack.in
+   5 Kartu Kategori Pilihan dengan Tampilan Bersih & Menggugah Selera
+   =================================================================== */
+
+.category-reference-section {
+  padding: 32px 0 20px;
+}
+
+.category-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.category-header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.category-header-icon {
+  font-size: 1.5rem;
+}
+
+.category-header-title h2 {
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: var(--snak-text-dark);
+}
+
+.category-header-link {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--snak-red);
+  text-decoration: none;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.category-header-link:hover {
+  color: var(--snak-orange-dark);
+  transform: translateX(3px);
+}
+
+/* 5 Grid Kolom Bersih */
+.category-card-reference-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.category-reference-card {
+  background: #FFFFFF;
+  border-radius: var(--snak-radius-md);
+  border: 1.5px solid var(--snak-cream-border);
+  padding: 16px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 3px 12px rgba(32, 20, 13, 0.04);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.category-reference-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--snak-orange);
+  box-shadow: 0 10px 24px rgba(255, 122, 0, 0.12);
+}
+
+.category-dish-box {
+  width: 95px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.category-dish-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  transition: transform 0.25s ease;
+}
+
+.category-reference-card:hover .category-dish-img {
+  transform: scale(1.08);
+}
+
+.category-card-name {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--snak-text-dark);
+  text-align: center;
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.category-emoji {
+  font-size: 1.1rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.category-title-text {
+  line-height: 1.25;
+}
+
+.category-reference-card:hover .category-card-name {
+  color: var(--snak-red);
+}
+
+/* Responsiveness */
+@media (max-width: 992px) {
+  .category-card-reference-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .category-card-reference-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .category-dish-box {
+    width: 80px;
+    height: 58px;
+  }
+}
+

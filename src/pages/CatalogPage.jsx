@@ -1,0 +1,208 @@
+import React, { useState, useMemo, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { Info } from 'lucide-react';
+import ProductCard from '../components/ProductCard';
+import { PRODUCTS_DATA, CATEGORIES, getActiveProducts } from '../data/productsData';
+import '../styles/catalog.css';
+
+const CatalogPage = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const [activeProducts, setActiveProducts] = useState(() => getActiveProducts());
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('semua');
+  const [sortBy, setSortBy] = useState('terkait');
+  const [onlyFlashSale, setOnlyFlashSale] = useState(false);
+
+  // Dengarkan perubahan produk yang dilakukan oleh Admin
+  useEffect(() => {
+    const handleProductsUpdated = () => {
+      setActiveProducts(getActiveProducts());
+    };
+    window.addEventListener('snakin_products_updated', handleProductsUpdated);
+    window.addEventListener('storage', handleProductsUpdated);
+    return () => {
+      window.removeEventListener('snakin_products_updated', handleProductsUpdated);
+      window.removeEventListener('storage', handleProductsUpdated);
+    };
+  }, []);
+
+  // Parse parameter URL
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const q = params.get('q');
+    const kategori = params.get('kategori');
+    const sort = params.get('sort');
+    const promo = params.get('promo');
+
+    if (q !== null) setSearchQuery(q);
+    if (kategori) setSelectedCategory(kategori);
+    if (sort) setSortBy(sort);
+    if (promo === 'flash-sale') setOnlyFlashSale(true);
+  }, [location.search]);
+
+  // Filter & Sorting Logic
+  const filteredProducts = useMemo(() => {
+    let result = [...activeProducts];
+
+    // Filter Search
+    if (searchQuery.trim()) {
+      const query = searchQuery.toLowerCase().trim();
+      result = result.filter(
+        (p) =>
+          p.name.toLowerCase().includes(query) ||
+          p.description.toLowerCase().includes(query) ||
+          p.categoryName.toLowerCase().includes(query)
+      );
+    }
+
+    // Filter Kategori
+    if (selectedCategory && selectedCategory !== 'semua') {
+      result = result.filter((p) => p.category === selectedCategory);
+    }
+
+    // Filter Flash Sale (jika navigasi via link promo)
+    if (onlyFlashSale) {
+      result = result.filter((p) => p.isFlashSale);
+    }
+
+    // Pengurutan (Sorting)
+    switch (sortBy) {
+      case 'terlaris':
+        result.sort((a, b) => b.soldCount - a.soldCount);
+        break;
+      case 'terbaru':
+        result.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+        break;
+      case 'harga-termurah':
+        result.sort((a, b) => (a.minPrice || a.price) - (b.minPrice || b.price));
+        break;
+      case 'harga-termahal':
+        result.sort((a, b) => (b.minPrice || b.price) - (a.minPrice || a.price));
+        break;
+      case 'rating':
+        result.sort((a, b) => b.rating - a.rating);
+        break;
+      case 'terkait':
+      default:
+        break;
+    }
+
+    return result;
+  }, [activeProducts, searchQuery, selectedCategory, sortBy, onlyFlashSale]);
+
+  const handleResetFilters = () => {
+    setSearchQuery('');
+    setSelectedCategory('semua');
+    setSortBy('terkait');
+    setOnlyFlashSale(false);
+    navigate('/katalog');
+  };
+
+  return (
+    <div className="container" style={{ paddingBottom: '60px' }}>
+      {/* Demo data notice */}
+      <div className="demo-data-notice" style={{ marginTop: '20px' }}>
+        <Info size={18} />
+        <span>
+          <strong>Katalog Camilan Kiloan:</strong> Seluruh camilan tersedia dalam berbagai pilihan ukuran (75g, 150g, 250g, 500g). Klik pada produk untuk memilih ukuran dan melihat harga dinamisnya.
+        </span>
+      </div>
+
+      <div className="catalog-page-layout">
+        {/* Bagian Utama Katalog */}
+        <main className="catalog-main">
+          {/* Header Sorting Bar */}
+          <div className="catalog-content-header">
+            <div className="sort-group">
+              <span className="sort-label">Urutkan:</span>
+              <button
+                type="button"
+                className={`sort-btn ${sortBy === 'terkait' ? 'active' : ''}`}
+                onClick={() => setSortBy('terkait')}
+              >
+                Pilihan
+              </button>
+              <button
+                type="button"
+                className={`sort-btn ${sortBy === 'terlaris' ? 'active' : ''}`}
+                onClick={() => setSortBy('terlaris')}
+              >
+                Terlaris
+              </button>
+              <button
+                type="button"
+                className={`sort-btn ${sortBy === 'terbaru' ? 'active' : ''}`}
+                onClick={() => setSortBy('terbaru')}
+              >
+                Terbaru
+              </button>
+              <button
+                type="button"
+                className={`sort-btn ${sortBy === 'harga-termurah' ? 'active' : ''}`}
+                onClick={() => setSortBy('harga-termurah')}
+              >
+                Harga Termurah
+              </button>
+              <button
+                type="button"
+                className={`sort-btn ${sortBy === 'harga-termahal' ? 'active' : ''}`}
+                onClick={() => setSortBy('harga-termahal')}
+              >
+                Harga Termahal
+              </button>
+            </div>
+
+            <div style={{ fontSize: '0.85rem', color: 'var(--snak-text-muted)' }}>
+              Menampilkan <strong>{filteredProducts.length}</strong> camilan
+            </div>
+          </div>
+
+          {/* Info Filter Aktif */}
+          {(searchQuery || (selectedCategory && selectedCategory !== 'semua')) && (
+            <div className="catalog-search-info">
+              {searchQuery && (
+                <span>Hasil pencarian: "<strong>{searchQuery}</strong>" </span>
+              )}
+              {selectedCategory && selectedCategory !== 'semua' && (
+                <span>Kategori: <strong>{CATEGORIES.find(c => c.id === selectedCategory)?.name || selectedCategory}</strong> </span>
+              )}
+              <button 
+                type="button" 
+                onClick={handleResetFilters} 
+                style={{ marginLeft: '10px', background: 'none', border: 'none', color: 'var(--snak-red)', textDecoration: 'underline', cursor: 'pointer', fontSize: '0.85rem', fontWeight: 700 }}
+              >
+                Tampilkan Semua
+              </button>
+            </div>
+          )}
+
+          {/* Grid Produk Mengisi Ruang Penuh */}
+          {filteredProducts.length > 0 ? (
+            <div className="product-grid">
+              {filteredProducts.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          ) : (
+            <div className="catalog-empty">
+              <div className="catalog-empty-icon">🔍</div>
+              <h3>Camilan yang Anda cari tidak ditemukan</h3>
+              <p>Coba gunakan kata kunci lain seperti "Basreng", "Makaroni", "Sosis", atau klik tombol di bawah untuk menampilkan seluruh camilan.</p>
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={handleResetFilters}
+              >
+                Tampilkan Semua Camilan
+              </button>
+            </div>
+          )}
+        </main>
+      </div>
+    </div>
+  );
+};
+
+export default CatalogPage;

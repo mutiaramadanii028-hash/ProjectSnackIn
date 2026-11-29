@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 420" width="100%" height="100%">
+  <defs>
+    <!-- Background Circle Gradient -->
+    <radialGradient id="badgeGlow" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#FF9100" />
+      <stop offset="55%" stop-color="#FF5722" />
+      <stop offset="100%" stop-color="#C62828" />
+    </radialGradient>
+    <!-- Chili Gradient -->
+    <linearGradient id="chiliGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252" />
+      <stop offset="50%" stop-color="#D50000" />
+      <stop offset="100%" stop-color="#8E0000" />
+    </linearGradient>
+    <!-- Chips Gradient -->
+    <linearGradient id="chipGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082" />
+      <stop offset="60%" stop-color="#FFB300" />
+      <stop offset="100%" stop-color="#FF8F00" />
+    </linearGradient>
+    <!-- In Text Gradient -->
+    <linearGradient id="inGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF176" />
+      <stop offset="40%" stop-color="#FFB300" />
+      <stop offset="100%" stop-color="#FF6F00" />
+    </linearGradient>
+    <!-- 3D Shadow -->
+    <filter id="logoShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#5B1006" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  <g filter="url(#logoShadow)">
+    <!-- Outer Ring Accent -->
+    <ellipse cx="250" cy="225" rx="188" ry="142" fill="none" stroke="#FF5722" stroke-width="7" stroke-dasharray="8 6" opacity="0.6" />
+    <ellipse cx="250" cy="225" rx="180" ry="135" fill="none" stroke="#D32F2F" stroke-width="6" />
+
+    <!-- Main Badge Circle / Oval -->
+    <ellipse cx="250" cy="225" rx="172" ry="128" fill="url(#badgeGlow)" />
+    <!-- Inner Highlight Ring -->
+    <ellipse cx="250" cy="225" rx="164" ry="120" fill="none" stroke="#FFE082" stroke-width="3" opacity="0.75" />
+
+    <!-- Snack Chips & Crisps Behind Letters -->
+    <!-- Crisp 1 (Back left) -->
+    <path d="M165 170 C165 130 190 100 230 105 C245 140 235 180 165 170 Z" fill="url(#chipGrad)" stroke="#A73A00" stroke-width="4" />
+    <!-- Crisp 2 (Rolled chip center) -->
+    <path d="M205 155 C210 110 260 85 315 95 C320 140 290 175 225 180 C205 180 200 168 205 155 Z" fill="url(#chipGrad)" stroke="#A73A00" stroke-width="4.5" />
+    <path d="M215 150 C235 115 275 105 305 115 C275 145 245 160 215 150 Z" fill="#FFE082" opacity="0.6" />
+    <!-- Basreng Sticks (Back right) -->
+    <rect x="310" y="115" width="46" height="65" rx="16" transform="rotate(24 330 145)" fill="url(#chipGrad)" stroke="#A73A00" stroke-width="4" />
+    <rect x="345" y="130" width="38" height="60" rx="14" transform="rotate(32 360 160)" fill="url(#chipGrad)" stroke="#A73A00" stroke-width="4" />
+
+    <!-- Crunchy dots on chips -->
+    <circle cx="255" cy="115" r="2.5" fill="#C62828" opacity="0.7" />
+    <circle cx="280" cy="125" r="2" fill="#C62828" opacity="0.7" />
+    <circle cx="235" cy="140" r="2" fill="#C62828" opacity="0.7" />
+    <circle cx="330" cy="135" r="2" fill="#C62828" opacity="0.7" />
+
+    <!-- Red Chili Pepper (Top Left) -->
+    <g transform="rotate(-15 140 135)">
+      <!-- Chili Body -->
+      <path d="M125 125 C150 115 200 150 215 190 C185 195 145 175 125 125 Z" fill="url(#chiliGrad)" stroke="#670000" stroke-width="5" />
+      <!-- Chili Highlight -->
+      <path d="M138 135 C155 130 185 155 195 175 C180 175 150 160 138 135 Z" fill="#FFCDD2" opacity="0.65" />
+      <!-- Green Stem -->
+      <path d="M125 125 C120 100 135 80 130 70 C125 80 110 95 115 120 Z" fill="#2E7D32" stroke="#1B5E20" stroke-width="3.5" />
+      <path d="M118 120 C128 125 133 122 135 118" stroke="#1B5E20" stroke-width="3" fill="none" />
+    </g>
+
+    <!-- Flavor Splashes / Droplets -->
+    <ellipse cx="85" cy="165" rx="14" ry="7" transform="rotate(-30 85 165)" fill="#FF5722" />
+    <ellipse cx="72" cy="190" rx="10" ry="5" transform="rotate(-10 72 190)" fill="#FF7043" />
+    <ellipse cx="405" cy="125" rx="10" ry="16" transform="rotate(25 405 125)" fill="#FF7043" />
+    <ellipse cx="430" cy="145" rx="8" ry="12" transform="rotate(35 430 145)" fill="#FF5722" />
+
+    <!-- MAIN TYPOGRAPHY: "Snack" in Puffy 3D Cream/White with Deep Red/Crimson Outline -->
+    <!-- Heavy 3D Stroke Shadow Layers -->
+    <g font-family="system-ui, -apple-system, 'Arial Black', sans-serif" font-weight="900" font-size="118" letter-spacing="-4">
+      <!-- Dark Crimson Outer Shadow/Extrusion -->
+      <text x="56" y="278" fill="#5B1006">Snack</text>
+      <text x="54" y="276" fill="#7F0000">Snack</text>
+      <text x="52" y="274" fill="#990000">Snack</text>
+      <text x="50" y="270" fill="#B71C1C">Snack</text>
+      <text x="50" y="268" fill="#B71C1C" stroke="#7F0000" stroke-width="16" stroke-linejoin="round">Snack</text>
+      <!-- White/Cream Puffy Top Fill -->
+      <text x="50" y="268" fill="#FFFDF7">Snack</text>
+      <!-- Subtle Soft Cream Inner Gradient/Shadow -->
+      <text x="50" y="268" fill="none" stroke="#FFE8D6" stroke-width="4">Snack</text>
+    </g>
+
+    <!-- ".in" in Golden Orange/Yellow with Crimson Outline -->
+    <g font-family="system-ui, -apple-system, 'Arial Black', sans-serif" font-weight="900" font-size="122" letter-spacing="-3">
+      <!-- Dark Crimson Shadow/Extrusion -->
+      <text x="352" y="280" fill="#5B1006">.in</text>
+      <text x="350" y="276" fill="#7F0000">.in</text>
+      <text x="348" y="272" fill="#B71C1C">.in</text>
+      <text x="348" y="268" fill="#B71C1C" stroke="#7F0000" stroke-width="16" stroke-linejoin="round">.in</text>
+      <!-- Golden Yellow/Orange Fill -->
+      <text x="348" y="268" fill="url(#inGrad)">.in</text>
+      <text x="348" y="268" fill="none" stroke="#FFE082" stroke-width="3">.in</text>
+    </g>
+
+    <!-- Tagline: "Cemilan Enak, Gak Perlu Banyak" (Casual Curved Hand-lettering Style) -->
+    <path id="taglinePath" d="M 125 318 Q 250 358 375 318" fill="none" stroke="none" />
+    <text font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="800" font-size="22" fill="#FFFFFF" text-anchor="middle">
+      <textPath href="#taglinePath" startOffset="50%">
+        Cemilan Enak, Gak Perlu Banyak
+      </textPath>
+    </text>
+    <!-- Curved Underline for Tagline -->
+    <path d="M 180 345 Q 250 365 320 345" fill="none" stroke="#FFD54F" stroke-width="4.5" stroke-linecap="round" />
+  </g>
+</svg>

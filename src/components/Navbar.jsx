@@ -1,0 +1,190 @@
+import React, { useState, useRef, useEffect } from 'react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { 
+  Flame, 
+  Search, 
+  ShoppingCart, 
+  ChevronDown, 
+  Sparkles, 
+  Tag, 
+  Layers, 
+  Utensils, 
+  Zap, 
+  Smile, 
+  ExternalLink 
+} from 'lucide-react';
+import { useCart } from '../context/CartContext';
+import { STORE_INFO, CATEGORIES } from '../data/productsData';
+import SnakLogo from './SnakLogo';
+import '../styles/navbar.css';
+
+const Navbar = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { totalItemCount } = useCart();
+
+  const [searchKeyword, setSearchKeyword] = useState('');
+  const [isCategoryOpen, setIsCategoryOpen] = useState(false);
+  const [isProductOpen, setIsProductOpen] = useState(false);
+  const categoryMenuRef = useRef(null);
+  const productMenuRef = useRef(null);
+
+  // Ambil query search dari URL jika ada
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const q = params.get('q');
+    if (q) setSearchKeyword(q);
+  }, [location.search]);
+
+  // Handle klik di luar dropdown menu
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (categoryMenuRef.current && !categoryMenuRef.current.contains(event.target)) {
+        setIsCategoryOpen(false);
+      }
+      if (productMenuRef.current && !productMenuRef.current.contains(event.target)) {
+        setIsProductOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const handleSearchSubmit = (e) => {
+    e.preventDefault();
+    if (searchKeyword.trim()) {
+      navigate(`/katalog?q=${encodeURIComponent(searchKeyword.trim())}`);
+    } else {
+      navigate('/katalog');
+    }
+  };
+
+  const isCurrentPath = (path) => {
+    if (path === '/') return location.pathname === '/';
+    return location.pathname.startsWith(path);
+  };
+
+  return (
+    <header className="snak-header">
+      {/* Main Navbar Header */}
+      <div className="header-main">
+        <div className="container header-main-content">
+          {/* Logo Asli Snack.in Tanpa Mengubah Warna, Bentuk, atau Desainnya */}
+          <Link to="/" className="brand-logo" aria-label="Snack.in Beranda">
+            <SnakLogo size="md" />
+          </Link>
+
+          {/* Navigation Menu Tengah */}
+          <nav className="header-nav-center">
+            {/* Beranda */}
+            <Link
+              to="/"
+              className={`nav-menu-pill ${location.pathname === '/' ? 'active' : ''}`}
+            >
+              Beranda
+            </Link>
+
+            {/* Dropdown Produk */}
+            <div className="nav-dropdown-wrap" ref={productMenuRef}>
+              <button
+                type="button"
+                className={`nav-menu-btn ${isProductOpen || location.pathname.startsWith('/katalog') ? 'active-text' : ''}`}
+                onClick={() => setIsProductOpen(!isProductOpen)}
+                aria-expanded={isProductOpen}
+              >
+                <span>Produk</span>
+                <ChevronDown size={14} className={`dropdown-arrow ${isProductOpen ? 'rotate' : ''}`} />
+              </button>
+
+              {isProductOpen && (
+                <div className="nav-dropdown-card">
+                  <Link
+                    to="/katalog"
+                    className="dropdown-card-item"
+                    onClick={() => setIsProductOpen(false)}
+                  >
+                    <Sparkles size={16} color="var(--snak-brick)" />
+                    <div>
+                      <div className="dropdown-item-title">Semua Katalog Camilan</div>
+                      <div className="dropdown-item-sub">Lihat semua camilan kiloan</div>
+                    </div>
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            {/* Dropdown Kategori */}
+            <div className="nav-dropdown-wrap" ref={categoryMenuRef}>
+              <button
+                type="button"
+                className={`nav-menu-btn ${isCategoryOpen ? 'active-text' : ''}`}
+                onClick={() => setIsCategoryOpen(!isCategoryOpen)}
+                aria-expanded={isCategoryOpen}
+              >
+                <span>Kategori</span>
+                <ChevronDown size={14} className={`dropdown-arrow ${isCategoryOpen ? 'rotate' : ''}`} />
+              </button>
+
+              {isCategoryOpen && (
+                <div className="nav-dropdown-card">
+                  {CATEGORIES.map((cat) => (
+                    <Link
+                      key={cat.id}
+                      to={cat.id === 'semua' ? '/katalog' : `/katalog?kategori=${cat.id}`}
+                      className="dropdown-card-item"
+                      onClick={() => setIsCategoryOpen(false)}
+                    >
+                      <span className="cat-drop-emoji">{cat.emoji}</span>
+                      <div>
+                        <div className="dropdown-item-title">{cat.name}</div>
+                        <div className="dropdown-item-sub">{cat.count} menu pilihan</div>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Menu Pesanan Pelanggan */}
+            <Link
+              to="/pesanan"
+              className={`nav-menu-pill ${location.pathname.startsWith('/pesanan') ? 'active' : ''}`}
+            >
+              Pesanan
+            </Link>
+          </nav>
+
+          {/* Kolom Kanan: Search Bar Pill & Keranjang Belanja */}
+          <div className="header-right-tools">
+            {/* Search Pill Input */}
+            <form className="search-pill-form" onSubmit={handleSearchSubmit}>
+              <input
+                type="text"
+                className="search-pill-input"
+                placeholder="Cari camilan favorit..."
+                value={searchKeyword}
+                onChange={(e) => setSearchKeyword(e.target.value)}
+                aria-label="Cari camilan favorit"
+              />
+              <button type="submit" className="search-pill-btn" aria-label="Tombol cari">
+                <Search size={16} />
+              </button>
+            </form>
+
+            {/* Tombol Keranjang Belanja */}
+            <Link to="/keranjang" className="cart-circle-btn" aria-label="Keranjang Belanja">
+              <ShoppingCart size={22} />
+              {totalItemCount > 0 && (
+                <span className="cart-circle-badge">
+                  {totalItemCount > 99 ? '99+' : totalItemCount}
+                </span>
+              )}
+            </Link>
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+};
+
+export default Navbar;

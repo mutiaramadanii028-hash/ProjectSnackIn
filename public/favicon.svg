@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <linearGradient id="snakGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D32F2F" />
+      <stop offset="50%" stop-color="#EE4D2D" />
+      <stop offset="100%" stop-color="#FF9800" />
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="14" fill="url(#snakGrad)" />
+  <!-- Flame Icon -->
+  <path d="M24 8C24 8 28 14 28 18C28 20.21 26.21 22 24 22C21.79 22 20 20.21 20 18C20 16.5 20.8 14 20.8 14C17.5 16.5 15 20.5 15 25C15 31.08 19.92 36 26 36C32.08 36 37 31.08 37 25C37 17.5 30 11.5 24 8Z" fill="#FFF275" />
+  <path d="M25 21C25 21 27 24 27 26C27 27.1 26.1 28 25 28C23.9 28 23 27.1 23 26C23 25 23.5 24 23.5 24C21.5 25.5 20 28 20 30.5C20 33.54 22.46 36 25.5 36C28.54 36 31 33.54 31 30.5C31 26.5 28 23 25 21Z" fill="#FF5722" />
+</svg>

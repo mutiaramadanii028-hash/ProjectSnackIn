@@ -1,0 +1,357 @@
+﻿/* ===================================================================
+   Navbar Styling — Identitas Asli Logo Snack.in
+   Karakter: Bersih, Modern, Ceria, Ramah Anak Muda (Bukan Shopee)
+   Palet: Merah Cabai (#D32F2F), Oranye (#FF7A00), Kuning (#FFB800), Krem (#FFF8F0)
+   =================================================================== */
+
+.snak-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #FFFFFF;
+  box-shadow: 0 2px 14px rgba(32, 20, 13, 0.05);
+  border-bottom: 1px solid var(--snak-cream-border);
+}
+
+/* 1. Top Announcement Bar - Krem Lembut & Bersih */
+.header-topbar {
+  background: var(--snak-cream-soft);
+  color: var(--snak-text-body);
+  font-size: 0.8rem;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--snak-cream-border);
+}
+
+.topbar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topbar-tagline {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--snak-text-body);
+}
+
+.topbar-tagline strong {
+  color: var(--snak-red);
+  font-weight: 800;
+}
+
+.topbar-tagline-emoji {
+  font-size: 0.95rem;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbar-wa-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--snak-text-body);
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 0.78rem;
+  transition: color 0.2s;
+}
+
+.topbar-wa-link:hover {
+  color: var(--snak-green-ready);
+}
+
+.topbar-sep {
+  color: #C8B8AB;
+  font-size: 0.75rem;
+}
+
+.topbar-admin-link {
+  color: var(--snak-text-muted);
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 0.78rem;
+  padding: 2px 8px;
+  border-radius: var(--snak-radius-full);
+  background: rgba(0, 0, 0, 0.04);
+  transition: all 0.2s;
+}
+
+.topbar-admin-link:hover {
+  background: var(--snak-red);
+  color: #FFFFFF;
+}
+
+/* 2. Main Header Bar */
+.header-main {
+  padding: 10px 0;
+  background: #FFFFFF;
+}
+
+.header-main-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* Brand Logo Asli Snack.in */
+.brand-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brand-logo:hover {
+  transform: scale(1.03);
+}
+
+/* 3. Center Navigation Menu */
+.header-nav-center {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.nav-menu-pill {
+  padding: 8px 18px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--snak-text-body);
+  text-decoration: none;
+  border-radius: var(--snak-radius-full);
+  transition: all 0.2s ease;
+}
+
+.nav-menu-pill.active {
+  background: var(--snak-red);
+  color: #FFFFFF;
+  box-shadow: 0 3px 12px rgba(211, 47, 47, 0.28);
+}
+
+.nav-menu-pill:not(.active):hover {
+  background: var(--snak-orange-light);
+  color: var(--snak-red);
+}
+
+.nav-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--snak-text-body);
+  background: transparent;
+  border: none;
+  border-radius: var(--snak-radius-full);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nav-menu-btn:hover,
+.nav-menu-btn.active-text {
+  color: var(--snak-red);
+  background: var(--snak-orange-light);
+}
+
+.nav-menu-link {
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--snak-text-body);
+  text-decoration: none;
+  border-radius: var(--snak-radius-full);
+  transition: all 0.2s ease;
+}
+
+.nav-menu-link:hover {
+  color: var(--snak-red);
+  background: var(--snak-orange-light);
+}
+
+/* Dropdown Card */
+.nav-dropdown-wrap {
+  position: relative;
+}
+
+.dropdown-arrow {
+  transition: transform 0.2s;
+}
+
+.dropdown-arrow.rotate {
+  transform: rotate(180deg);
+}
+
+.nav-dropdown-card {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 240px;
+  background: #FFFFFF;
+  border-radius: var(--snak-radius-md);
+  border: 1px solid var(--snak-cream-border);
+  box-shadow: 0 10px 30px rgba(32, 20, 13, 0.12);
+  padding: 8px;
+  z-index: 100;
+  animation: fadeInDown 0.2s ease-out;
+}
+
+.dropdown-card-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--snak-radius-sm);
+  text-decoration: none;
+  color: var(--snak-text-dark);
+  transition: background 0.15s;
+}
+
+.dropdown-card-item:hover {
+  background: var(--snak-orange-light);
+}
+
+.dropdown-item-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--snak-text-dark);
+}
+
+.dropdown-item-sub {
+  font-size: 0.73rem;
+  color: var(--snak-text-muted);
+}
+
+.cat-drop-emoji {
+  font-size: 1.25rem;
+}
+
+/* 4. Kolom Kanan: Search Bar Pill & Cart */
+.header-right-tools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  max-width: 330px;
+  justify-content: flex-end;
+}
+
+.search-pill-form {
+  display: flex;
+  align-items: center;
+  background: var(--snak-cream);
+  border: 1.5px solid var(--snak-cream-border);
+  border-radius: var(--snak-radius-full);
+  padding: 6px 14px;
+  width: 100%;
+  transition: all 0.2s ease;
+}
+
+.search-pill-form:focus-within {
+  background: #FFFFFF;
+  border-color: var(--snak-orange);
+  box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.15);
+}
+
+.search-pill-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 0.86rem;
+  color: var(--snak-text-dark);
+  font-family: inherit;
+}
+
+.search-pill-input::placeholder {
+  color: var(--snak-text-light);
+  font-size: 0.82rem;
+}
+
+.search-pill-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--snak-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 6px;
+  transition: color 0.15s;
+}
+
+.search-pill-btn:hover {
+  color: var(--snak-red);
+}
+
+/* Cart Icon Button */
+.cart-circle-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: var(--snak-red);
+  background: var(--snak-cream-soft);
+  border: 1px solid var(--snak-cream-border);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.cart-circle-btn:hover {
+  background: var(--snak-red);
+  color: #FFFFFF;
+  transform: scale(1.05);
+}
+
+.cart-circle-badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  background: var(--snak-red);
+  color: #FFFFFF;
+  font-size: 0.7rem;
+  font-weight: 800;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(211, 47, 47, 0.35);
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsiveness */
+@media (max-width: 992px) {
+  .header-nav-center {
+    display: none;
+  }
+  .header-right-tools {
+    max-width: 100%;
+  }
+}
+
