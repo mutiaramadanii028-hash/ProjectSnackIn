@@ -36,10 +36,10 @@ const CatalogPage = () => {
     const sort = params.get('sort');
     const promo = params.get('promo');
 
-    if (q !== null) setSearchQuery(q);
-    if (kategori) setSelectedCategory(kategori);
-    if (sort) setSortBy(sort);
-    if (promo === 'flash-sale') setOnlyFlashSale(true);
+    setSearchQuery(q || '');
+    setSelectedCategory(kategori || 'semua');
+    setSortBy(sort || 'terkait');
+    setOnlyFlashSale(promo === 'flash-sale');
   }, [location.search]);
 
   // Filter & Sorting Logic

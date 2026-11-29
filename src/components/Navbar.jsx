@@ -27,8 +27,13 @@ const Navbar = () => {
   const [searchKeyword, setSearchKeyword] = useState('');
   const [isCategoryOpen, setIsCategoryOpen] = useState(false);
   const [isProductOpen, setIsProductOpen] = useState(false);
+  const [isMobileCategoryOpen, setIsMobileCategoryOpen] = useState(false);
+
   const categoryMenuRef = useRef(null);
   const productMenuRef = useRef(null);
+  const mobileCategoryMenuRef = useRef(null);
+  const categoryTimeoutRef = useRef(null);
+  const productTimeoutRef = useRef(null);
 
   // Ambil query search dari URL jika ada
   useEffect(() => {
@@ -37,7 +42,7 @@ const Navbar = () => {
     if (q) setSearchKeyword(q);
   }, [location.search]);
 
-  // Handle klik di luar dropdown menu
+  // Handle klik di luar dropdown menu (desktop & mobile)
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (categoryMenuRef.current && !categoryMenuRef.current.contains(event.target)) {
@@ -46,10 +51,72 @@ const Navbar = () => {
       if (productMenuRef.current && !productMenuRef.current.contains(event.target)) {
         setIsProductOpen(false);
       }
+      if (mobileCategoryMenuRef.current && !mobileCategoryMenuRef.current.contains(event.target)) {
+        setIsMobileCategoryOpen(false);
+      }
     };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('touchstart', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('touchstart', handleClickOutside);
+    };
   }, []);
+
+  // Bersihkan timeout saat komponen unmount
+  useEffect(() => {
+    return () => {
+      if (categoryTimeoutRef.current) clearTimeout(categoryTimeoutRef.current);
+      if (productTimeoutRef.current) clearTimeout(productTimeoutRef.current);
+    };
+  }, []);
+
+  // Handler interaksi dropdown Kategori (Desktop)
+  const handleCategoryMouseEnter = () => {
+    if (categoryTimeoutRef.current) clearTimeout(categoryTimeoutRef.current);
+    setIsCategoryOpen(true);
+  };
+
+  const handleCategoryMouseLeave = () => {
+    categoryTimeoutRef.current = setTimeout(() => {
+      setIsCategoryOpen(false);
+    }, 250);
+  };
+
+  const handleCategoryButtonClick = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (categoryTimeoutRef.current) clearTimeout(categoryTimeoutRef.current);
+    setIsCategoryOpen((prev) => !prev);
+    setIsProductOpen(false);
+  };
+
+  // Handler interaksi dropdown Produk (Desktop)
+  const handleProductMouseEnter = () => {
+    if (productTimeoutRef.current) clearTimeout(productTimeoutRef.current);
+    setIsProductOpen(true);
+  };
+
+  const handleProductMouseLeave = () => {
+    productTimeoutRef.current = setTimeout(() => {
+      setIsProductOpen(false);
+    }, 250);
+  };
+
+  const handleProductButtonClick = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (productTimeoutRef.current) clearTimeout(productTimeoutRef.current);
+    setIsProductOpen((prev) => !prev);
+    setIsCategoryOpen(false);
+  };
+
+  // Handler interaksi dropdown Kategori (Mobile / Layar Kecil)
+  const handleMobileCategoryToggle = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsMobileCategoryOpen((prev) => !prev);
+  };
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
@@ -89,13 +156,13 @@ const Navbar = () => {
             <div 
               className="nav-dropdown-wrap" 
               ref={productMenuRef}
-              onMouseEnter={() => setIsProductOpen(true)}
-              onMouseLeave={() => setIsProductOpen(false)}
+              onMouseEnter={handleProductMouseEnter}
+              onMouseLeave={handleProductMouseLeave}
             >
               <button
                 type="button"
                 className={`nav-menu-btn ${isProductOpen || location.pathname.startsWith('/katalog') ? 'active-text' : ''}`}
-                onClick={() => setIsProductOpen(!isProductOpen)}
+                onClick={handleProductButtonClick}
                 aria-expanded={isProductOpen}
               >
                 <span>Produk</span>
@@ -173,13 +240,13 @@ const Navbar = () => {
             <div 
               className="nav-dropdown-wrap" 
               ref={categoryMenuRef}
-              onMouseEnter={() => setIsCategoryOpen(true)}
-              onMouseLeave={() => setIsCategoryOpen(false)}
+              onMouseEnter={handleCategoryMouseEnter}
+              onMouseLeave={handleCategoryMouseLeave}
             >
               <button
                 type="button"
                 className={`nav-menu-btn ${isCategoryOpen ? 'active-text' : ''}`}
-                onClick={() => setIsCategoryOpen(!isCategoryOpen)}
+                onClick={handleCategoryButtonClick}
                 aria-expanded={isCategoryOpen}
               >
                 <span>Kategori</span>
@@ -271,23 +338,24 @@ const Navbar = () => {
           >
             Produk
           </Link>
-          <div className="mobile-nav-cat-dropdown">
+          <div className="mobile-nav-cat-dropdown" ref={mobileCategoryMenuRef}>
             <button
               type="button"
-              className={`mobile-nav-pill ${isCategoryOpen ? 'active' : ''}`}
-              onClick={() => setIsCategoryOpen(!isCategoryOpen)}
+              className={`mobile-nav-pill ${isMobileCategoryOpen ? 'active' : ''}`}
+              onClick={handleMobileCategoryToggle}
+              aria-expanded={isMobileCategoryOpen}
             >
               <span>Kategori</span>
-              <ChevronDown size={12} className={isCategoryOpen ? 'rotate' : ''} />
+              <ChevronDown size={12} className={isMobileCategoryOpen ? 'rotate' : ''} />
             </button>
-            {isCategoryOpen && (
+            {isMobileCategoryOpen && (
               <div className="mobile-dropdown-card">
                 {CATEGORIES.map((cat) => (
                   <Link
                     key={cat.id}
                     to={cat.id === 'semua' ? '/katalog' : `/katalog?kategori=${cat.id}`}
                     className="mobile-dropdown-item"
-                    onClick={() => setIsCategoryOpen(false)}
+                    onClick={() => setIsMobileCategoryOpen(false)}
                   >
                     <span>{cat.emoji}</span>
                     <span>{cat.name}</span>
