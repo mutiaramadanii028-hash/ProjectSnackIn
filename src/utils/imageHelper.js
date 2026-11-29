@@ -55,6 +55,14 @@ export const resolveProductImage = (imagePath, category = 'basreng') => {
     return `${cleanBase}/${cleanPath}`;
   }
 
+  // Dukungan deployment hosting statis / subpath (misal: GitHub Pages, Vercel, Netlify)
+  const baseUrl = import.meta.env?.BASE_URL || '/';
+  if (trimmed.startsWith('/') && baseUrl && baseUrl !== '/') {
+    const cleanBase = baseUrl.replace(/\/+$/, '');
+    const cleanPath = trimmed.replace(/^\/+/, '');
+    return `${cleanBase}/${cleanPath}`;
+  }
+
   return trimmed;
 };
 

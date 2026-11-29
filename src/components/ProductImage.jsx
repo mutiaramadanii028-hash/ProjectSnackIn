@@ -30,17 +30,19 @@ const ProductImage = ({
 
   const handleImageError = () => {
     const sosrengFallbacks = {
-      '/so.full.jpg': '/so.full.png',
-      '/sbbq.full.jpg': '/sbbq.full.png',
-      '/sb.full.jpg': '/sb.full.png',
-      '/sp.full.jpg': '/sp.full.png',
-      '/skp.full.jpg': '/skp.full.png',
-      '/sm.full.jpg': '/sm.full.png',
-      '/sbbq.500.jpg': '/500gr.jpg',
+      'so.full.jpg': '/so.full.png',
+      'sbbq.full.jpg': '/sbbq.full.png',
+      'sb.full.jpg': '/sb.full.png',
+      'sp.full.jpg': '/sp.full.png',
+      'skp.full.jpg': '/skp.full.png',
+      'sm.full.jpg': '/sm.full.png',
+      'sbbq.500.jpg': '/500gr.jpg',
     };
-    if (sosrengFallbacks[currentSrc]) {
-      setCurrentSrc(sosrengFallbacks[currentSrc]);
-      return;
+    for (const [key, fallbackPath] of Object.entries(sosrengFallbacks)) {
+      if (currentSrc && currentSrc.endsWith(key)) {
+        setCurrentSrc(resolveProductImage(fallbackPath, category));
+        return;
+      }
     }
     if (!hasError) {
       setHasError(true);

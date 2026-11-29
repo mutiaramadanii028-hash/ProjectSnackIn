@@ -81,7 +81,7 @@ export const PRODUCTS_DATA = [
         "weight": "250g",
         "price": 18000,
         "originalPrice": 22000,
-        "stock": 35,
+        "stock": 0,
         "image": "/Bspdj.250.png",
         "badge": "Favorit Pelanggan",
         "sku": "SNAK-BASRENG-STIK-PEDAS-DAUN-JERUK-250"
@@ -92,7 +92,7 @@ export const PRODUCTS_DATA = [
         "weight": "500g",
         "price": 25000,
         "originalPrice": 32000,
-        "stock": 20,
+        "stock": 0,
         "image": "/Bspdj.500.png",
         "badge": "Paling Puas Kiloan",
         "sku": "SNAK-BASRENG-STIK-PEDAS-DAUN-JERUK-500"
@@ -162,7 +162,7 @@ export const PRODUCTS_DATA = [
         "weight": "250g",
         "price": 18000,
         "originalPrice": 22000,
-        "stock": 35,
+        "stock": 0,
         "image": "/Bso.250.png",
         "badge": "Favorit Pelanggan",
         "sku": "SNAK-BASRENG-ORIGINAL-250"
@@ -173,7 +173,7 @@ export const PRODUCTS_DATA = [
         "weight": "500g",
         "price": 25000,
         "originalPrice": 32000,
-        "stock": 20,
+        "stock": 0,
         "image": "/Bso.500.png",
         "badge": "Paling Puas Kiloan",
         "sku": "SNAK-BASRENG-ORIGINAL-500"
@@ -243,7 +243,7 @@ export const PRODUCTS_DATA = [
         "weight": "250g",
         "price": 18000,
         "originalPrice": 22000,
-        "stock": 35,
+        "stock": 0,
         "image": "/Bsep.250.png",
         "badge": "Favorit Pelanggan",
         "sku": "SNAK-BASRENG-EXTRA-PEDAS-250"
@@ -254,7 +254,7 @@ export const PRODUCTS_DATA = [
         "weight": "500g",
         "price": 25000,
         "originalPrice": 32000,
-        "stock": 20,
+        "stock": 0,
         "image": "/Bsep.500.png",
         "badge": "Paling Puas Kiloan",
         "sku": "SNAK-BASRENG-EXTRA-PEDAS-500"
@@ -324,7 +324,7 @@ export const PRODUCTS_DATA = [
         "weight": "250g",
         "price": 18000,
         "originalPrice": 22000,
-        "stock": 35,
+        "stock": 0,
         "image": "/Bsdj.250.png",
         "badge": "Favorit Pelanggan",
         "sku": "SNAK-BASRENG-DAUN-JERUK-250"
@@ -335,7 +335,7 @@ export const PRODUCTS_DATA = [
         "weight": "500g",
         "price": 25000,
         "originalPrice": 32000,
-        "stock": 20,
+        "stock": 0,
         "image": "/Bsdj.500.png",
         "badge": "Paling Puas Kiloan",
         "sku": "SNAK-BASRENG-DAUN-JERUK-500"
@@ -405,7 +405,7 @@ export const PRODUCTS_DATA = [
         "weight": "250g",
         "price": 18000,
         "originalPrice": 22000,
-        "stock": 35,
+        "stock": 0,
         "image": "/Bsbl.250.png",
         "badge": "Favorit Pelanggan",
         "sku": "SNAK-BASRENG-BALADO-250"
@@ -416,7 +416,7 @@ export const PRODUCTS_DATA = [
         "weight": "500g",
         "price": 25000,
         "originalPrice": 32000,
-        "stock": 20,
+        "stock": 0,
         "image": "/Bsbl.500.png",
         "badge": "Paling Puas Kiloan",
         "sku": "SNAK-BASRENG-BALADO-500"
@@ -1539,7 +1539,7 @@ export const PRODUCTS_DATA = [
         "weight": "250g",
         "price": 18000,
         "originalPrice": 22000,
-        "stock": 35,
+        "stock": 0,
         "image": "/mp.250.jpg",
         "badge": "Favorit Pelanggan",
         "sku": "SNAK-MAKARONI-PEDAS-250"
@@ -1550,7 +1550,7 @@ export const PRODUCTS_DATA = [
         "weight": "500g",
         "price": 25000,
         "originalPrice": 32000,
-        "stock": 20,
+        "stock": 0,
         "image": "/mp.500.jpg",
         "badge": "Paling Puas Kiloan",
         "sku": "SNAK-MAKARONI-PEDAS-500"
@@ -1620,7 +1620,7 @@ export const PRODUCTS_DATA = [
         "weight": "250g",
         "price": 18000,
         "originalPrice": 22000,
-        "stock": 35,
+        "stock": 0,
         "image": "/mo.250.jpg",
         "badge": "Favorit Pelanggan",
         "sku": "SNAK-MAKARONI-ORIGINAL-250"
@@ -1631,7 +1631,7 @@ export const PRODUCTS_DATA = [
         "weight": "500g",
         "price": 25000,
         "originalPrice": 32000,
-        "stock": 20,
+        "stock": 0,
         "image": "/mo.500.jpg",
         "badge": "Paling Puas Kiloan",
         "sku": "SNAK-MAKARONI-ORIGINAL-500"
@@ -1701,7 +1701,7 @@ export const PRODUCTS_DATA = [
         "weight": "250g",
         "price": 18000,
         "originalPrice": 22000,
-        "stock": 35,
+        "stock": 0,
         "image": "/mb.250.jpg",
         "badge": "Favorit Pelanggan",
         "sku": "SNAK-MAKARONI-BALADO-250"
@@ -1712,7 +1712,7 @@ export const PRODUCTS_DATA = [
         "weight": "500g",
         "price": 25000,
         "originalPrice": 32000,
-        "stock": 20,
+        "stock": 0,
         "image": "/mb.500.jpg",
         "badge": "Paling Puas Kiloan",
         "sku": "SNAK-MAKARONI-BALADO-500"
@@ -1782,7 +1782,7 @@ export const PRODUCTS_DATA = [
         "weight": "250g",
         "price": 18000,
         "originalPrice": 22000,
-        "stock": 35,
+        "stock": 0,
         "image": "/mdj.250.jpg",
         "badge": "Favorit Pelanggan",
         "sku": "SNAK-MAKARONI-DAUN-JERUK-250"
@@ -1793,7 +1793,7 @@ export const PRODUCTS_DATA = [
         "weight": "500g",
         "price": 25000,
         "originalPrice": 32000,
-        "stock": 20,
+        "stock": 0,
         "image": "/mdj.500.jpg",
         "badge": "Paling Puas Kiloan",
         "sku": "SNAK-MAKARONI-DAUN-JERUK-500"
@@ -2349,7 +2349,7 @@ export const PRODUCTS_DATA = [
         "weight": "Paket Puas Mix Rasa Original dan Balado (2x 250g)",
         "price": 34000,
         "originalPrice": 42000,
-        "stock": 20,
+        "stock": 0,
         "image": "/bpu_origibal 250.png",
         "badge": "Puas Puas",
         "sku": "SNAK-PAKET-HEMAT-BASRENG-PKG-3"
@@ -2360,7 +2360,7 @@ export const PRODUCTS_DATA = [
         "weight": "Paket Kiloan Mix Rasa Original dan Balado (2x 500g)",
         "price": 47000,
         "originalPrice": 60000,
-        "stock": 15,
+        "stock": 0,
         "image": "/bkl_origibal 500.jpeg",
         "badge": "Jumbo Hemat",
         "sku": "SNAK-PAKET-HEMAT-BASRENG-PKG-4"
@@ -2485,7 +2485,7 @@ export const PRODUCTS_DATA = [
         "weight": "Paket Puas Mix Rasa Original dan Balado (2x 250g)",
         "price": 32000,
         "originalPrice": 40000,
-        "stock": 20,
+        "stock": 0,
         "image": "/mpu_origibal 250.jpeg",
         "badge": "Porsi Mantap",
         "sku": "SNAK-PAKET-HEMAT-MAKARONI-PKG-3"
@@ -2496,7 +2496,7 @@ export const PRODUCTS_DATA = [
         "weight": "Paket Kiloan Mix Rasa Original dan Balado (2x 500g)",
         "price": 45000,
         "originalPrice": 58000,
-        "stock": 12,
+        "stock": 0,
         "image": "/mkl_origibal 500.jpeg",
         "badge": "Kiloan Maknyus",
         "sku": "SNAK-PAKET-HEMAT-MAKARONI-PKG-4"
@@ -2928,7 +2928,7 @@ export const READY_SOSRENG_IDS = [
 ];
 
 const PRODUCTS_VERSION_KEY = 'snakin_products_version';
-const CURRENT_PRODUCTS_VERSION = '20261127_pricelist_ready_v4';
+const CURRENT_PRODUCTS_VERSION = '20261129_only_75_150_v5';
 
 /**
  * Mengambil semua produk camilan aktif (tersinkronisasi dengan perubahan Admin)
@@ -2988,8 +2988,11 @@ export const getActiveProducts = () => {
     const isBasrengReady = READY_BASRENG_IDS.includes(p.id);
     const isSosrengReady = READY_SOSRENG_IDS.includes(p.id);
 
-    // 1. Menu Kripca atau di luar pricelist resmi: seluruh varian stok 0 (Abu-abu)
-    if (isKripca || (!isMakaroniReady && !isBasrengReady && !isSosrengReady)) {
+    const isReadyProduct = isMakaroniReady || isBasrengReady || isSosrengReady || p.id === 'snak-paket-camilan-anak-kos';
+
+    // 1. Menu di luar daftar produk resmi (misal Keripik Kaca, Mie Lidi, camilan dummy lain):
+    // Seluruh varian ukuran stok 0 (Stok Habis / Abu-abu).
+    if (isKripca || !isReadyProduct) {
       return {
         ...p,
         sizeVariants: (p.sizeVariants || []).map((sv) => ({
@@ -2999,22 +3002,40 @@ export const getActiveProducts = () => {
       };
     }
 
-    // 2. Sosis Goreng / Sosreng: HANYA ukuran 75 gram dan 150 gram yang ready. Ukuran 250g & 500g stok 0!
-    if (isSosrengReady) {
-      return {
-        ...p,
-        sizeVariants: (p.sizeVariants || []).map((sv) => {
-          const isSmall = sv.size?.includes('75') || sv.weight === '75g' || sv.size?.includes('150') || sv.weight === '150g';
-          return {
-            ...sv,
-            stock: isSmall ? (Number(sv.stock) > 0 ? Number(sv.stock) : (sv.size?.includes('75') ? 50 : 40)) : 0
-          };
-        })
-      };
-    }
+    // 2. Untuk SEMUA produk resmi (Makaroni, Basreng, Sosreng, Paket Hemat):
+    // HANYA ukuran 75 gram dan 150 gram yang TERSEDIA (READY).
+    // Ukuran 250 gram dan 500 gram (serta ukuran > 150g lainnya) STOK 0 (Stok Habis / Abu-abu).
+    return {
+      ...p,
+      sizeVariants: (p.sizeVariants || []).map((sv) => {
+        const sizeStr = (sv.size || '').toLowerCase();
+        const weightStr = (sv.weight || '').toLowerCase();
+        
+        // Jika ukuran adalah 250g, 500g, atau kiloan -> Stok 0 (Habis)
+        const isLargeSize = sizeStr.includes('250') || sizeStr.includes('500') || sizeStr.includes('kilo') || 
+                            weightStr.includes('250') || weightStr.includes('500') || weightStr.includes('1000');
+        
+        // Ukuran 75g atau 150g -> Ready
+        const is75or150 = !isLargeSize && (
+          sizeStr.includes('75') || sizeStr.includes('150') ||
+          weightStr.includes('75') || weightStr.includes('150')
+        );
 
-    // 3. Makaroni & Basreng ready sesuai stok masing-masing ukuran
-    return p;
+        let readyStock = Number(sv.stock) || 0;
+        if (is75or150) {
+          if (readyStock <= 0) {
+            readyStock = sizeStr.includes('75') ? 50 : 40;
+          }
+        } else {
+          readyStock = 0;
+        }
+
+        return {
+          ...sv,
+          stock: readyStock
+        };
+      })
+    };
   });
 };
 
