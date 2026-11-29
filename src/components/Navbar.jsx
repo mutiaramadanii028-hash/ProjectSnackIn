@@ -34,6 +34,8 @@ const Navbar = () => {
   const mobileCategoryMenuRef = useRef(null);
   const categoryTimeoutRef = useRef(null);
   const productTimeoutRef = useRef(null);
+  const categoryWasHoveredRef = useRef(false);
+  const productWasHoveredRef = useRef(false);
 
   // Ambil query search dari URL jika ada
   useEffect(() => {
@@ -55,10 +57,10 @@ const Navbar = () => {
         setIsMobileCategoryOpen(false);
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('click', handleClickOutside);
     document.addEventListener('touchstart', handleClickOutside);
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('click', handleClickOutside);
       document.removeEventListener('touchstart', handleClickOutside);
     };
   }, []);
@@ -71,10 +73,31 @@ const Navbar = () => {
     };
   }, []);
 
+  // Navigasi langsung ke kategori camilan
+  const handleSelectCategory = (categoryId) => {
+    setIsCategoryOpen(false);
+    setIsMobileCategoryOpen(false);
+    if (categoryId === 'semua') {
+      navigate('/katalog');
+    } else {
+      navigate(`/katalog?kategori=${categoryId}`);
+    }
+  };
+
+  // Navigasi langsung ke menu produk
+  const handleSelectProduct = (path) => {
+    setIsProductOpen(false);
+    navigate(path);
+  };
+
   // Handler interaksi dropdown Kategori (Desktop)
   const handleCategoryMouseEnter = () => {
     if (categoryTimeoutRef.current) clearTimeout(categoryTimeoutRef.current);
     setIsCategoryOpen(true);
+    categoryWasHoveredRef.current = true;
+    setTimeout(() => {
+      categoryWasHoveredRef.current = false;
+    }, 400);
   };
 
   const handleCategoryMouseLeave = () => {
@@ -87,7 +110,12 @@ const Navbar = () => {
     e.preventDefault();
     e.stopPropagation();
     if (categoryTimeoutRef.current) clearTimeout(categoryTimeoutRef.current);
-    setIsCategoryOpen((prev) => !prev);
+    if (categoryWasHoveredRef.current && isCategoryOpen) {
+      setIsCategoryOpen(true);
+      categoryWasHoveredRef.current = false;
+    } else {
+      setIsCategoryOpen((prev) => !prev);
+    }
     setIsProductOpen(false);
   };
 
@@ -95,6 +123,10 @@ const Navbar = () => {
   const handleProductMouseEnter = () => {
     if (productTimeoutRef.current) clearTimeout(productTimeoutRef.current);
     setIsProductOpen(true);
+    productWasHoveredRef.current = true;
+    setTimeout(() => {
+      productWasHoveredRef.current = false;
+    }, 400);
   };
 
   const handleProductMouseLeave = () => {
@@ -107,7 +139,12 @@ const Navbar = () => {
     e.preventDefault();
     e.stopPropagation();
     if (productTimeoutRef.current) clearTimeout(productTimeoutRef.current);
-    setIsProductOpen((prev) => !prev);
+    if (productWasHoveredRef.current && isProductOpen) {
+      setIsProductOpen(true);
+      productWasHoveredRef.current = false;
+    } else {
+      setIsProductOpen((prev) => !prev);
+    }
     setIsCategoryOpen(false);
   };
 
@@ -171,67 +208,82 @@ const Navbar = () => {
 
               {isProductOpen && (
                 <div className="nav-dropdown-card">
-                  <Link
-                    to="/katalog?kategori=basreng"
-                    className="dropdown-card-item"
-                    onClick={() => setIsProductOpen(false)}
+                  <button
+                    type="button"
+                    className="dropdown-card-item dropdown-card-btn"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleSelectProduct('/katalog?kategori=basreng');
+                    }}
                   >
                     <span className="cat-drop-emoji">🍟</span>
                     <div>
                       <div className="dropdown-item-title">Basreng (Bakso Goreng)</div>
                       <div className="dropdown-item-sub">Pedas Daun Jeruk, Original, Balado (75g & 150g)</div>
                     </div>
-                  </Link>
+                  </button>
 
-                  <Link
-                    to="/katalog?kategori=makaroni-pedas"
-                    className="dropdown-card-item"
-                    onClick={() => setIsProductOpen(false)}
+                  <button
+                    type="button"
+                    className="dropdown-card-item dropdown-card-btn"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleSelectProduct('/katalog?kategori=makaroni-pedas');
+                    }}
                   >
                     <span className="cat-drop-emoji">🌶️</span>
                     <div>
                       <div className="dropdown-item-title">Makaroni Pedas</div>
                       <div className="dropdown-item-sub">Pedas Daun Jeruk, Original, Balado (75g & 150g)</div>
                     </div>
-                  </Link>
+                  </button>
 
-                  <Link
-                    to="/katalog?kategori=sosis-goreng"
-                    className="dropdown-card-item"
-                    onClick={() => setIsProductOpen(false)}
+                  <button
+                    type="button"
+                    className="dropdown-card-item dropdown-card-btn"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleSelectProduct('/katalog?kategori=sosis-goreng');
+                    }}
                   >
                     <span className="cat-drop-emoji">🌭</span>
                     <div>
                       <div className="dropdown-item-title">Sosis Goreng (Sosreng)</div>
                       <div className="dropdown-item-sub">Original, Pedas Daun Jeruk, Balado (75g & 150g)</div>
                     </div>
-                  </Link>
+                  </button>
 
-                  <Link
-                    to="/katalog?kategori=paket-bundling"
-                    className="dropdown-card-item"
-                    onClick={() => setIsProductOpen(false)}
+                  <button
+                    type="button"
+                    className="dropdown-card-item dropdown-card-btn"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleSelectProduct('/katalog?kategori=paket-bundling');
+                    }}
                   >
                     <span className="cat-drop-emoji">📦</span>
                     <div>
                       <div className="dropdown-item-title">Paket Hemat Camilan</div>
                       <div className="dropdown-item-sub">Paket 2 Pouch & 3 Pouch 150g Murah</div>
                     </div>
-                  </Link>
+                  </button>
 
                   <div style={{ height: '1px', background: 'var(--snak-cream-border)', margin: '4px 0' }} />
 
-                  <Link
-                    to="/katalog"
-                    className="dropdown-card-item"
-                    onClick={() => setIsProductOpen(false)}
+                  <button
+                    type="button"
+                    className="dropdown-card-item dropdown-card-btn"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleSelectProduct('/katalog');
+                    }}
                   >
                     <Sparkles size={16} color="var(--snak-brick)" />
                     <div>
                       <div className="dropdown-item-title">Semua Katalog Camilan</div>
                       <div className="dropdown-item-sub">Lihat seluruh produk & varian Snack.in</div>
                     </div>
-                  </Link>
+                  </button>
                 </div>
               )}
             </div>
@@ -256,18 +308,21 @@ const Navbar = () => {
               {isCategoryOpen && (
                 <div className="nav-dropdown-card">
                   {CATEGORIES.map((cat) => (
-                    <Link
+                    <button
                       key={cat.id}
-                      to={cat.id === 'semua' ? '/katalog' : `/katalog?kategori=${cat.id}`}
-                      className="dropdown-card-item"
-                      onClick={() => setIsCategoryOpen(false)}
+                      type="button"
+                      className="dropdown-card-item dropdown-card-btn"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleSelectCategory(cat.id);
+                      }}
                     >
                       <span className="cat-drop-emoji">{cat.emoji}</span>
                       <div>
                         <div className="dropdown-item-title">{cat.name}</div>
                         <div className="dropdown-item-sub">{cat.count} menu pilihan</div>
                       </div>
-                    </Link>
+                    </button>
                   ))}
                 </div>
               )}
@@ -351,15 +406,18 @@ const Navbar = () => {
             {isMobileCategoryOpen && (
               <div className="mobile-dropdown-card">
                 {CATEGORIES.map((cat) => (
-                  <Link
+                  <button
                     key={cat.id}
-                    to={cat.id === 'semua' ? '/katalog' : `/katalog?kategori=${cat.id}`}
+                    type="button"
                     className="mobile-dropdown-item"
-                    onClick={() => setIsMobileCategoryOpen(false)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleSelectCategory(cat.id);
+                    }}
                   >
-                    <span>{cat.emoji}</span>
-                    <span>{cat.name}</span>
-                  </Link>
+                    <span className="cat-drop-emoji">{cat.emoji}</span>
+                    <span className="mobile-cat-name">{cat.name}</span>
+                  </button>
                 ))}
               </div>
             )}
