@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { ShieldCheck, Lock, User, Eye, EyeOff, AlertCircle, ArrowLeft, KeyRound } from 'lucide-react';
+import { ShieldCheck, Lock, User, Eye, EyeOff, AlertCircle, ArrowLeft } from 'lucide-react';
 import { useToast } from '../../context/ToastContext';
 import { apiService } from '../../services/api';
 import SnakLogo from '../../components/SnakLogo';
@@ -15,13 +15,6 @@ const AdminLoginPage = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-
-  const handleFillAdminDemo = () => {
-    setIdentifier('admin');
-    setPassword('admin123');
-    setErrorMessage('');
-    addToast('Kredensial Admin Snack.in otomatis diisikan!', 'info');
-  };
 
   const handleLoginSubmit = async (e) => {
     e.preventDefault();
@@ -62,18 +55,6 @@ const AdminLoginPage = () => {
           <p className="admin-login-subtitle">
             Masuk untuk mengelola produk, foto, varian ukuran, stok, pesanan pelanggan, dan informasi toko.
           </p>
-        </div>
-
-        {/* Petunjuk Kredensial Login Admin (Verifikasi Password Hash) */}
-        <div className="admin-hint-box">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 800, marginBottom: '4px' }}>
-            <KeyRound size={14} /> Akses Login Khusus Administrator:
-          </div>
-          <div>Username / Email: <strong>admin</strong> (atau <strong>admin@snack.in</strong>)</div>
-          <div>Password: <strong>admin123</strong> <em>(Terverifikasi via BCRYPT Hash di Database)</em></div>
-          <button type="button" className="btn-fill-admin" onClick={handleFillAdminDemo}>
-            ⚡ Klik untuk Mengisi Otomatis
-          </button>
         </div>
 
         {errorMessage && (
