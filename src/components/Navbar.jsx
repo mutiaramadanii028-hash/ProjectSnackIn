@@ -11,7 +11,8 @@ import {
   Utensils, 
   Zap, 
   Smile, 
-  ExternalLink 
+  ExternalLink,
+  ShieldCheck 
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { STORE_INFO, CATEGORIES } from '../data/productsData';
@@ -152,9 +153,19 @@ const Navbar = () => {
             >
               Pesanan
             </Link>
+
+            {/* Menu Admin Terintegrasi */}
+            <Link
+              to="/admin"
+              className={`nav-menu-pill nav-admin-pill ${location.pathname.startsWith('/admin') ? 'active' : ''}`}
+              title="Masuk ke Panel Pengelolaan Admin"
+            >
+              <ShieldCheck size={15} />
+              <span>Admin</span>
+            </Link>
           </nav>
 
-          {/* Kolom Kanan: Search Bar Pill & Keranjang Belanja */}
+          {/* Kolom Kanan: Search Bar Pill, Tombol Admin & Keranjang Belanja */}
           <div className="header-right-tools">
             {/* Search Pill Input */}
             <form className="search-pill-form" onSubmit={handleSearchSubmit}>
@@ -170,6 +181,17 @@ const Navbar = () => {
                 <Search size={16} />
               </button>
             </form>
+
+            {/* Tombol Cepat Akses Admin */}
+            <Link
+              to="/admin"
+              className="nav-admin-quick-btn"
+              title="Panel Pengelolaan Admin Snack.in"
+              aria-label="Panel Pengelolaan Admin"
+            >
+              <ShieldCheck size={16} />
+              <span className="admin-quick-text">Admin</span>
+            </Link>
 
             {/* Tombol Keranjang Belanja */}
             <Link to="/keranjang" className="cart-circle-btn" aria-label="Keranjang Belanja">

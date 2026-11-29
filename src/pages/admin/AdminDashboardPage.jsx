@@ -450,7 +450,7 @@ const AdminDashboardPage = () => {
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <span className="admin-status-pill">● Mode Admin Terverifikasi</span>
-            <Link to="/" target="_blank" className="btn btn-outline btn-sm">
+            <Link to="/" className="btn btn-outline btn-sm" title="Kembali ke halaman toko publik">
               <ExternalLink size={14} /> Lihat Toko Publik
             </Link>
             <button

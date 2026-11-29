@@ -345,6 +345,52 @@
   }
 }
 
+/* Tombol Panel Admin Terintegrasi di Navigasi */
+.nav-menu-pill.nav-admin-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--snak-cream-soft);
+  color: var(--snak-red);
+  border: 1px solid var(--snak-cream-border);
+}
+
+.nav-menu-pill.nav-admin-pill:hover {
+  background: var(--snak-red);
+  color: #FFFFFF;
+  border-color: var(--snak-red);
+}
+
+/* Tombol Cepat Panel Admin di Header Tools */
+.nav-admin-quick-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: var(--snak-cream-soft);
+  color: var(--snak-red);
+  border: 1.5px solid var(--snak-cream-border);
+  border-radius: var(--snak-radius-full);
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.nav-admin-quick-btn:hover {
+  background: var(--snak-red);
+  color: #FFFFFF;
+  border-color: var(--snak-red);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(211, 47, 47, 0.25);
+}
+
+.nav-admin-quick-btn:active {
+  transform: scale(0.96);
+}
+
 /* Responsiveness */
 @media (max-width: 992px) {
   .header-nav-center {
@@ -352,6 +398,19 @@
   }
   .header-right-tools {
     max-width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .nav-admin-quick-btn .admin-quick-text {
+    display: none;
+  }
+  .nav-admin-quick-btn {
+    padding: 8px;
+    width: 42px;
+    height: 42px;
+    justify-content: center;
+    border-radius: 50%;
   }
 }
 

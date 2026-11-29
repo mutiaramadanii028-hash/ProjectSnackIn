@@ -47,6 +47,8 @@ const Footer = () => {
           <ul className="footer-links-list">
             <li><Link to="/">Beranda</Link></li>
             <li><Link to="/katalog">Produk</Link></li>
+            <li><Link to="/pesanan">Pesanan Pelanggan</Link></li>
+            <li><Link to="/admin">Panel Admin</Link></li>
             <li><a href="#kenapa-snackin">Tentang Kami</a></li>
             <li>
               <a 
