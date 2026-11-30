@@ -59,9 +59,9 @@ const INITIAL_DEMO_USERS = [
           }
         ],
         subtotal: 49500,
-        shippingCost: 10000,
+        shippingCost: 0,
         discount: 5000,
-        total: 54500,
+        total: 44500,
         paymentMethod: 'ShopeePay',
         trackingNumber: 'SNK-EXP-99281726'
       }

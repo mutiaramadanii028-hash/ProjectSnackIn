@@ -221,8 +221,8 @@ export const CartProvider = ({ children }) => {
       .reduce((acc, item) => acc + item.quantity, 0);
   }, [cartItems]);
 
-  // Ongkos kirim standar flat
-  const baseShippingCost = selectedItemCount > 0 ? 12000 : 0;
+  // Ongkos kirim dibuat 0 semua (Gratis Ongkir ke seluruh Indonesia)
+  const baseShippingCost = 0;
 
   // Hitung diskon voucher
   const voucherDiscount = useMemo(() => {
@@ -236,13 +236,9 @@ export const CartProvider = ({ children }) => {
     return 0;
   }, [appliedVoucher, selectedSubtotal]);
 
-  // Potongan ongkir voucher
-  const shippingDiscount = useMemo(() => {
-    if (!appliedVoucher || !appliedVoucher.shippingDiscount) return 0;
-    return Math.min(appliedVoucher.shippingDiscount, baseShippingCost);
-  }, [appliedVoucher, baseShippingCost]);
-
-  const finalShippingCost = Math.max(0, baseShippingCost - shippingDiscount);
+  // Potongan ongkir voucher (ongkir sudah Rp 0)
+  const shippingDiscount = 0;
+  const finalShippingCost = 0;
 
   // Perhitungan Berat Pesanan (Ketentuan Estimasi Waktu Pesanan > 1 Kg)
   // Total berat seluruh item di keranjang (dalam satuan gram)

@@ -833,9 +833,7 @@ export const buildWhatsAppOrderMessage = (order) => {
   if (order.discount > 0) {
     message += `- Diskon Voucher: -${formatRupiah(order.discount)}\n`;
   }
-  if (order.shippingCost > 0) {
-    message += `- Ongkos Kirim: ${formatRupiah(order.shippingCost)}\n`;
-  }
+  message += `- Ongkos Kirim: ${order.shippingCost > 0 ? formatRupiah(order.shippingCost) : 'GRATIS (Rp 0)'}\n`;
   message += `- TOTAL TAGIHAN: ${formatRupiah(order.grandTotal)}\n`;
   if (totalWeightInGrams > 0) {
     message += `- Total Berat: ${formatWeightDisplay(totalWeightInGrams)}\n`;

@@ -342,12 +342,12 @@ const OrdersPage = () => {
                       <span>{formatRupiah(order.subtotal)}</span>
                     </div>
 
-                    {order.shippingCost > 0 && (
-                      <div className="order-info-line">
-                        <span>Ongkos Kirim:</span>
-                        <span>{formatRupiah(order.shippingCost)}</span>
-                      </div>
-                    )}
+                    <div className="order-info-line">
+                      <span>Ongkos Kirim:</span>
+                      <span style={{ color: (order.shippingCost || 0) === 0 ? 'var(--snak-green-ready, #16A34A)' : 'inherit', fontWeight: (order.shippingCost || 0) === 0 ? 600 : 400 }}>
+                        {(order.shippingCost || 0) === 0 ? 'GRATIS (Rp 0)' : formatRupiah(order.shippingCost)}
+                      </span>
+                    </div>
 
                     {order.discount > 0 && (
                       <div className="order-info-line" style={{ color: '#2E7D32' }}>

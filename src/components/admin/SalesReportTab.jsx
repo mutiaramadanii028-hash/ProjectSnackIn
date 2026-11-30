@@ -1182,12 +1182,12 @@ const SalesReportTab = ({ ordersList = [], onRefreshData }) => {
                   <span>Subtotal Produk:</span>
                   <span>{formatRupiah(selectedOrderModal.subtotal)}</span>
                 </div>
-                {selectedOrderModal.shippingCost > 0 && (
-                  <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                    <span>Ongkos Kirim:</span>
-                    <span>{formatRupiah(selectedOrderModal.shippingCost)}</span>
-                  </div>
-                )}
+                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <span>Ongkos Kirim:</span>
+                  <span style={{ color: (selectedOrderModal.shippingCost || 0) === 0 ? 'var(--snak-green-ready, #16A34A)' : 'inherit', fontWeight: (selectedOrderModal.shippingCost || 0) === 0 ? 600 : 400 }}>
+                    {(selectedOrderModal.shippingCost || 0) === 0 ? 'GRATIS (Rp 0)' : formatRupiah(selectedOrderModal.shippingCost)}
+                  </span>
+                </div>
                 {selectedOrderModal.discount > 0 && (
                   <div style={{ display: 'flex', justifyContent: 'space-between', color: '#2E7D32' }}>
                     <span>Diskon Voucher:</span>

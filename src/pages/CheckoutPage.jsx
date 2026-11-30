@@ -27,10 +27,10 @@ import ProductImage from '../components/ProductImage';
 import '../styles/cart.css';
 
 const COURIER_OPTIONS = [
-  { id: 'jnt', name: 'J&T Express', desc: 'Estimasi 1-2 Hari Kerja', price: 12000 },
-  { id: 'sicepat', name: 'SiCepat REG', desc: 'Estimasi 1-2 Hari Kerja', price: 13000 },
-  { id: 'jne', name: 'JNE Reguler', desc: 'Estimasi 2-3 Hari Kerja', price: 14000 },
-  { id: 'gosend', name: 'GoSend Instant', desc: 'Area Bandung (Maks 3 Jam)', price: 22000 }
+  { id: 'jnt', name: 'J&T Express (Gratis Ongkir)', desc: 'Estimasi 1-2 Hari Kerja', price: 0 },
+  { id: 'sicepat', name: 'SiCepat REG (Gratis Ongkir)', desc: 'Estimasi 1-2 Hari Kerja', price: 0 },
+  { id: 'jne', name: 'JNE Reguler (Gratis Ongkir)', desc: 'Estimasi 2-3 Hari Kerja', price: 0 },
+  { id: 'gosend', name: 'GoSend Instant (Gratis Ongkir)', desc: 'Area Bandung (Maks 3 Jam)', price: 0 }
 ];
 
 const PAYMENT_OPTIONS = [
@@ -79,9 +79,9 @@ const CheckoutPage = () => {
   const [completedOrder, setCompletedOrder] = useState(null);
   const [copiedOrderNumber, setCopiedOrderNumber] = useState(false);
 
-  const shippingCost = selectedCourier.price;
-  const netShipping = Math.max(0, shippingCost - (shippingDiscount || 0));
-  const finalTotal = Math.max(0, selectedSubtotal - voucherDiscount + netShipping);
+  const shippingCost = 0;
+  const netShipping = 0;
+  const finalTotal = Math.max(0, selectedSubtotal - voucherDiscount);
 
   // Proses Checkout & Simpan Pesanan (Ketentuan 1, 3, 4, 5, 6, 7)
   const handlePlaceOrder = (e) => {
@@ -524,8 +524,8 @@ const CheckoutPage = () => {
                   >
                     <span style={{ fontWeight: 800, fontSize: '0.9rem' }}>{c.name}</span>
                     <span style={{ fontSize: '0.75rem', color: '#777' }}>{c.desc}</span>
-                    <span style={{ fontWeight: 800, color: 'var(--snak-red)', fontSize: '0.88rem' }}>
-                      {formatRupiah(c.price)}
+                    <span style={{ fontWeight: 800, color: 'var(--snak-green-ready, #16A34A)', fontSize: '0.88rem' }}>
+                      GRATIS (Rp 0)
                     </span>
                   </div>
                 ))}
@@ -578,8 +578,10 @@ const CheckoutPage = () => {
               </div>
 
               <div className="summary-row">
-                <span>Ongkir ({selectedCourier.name}):</span>
-                <span>{formatRupiah(shippingCost)}</span>
+                <span>Ongkos Kirim ({selectedCourier.name}):</span>
+                <span style={{ color: 'var(--snak-green-ready, #16A34A)', fontWeight: 700 }}>
+                  GRATIS (Rp 0)
+                </span>
               </div>
 
               {shippingDiscount > 0 && (

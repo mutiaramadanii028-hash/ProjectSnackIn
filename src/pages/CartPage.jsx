@@ -501,21 +501,8 @@ const CartPage = () => {
 
             <div className="summary-row">
               <span>Estimasi Ongkos Kirim:</span>
-              <span>
-                {selectedItemCount > 0 ? (
-                  shippingDiscount > 0 ? (
-                    <>
-                      <span style={{ textDecoration: 'line-through', color: '#999', marginRight: '6px' }}>
-                        {formatRupiah(baseShippingCost)}
-                      </span>
-                      {finalShippingCost === 0 ? 'GRATIS' : formatRupiah(finalShippingCost)}
-                    </>
-                  ) : (
-                    formatRupiah(baseShippingCost)
-                  )
-                ) : (
-                  'Rp 0'
-                )}
+              <span style={{ color: 'var(--snak-green-ready, #16A34A)', fontWeight: 700 }}>
+                GRATIS (Rp 0)
               </span>
             </div>
           </div>
