@@ -78,7 +78,7 @@ const AdminDashboardPage = () => {
     description: '',
     mainImage: '/Bspdj.full.png',
     sizeVariants: [
-      { size: '75 gram', weight: '75g', price: 5000, stock: 50, image: '/Bspdj.75.png' },
+      { size: '75 gram', weight: '75g', price: 5000, stock: 0, image: '/Bspdj.75.png' },
       { size: '150 gram', weight: '150g', price: 10000, stock: 40, image: '/Bspdj.150.png' },
       { size: '250 gram', weight: '250g', price: 18000, stock: 0, image: '/Bspdj.250.png' },
       { size: '500 gram', weight: '500g', price: 25000, stock: 0, image: '/Bspdj.500.png' }
@@ -325,7 +325,7 @@ const AdminDashboardPage = () => {
       description: '',
       mainImage: '/Bspdj.full.png',
       sizeVariants: [
-        { size: '75 gram', weight: '75g', price: 5000, stock: 50, image: '/Bspdj.75.png' },
+        { size: '75 gram', weight: '75g', price: 5000, stock: 0, image: '/Bspdj.75.png' },
         { size: '150 gram', weight: '150g', price: 10000, stock: 40, image: '/Bspdj.150.png' },
         { size: '250 gram', weight: '250g', price: 18000, stock: 0, image: '/Bspdj.250.png' },
         { size: '500 gram', weight: '500g', price: 25000, stock: 0, image: '/Bspdj.500.png' }

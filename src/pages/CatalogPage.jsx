@@ -106,7 +106,7 @@ const CatalogPage = () => {
       <div className="demo-data-notice" style={{ marginTop: '20px' }}>
         <Info size={18} />
         <span>
-          <strong>Katalog Camilan Kiloan:</strong> Seluruh camilan resmi Snack.in tersedia dalam pilihan ukuran 75 gram dan 150 gram siap kirim. Klik pada produk untuk memilih ukuran dan melihat harga dinamisnya.
+          <strong>Katalog Camilan Kiloan:</strong> Seluruh camilan resmi Snack.in tersedia dalam pilihan ukuran 150 gram siap kirim. Klik pada produk untuk melihat varian dan harga dinamisnya.
         </span>
       </div>
 

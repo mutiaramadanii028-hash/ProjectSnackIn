@@ -59,7 +59,7 @@ export const PRODUCTS_DATA = [
         "weight": "75g",
         "price": 5000,
         "originalPrice": 7000,
-        "stock": 50,
+        "stock": 0,
         "image": "/Bspdj.75.png",
         "badge": "Ukuran Mini Hemat",
         "sku": "SNAK-BASRENG-STIK-PEDAS-DAUN-JERUK-75"
@@ -140,7 +140,7 @@ export const PRODUCTS_DATA = [
         "weight": "75g",
         "price": 5000,
         "originalPrice": 7000,
-        "stock": 50,
+        "stock": 0,
         "image": "/Bso.75.png",
         "badge": "Ukuran Mini Hemat",
         "sku": "SNAK-BASRENG-ORIGINAL-75"
@@ -221,7 +221,7 @@ export const PRODUCTS_DATA = [
         "weight": "75g",
         "price": 5000,
         "originalPrice": 7000,
-        "stock": 50,
+        "stock": 0,
         "image": "/Bsep.75.png",
         "badge": "Ukuran Mini Hemat",
         "sku": "SNAK-BASRENG-EXTRA-PEDAS-75"
@@ -302,7 +302,7 @@ export const PRODUCTS_DATA = [
         "weight": "75g",
         "price": 5000,
         "originalPrice": 7000,
-        "stock": 50,
+        "stock": 0,
         "image": "/Bsdj.75.png",
         "badge": "Ukuran Mini Hemat",
         "sku": "SNAK-BASRENG-DAUN-JERUK-75"
@@ -383,7 +383,7 @@ export const PRODUCTS_DATA = [
         "weight": "75g",
         "price": 5000,
         "originalPrice": 7000,
-        "stock": 50,
+        "stock": 0,
         "image": "/Bsbl.75.png",
         "badge": "Ukuran Mini Hemat",
         "sku": "SNAK-BASRENG-BALADO-75"
@@ -475,7 +475,7 @@ export const PRODUCTS_DATA = [
         "weight": "150g",
         "price": 10000,
         "originalPrice": 13000,
-        "stock": 0,
+        "stock": 40,
         "image": "/Bsbbq.150.png",
         "badge": "Pas Buat Nonton",
         "sku": "SNAK-BASRENG-BBQ-150"
@@ -556,7 +556,7 @@ export const PRODUCTS_DATA = [
         "weight": "150g",
         "price": 10000,
         "originalPrice": 13000,
-        "stock": 0,
+        "stock": 40,
         "image": "/kro.150.jpeg",
         "badge": "Pas Buat Nonton",
         "sku": "SNAK-KERIPIK-KACA-ORIGINAL-150"
@@ -637,7 +637,7 @@ export const PRODUCTS_DATA = [
         "weight": "150g",
         "price": 10000,
         "originalPrice": 13000,
-        "stock": 0,
+        "stock": 40,
         "image": "/krp.150.jpeg",
         "badge": "Pas Buat Nonton",
         "sku": "SNAK-KERIPIK-KACA-PEDAS-150"
@@ -718,7 +718,7 @@ export const PRODUCTS_DATA = [
         "weight": "150g",
         "price": 10000,
         "originalPrice": 13000,
-        "stock": 0,
+        "stock": 40,
         "image": "/krdj.150.jpeg",
         "badge": "Pas Buat Nonton",
         "sku": "SNAK-KERIPIK-KACA-DAUN-JERUK-150"
@@ -799,7 +799,7 @@ export const PRODUCTS_DATA = [
         "weight": "150g",
         "price": 10000,
         "originalPrice": 13000,
-        "stock": 0,
+        "stock": 40,
         "image": "/krbl.150.jpeg",
         "badge": "Pas Buat Nonton",
         "sku": "SNAK-KERIPIK-KACA-BALADO-150"
@@ -880,7 +880,7 @@ export const PRODUCTS_DATA = [
         "weight": "150g",
         "price": 10000,
         "originalPrice": 13000,
-        "stock": 0,
+        "stock": 40,
         "image": "/krlp.150.jpeg",
         "badge": "Pas Buat Nonton",
         "sku": "SNAK-KERIPIK-KACA-LEVEL-PEDAS-150"
@@ -961,7 +961,7 @@ export const PRODUCTS_DATA = [
         "weight": "150g",
         "price": 10000,
         "originalPrice": 13000,
-        "stock": 0,
+        "stock": 40,
         "image": "",
         "badge": "Pas Buat Nonton",
         "sku": "SNAK-KERIPIK-KACA-KEMASAN-MINI-150"
@@ -1031,7 +1031,7 @@ export const PRODUCTS_DATA = [
         "weight": "75g",
         "price": 6000,
         "originalPrice": 8000,
-        "stock": 50,
+        "stock": 0,
         "image": "/so.75.jpg",
         "badge": "Ukuran Mini Hemat",
         "sku": "SNAK-SOSIS-GORENG-ORIGINAL-75"
@@ -1112,7 +1112,7 @@ export const PRODUCTS_DATA = [
         "weight": "75g",
         "price": 6000,
         "originalPrice": 8000,
-        "stock": 50,
+        "stock": 0,
         "image": "/sp.75.jpg",
         "badge": "Ukuran Mini Hemat",
         "sku": "SNAK-SOSIS-GORENG-PEDAS-75"
@@ -1193,7 +1193,7 @@ export const PRODUCTS_DATA = [
         "weight": "75g",
         "price": 6000,
         "originalPrice": 8000,
-        "stock": 50,
+        "stock": 0,
         "image": "/sb.75.jpg",
         "badge": "Ukuran Mini Hemat",
         "sku": "SNAK-SOSIS-GORENG-BALADO-75"
@@ -1285,7 +1285,7 @@ export const PRODUCTS_DATA = [
         "weight": "150g",
         "price": 12000,
         "originalPrice": 15000,
-        "stock": 0,
+        "stock": 40,
         "image": "/sbbq.150.jpg",
         "badge": "Pas Buat Nonton",
         "sku": "SNAK-SOSIS-GORENG-BBQ-150"
@@ -1355,7 +1355,7 @@ export const PRODUCTS_DATA = [
         "weight": "75g",
         "price": 6000,
         "originalPrice": 8000,
-        "stock": 50,
+        "stock": 0,
         "image": "/skp.75.jpg",
         "badge": "Ukuran Mini Hemat",
         "sku": "SNAK-SOSIS-KERING-PEDAS-75"
@@ -1447,7 +1447,7 @@ export const PRODUCTS_DATA = [
         "weight": "150g",
         "price": 12000,
         "originalPrice": 15000,
-        "stock": 0,
+        "stock": 40,
         "image": "/sm.150.jpg",
         "badge": "Pas Buat Nonton",
         "sku": "SNAK-SOSIS-GORENG-MINI-150"
@@ -1517,7 +1517,7 @@ export const PRODUCTS_DATA = [
         "weight": "75g",
         "price": 5000,
         "originalPrice": 7000,
-        "stock": 50,
+        "stock": 0,
         "image": "/mp.75.jpg",
         "badge": "Ukuran Mini Hemat",
         "sku": "SNAK-MAKARONI-PEDAS-75"
@@ -1598,7 +1598,7 @@ export const PRODUCTS_DATA = [
         "weight": "75g",
         "price": 5000,
         "originalPrice": 7000,
-        "stock": 50,
+        "stock": 0,
         "image": "/mo.75.jpg",
         "badge": "Ukuran Mini Hemat",
         "sku": "SNAK-MAKARONI-ORIGINAL-75"
@@ -1679,7 +1679,7 @@ export const PRODUCTS_DATA = [
         "weight": "75g",
         "price": 5000,
         "originalPrice": 7000,
-        "stock": 50,
+        "stock": 0,
         "image": "/mb.75.jpg",
         "badge": "Ukuran Mini Hemat",
         "sku": "SNAK-MAKARONI-BALADO-75"
@@ -1760,7 +1760,7 @@ export const PRODUCTS_DATA = [
         "weight": "75g",
         "price": 5000,
         "originalPrice": 7000,
-        "stock": 50,
+        "stock": 0,
         "image": "/mdj.75.jpg",
         "badge": "Ukuran Mini Hemat",
         "sku": "SNAK-MAKARONI-DAUN-JERUK-75"
@@ -1852,7 +1852,7 @@ export const PRODUCTS_DATA = [
         "weight": "150g",
         "price": 10000,
         "originalPrice": 13000,
-        "stock": 0,
+        "stock": 40,
         "image": "/mbq.150.jpg",
         "badge": "Pas Buat Nonton",
         "sku": "SNAK-MAKARONI-BBQ-150"
@@ -1933,7 +1933,7 @@ export const PRODUCTS_DATA = [
         "weight": "150g",
         "price": 10000,
         "originalPrice": 13000,
-        "stock": 0,
+        "stock": 40,
         "image": "/mep.150.jpg",
         "badge": "Pas Buat Nonton",
         "sku": "SNAK-MAKARONI-EXTRA-PEDAS-150"
@@ -2014,7 +2014,7 @@ export const PRODUCTS_DATA = [
         "weight": "150g",
         "price": 10000,
         "originalPrice": 13000,
-        "stock": 0,
+        "stock": 40,
         "image": "/ml.150.jpeg",
         "badge": "Pas Buat Nonton",
         "sku": "SNAK-MIE-LIDI-PEDAS-150"
@@ -2095,7 +2095,7 @@ export const PRODUCTS_DATA = [
         "weight": "150g",
         "price": 10000,
         "originalPrice": 13000,
-        "stock": 0,
+        "stock": 40,
         "image": "/ks.150.jpeg",
         "badge": "Pas Buat Nonton",
         "sku": "SNAK-KERIPIK-SINGKONG-BALADO-150"
@@ -2176,7 +2176,7 @@ export const PRODUCTS_DATA = [
         "weight": "150g",
         "price": 10000,
         "originalPrice": 13000,
-        "stock": 0,
+        "stock": 40,
         "image": "/cc.150.jpeg",
         "badge": "Pas Buat Nonton",
         "sku": "SNAK-PAKET-CAMILAN-CAMPUR-150"
@@ -2257,7 +2257,7 @@ export const PRODUCTS_DATA = [
         "weight": "150g",
         "price": 10000,
         "originalPrice": 13000,
-        "stock": 0,
+        "stock": 40,
         "image": "/ktp.150.jpeg",
         "badge": "Pas Buat Nonton",
         "sku": "SNAK-KACANG-TELUR-PEDAS-150"
@@ -2928,7 +2928,7 @@ export const READY_SOSRENG_IDS = [
 ];
 
 const PRODUCTS_VERSION_KEY = 'snakin_products_version';
-const CURRENT_PRODUCTS_VERSION = '20261130_only_75_150_v8';
+const CURRENT_PRODUCTS_VERSION = '20261130_only_150g_v9';
 
 /**
  * Mengambil semua produk camilan aktif (tersinkronisasi dengan perubahan Admin)
@@ -3003,30 +3003,25 @@ export const getActiveProducts = () => {
     }
 
     // 2. Untuk SEMUA produk resmi (Makaroni, Basreng, Sosreng, Paket Hemat):
-    // HANYA ukuran 75 gram dan 150 gram yang TERSEDIA (READY).
-    // Ukuran 250 gram dan 500 gram (serta ukuran > 150g lainnya) STOK 0 (Stok Habis / Abu-abu).
+    // HANYA ukuran 150 gram yang TERSEDIA (READY).
+    // Ukuran 75 gram, 250 gram, dan 500 gram (serta ukuran lainnya) STOK 0 (Stok Habis / Abu-abu).
     return {
       ...p,
       sizeVariants: (p.sizeVariants || []).map((sv) => {
         const sizeStr = (sv.size || '').toLowerCase();
         const weightStr = (sv.weight || '').toLowerCase();
         
-        // Jika ukuran adalah 250g, 500g, atau kiloan -> Stok 0 (Habis)
-        const isLargeSize = sizeStr.includes('250') || sizeStr.includes('500') || sizeStr.includes('kilo') || 
-                            weightStr.includes('250') || weightStr.includes('500') || weightStr.includes('1000');
-        
-        // Ukuran 75g atau 150g -> Ready
-        const is75or150 = !isLargeSize && (
-          sizeStr.includes('75') || sizeStr.includes('150') ||
-          weightStr.includes('75') || weightStr.includes('150')
+        // Cek apakah varian ini adalah ukuran 150g
+        const is150g = (
+          (sizeStr.includes('150') || weightStr.includes('150')) &&
+          !sizeStr.includes('250') && !weightStr.includes('250')
         );
 
-        let readyStock = Number(sv.stock) || 0;
-        if (is75or150) {
-          if (readyStock <= 0) {
-            readyStock = sizeStr.includes('75') ? 50 : 40;
-          }
+        let readyStock = 0;
+        if (is150g) {
+          readyStock = Number(sv.stock) > 0 ? Number(sv.stock) : 40;
         } else {
+          // Ukuran 75g, 250g, 500g, kiloan stok 0 (Stok Habis / Abu-abu)
           readyStock = 0;
         }
 
