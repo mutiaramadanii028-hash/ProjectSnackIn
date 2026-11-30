@@ -12,8 +12,10 @@
     <script>
       // SPA redirect fallback for GitHub Pages & static hosting
       sessionStorage.redirect = location.href;
+      var path = location.pathname;
+      var targetBase = path.indexOf('/ProjectSnackIn') === 0 ? '/ProjectSnackIn/' : '/';
+      location.replace(targetBase);
     </script>
-    <meta http-equiv="refresh" content="0;URL='/'" />
   </head>
   <body>
     <div id="root"></div>

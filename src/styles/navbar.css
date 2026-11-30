@@ -504,6 +504,19 @@
   color: var(--snak-red);
 }
 
+.mobile-nav-pill.mobile-nav-admin-pill {
+  color: var(--snak-red);
+  background: var(--snak-cream-soft);
+  border-color: rgba(211, 47, 47, 0.3);
+}
+
+.mobile-nav-pill.mobile-nav-admin-pill:hover,
+.mobile-nav-pill.mobile-nav-admin-pill.active {
+  background: var(--snak-red);
+  color: #FFFFFF;
+  border-color: var(--snak-red);
+}
+
 @media (max-width: 992px) {
   .nav-menu-pill {
     padding: 7px 12px;
@@ -529,18 +542,31 @@
   .header-right-tools {
     max-width: 100%;
   }
+  /* Di layar HP/tablet, tombol Admin tampil jelas di mobile sub-nav, sembunyikan dari header tools atas */
+  .header-right-tools .nav-admin-quick-btn {
+    display: none;
+  }
+  .header-main-content {
+    gap: 12px;
+  }
 }
 
 @media (max-width: 576px) {
-  .nav-admin-quick-btn .admin-quick-text {
-    display: none;
+  .header-main-content {
+    gap: 8px;
   }
-  .nav-admin-quick-btn {
-    padding: 8px;
-    width: 42px;
-    height: 42px;
-    justify-content: center;
-    border-radius: 50%;
+  .header-right-tools {
+    gap: 6px;
+  }
+  .search-pill-form {
+    padding: 5px 10px;
+  }
+  .search-pill-input {
+    font-size: 0.78rem;
+  }
+  .cart-circle-btn {
+    width: 36px;
+    height: 36px;
   }
 }
 

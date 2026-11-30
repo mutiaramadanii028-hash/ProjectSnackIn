@@ -428,6 +428,14 @@ const Navbar = () => {
           >
             Pesanan
           </Link>
+          <Link
+            to="/admin"
+            className={`mobile-nav-pill mobile-nav-admin-pill ${location.pathname.startsWith('/admin') ? 'active' : ''}`}
+            title="Panel Admin Snack.in"
+          >
+            <ShieldCheck size={12} />
+            <span>Admin</span>
+          </Link>
         </div>
       </div>
     </header>

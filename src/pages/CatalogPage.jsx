@@ -106,13 +106,38 @@ const CatalogPage = () => {
       <div className="demo-data-notice" style={{ marginTop: '20px' }}>
         <Info size={18} />
         <span>
-          <strong>Katalog Camilan Kiloan:</strong> Seluruh camilan tersedia dalam berbagai pilihan ukuran (75g, 150g, 250g, 500g). Klik pada produk untuk memilih ukuran dan melihat harga dinamisnya.
+          <strong>Katalog Camilan Kiloan:</strong> Seluruh camilan resmi Snack.in tersedia dalam pilihan ukuran 75 gram dan 150 gram siap kirim. Klik pada produk untuk memilih ukuran dan melihat harga dinamisnya.
         </span>
       </div>
 
       <div className="catalog-page-layout">
         {/* Bagian Utama Katalog */}
         <main className="catalog-main">
+          {/* Quick Category Filter Pills (Sangat Mudah Digunakan di HP & Layar Sentuh) */}
+          <div className="catalog-category-tabs" aria-label="Filter Kategori Camilan">
+            {CATEGORIES.map((cat) => {
+              const isSelected = selectedCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  className={`catalog-cat-pill ${isSelected ? 'active' : ''}`}
+                  onClick={() => {
+                    setSelectedCategory(cat.id);
+                    if (cat.id === 'semua') {
+                      navigate('/katalog');
+                    } else {
+                      navigate(`/katalog?kategori=${cat.id}`);
+                    }
+                  }}
+                >
+                  <span className="cat-pill-emoji">{cat.emoji}</span>
+                  <span>{cat.name}</span>
+                </button>
+              );
+            })}
+          </div>
+
           {/* Header Sorting Bar */}
           <div className="catalog-content-header">
             <div className="sort-group">

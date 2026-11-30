@@ -61,11 +61,20 @@ function AppLayout() {
   );
 }
 
-function App() {
-  const routerBase = import.meta.env.BASE_URL || '/';
+// Dapatkan base path router dinamis untuk mendukung Vercel, GitHub Pages (/ProjectSnackIn), dan Localhost
+function getRouterBasename() {
+  if (typeof window !== 'undefined') {
+    const pathname = window.location.pathname;
+    if (pathname.includes('/ProjectSnackIn')) {
+      return '/ProjectSnackIn';
+    }
+  }
+  return '/';
+}
 
+function App() {
   return (
-    <Router basename={routerBase}>
+    <Router basename={getRouterBasename()}>
       <ToastProvider>
         <AuthProvider>
           <CartProvider>

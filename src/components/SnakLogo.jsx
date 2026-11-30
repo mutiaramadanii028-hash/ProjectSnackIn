@@ -1,4 +1,5 @@
 import React from 'react';
+import { resolveProductImage } from '../utils/imageHelper';
 
 /**
  * Komponen Logo Asli Snack.in
@@ -29,7 +30,7 @@ const SnakLogo = ({ size = 'md', className = '', showTagline = true, ...props })
       {...props}
     >
       <img
-        src="/snak-logo.svg"
+        src={resolveProductImage('/snak-logo.svg')}
         alt="Logo Asli Snack.in — Camilan Enak, Gak Perlu Banyak"
         style={{
           height: '100%',

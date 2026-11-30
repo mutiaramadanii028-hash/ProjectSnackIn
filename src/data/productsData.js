@@ -2928,7 +2928,7 @@ export const READY_SOSRENG_IDS = [
 ];
 
 const PRODUCTS_VERSION_KEY = 'snakin_products_version';
-const CURRENT_PRODUCTS_VERSION = '20261129_only_75_150_v5';
+const CURRENT_PRODUCTS_VERSION = '20261130_only_75_150_v8';
 
 /**
  * Mengambil semua produk camilan aktif (tersinkronisasi dengan perubahan Admin)
@@ -2988,7 +2988,7 @@ export const getActiveProducts = () => {
     const isBasrengReady = READY_BASRENG_IDS.includes(p.id);
     const isSosrengReady = READY_SOSRENG_IDS.includes(p.id);
 
-    const isReadyProduct = isMakaroniReady || isBasrengReady || isSosrengReady || p.id === 'snak-paket-camilan-anak-kos';
+    const isReadyProduct = isMakaroniReady || isBasrengReady || isSosrengReady || p.id === 'snak-paket-camilan-anak-kos' || p.category === 'paket-bundling';
 
     // 1. Menu di luar daftar produk resmi (misal Keripik Kaca, Mie Lidi, camilan dummy lain):
     // Seluruh varian ukuran stok 0 (Stok Habis / Abu-abu).

@@ -55,12 +55,23 @@ export const resolveProductImage = (imagePath, category = 'basreng') => {
     return `${cleanBase}/${cleanPath}`;
   }
 
-  // Dukungan deployment hosting statis / subpath (misal: GitHub Pages, Vercel, Netlify)
-  const baseUrl = import.meta.env?.BASE_URL || '/';
-  if (trimmed.startsWith('/') && baseUrl && baseUrl !== '/') {
-    const cleanBase = baseUrl.replace(/\/+$/, '');
-    const cleanPath = trimmed.replace(/^\/+/, '');
-    return `${cleanBase}/${cleanPath}`;
+  // Dukungan deployment hosting statis / subpath (misal: GitHub Pages /ProjectSnackIn, Vercel, Netlify)
+  let subpath = '';
+  if (typeof window !== 'undefined' && window.location.pathname.includes('/ProjectSnackIn')) {
+    subpath = '/ProjectSnackIn';
+  } else if (import.meta.env?.BASE_URL && import.meta.env.BASE_URL !== '/' && !import.meta.env.BASE_URL.startsWith('.')) {
+    subpath = import.meta.env.BASE_URL.replace(/\/+$/, '');
+  }
+
+  if (trimmed.startsWith('/')) {
+    if (subpath) {
+      return `${subpath}${trimmed}`;
+    }
+    return trimmed;
+  }
+
+  if (subpath) {
+    return `${subpath}/${trimmed}`;
   }
 
   return trimmed;

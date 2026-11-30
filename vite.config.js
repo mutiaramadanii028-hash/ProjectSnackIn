@@ -55,6 +55,7 @@ function sosrengStaticPlugin() {
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: './',
   plugins: [react(), sosrengStaticPlugin()],
   server: {
     proxy: {
