@@ -79,7 +79,7 @@ const AdminDashboardPage = () => {
     mainImage: '/Bspdj.full.png',
     sizeVariants: [
       { size: '75 gram', weight: '75g', price: 5000, stock: 0, image: '/Bspdj.75.png' },
-      { size: '150 gram', weight: '150g', price: 10000, stock: 40, image: '/Bspdj.150.png' },
+      { size: '150 gram', weight: '150g', price: 9000, bundlePrice: 8000, stock: 2, image: '/Bspdj.150.png' },
       { size: '250 gram', weight: '250g', price: 18000, stock: 0, image: '/Bspdj.250.png' },
       { size: '500 gram', weight: '500g', price: 25000, stock: 0, image: '/Bspdj.500.png' }
     ]
@@ -281,7 +281,7 @@ const AdminDashboardPage = () => {
       const updatedVariants = [...prev.sizeVariants];
       updatedVariants[index] = {
         ...updatedVariants[index],
-        [field]: field === 'price' || field === 'stock' ? Number(value) : value
+        [field]: field === 'price' || field === 'stock' || field === 'bundlePrice' ? Number(value) : value
       };
       return {
         ...prev,
@@ -326,7 +326,7 @@ const AdminDashboardPage = () => {
       mainImage: '/Bspdj.full.png',
       sizeVariants: [
         { size: '75 gram', weight: '75g', price: 5000, stock: 0, image: '/Bspdj.75.png' },
-        { size: '150 gram', weight: '150g', price: 10000, stock: 40, image: '/Bspdj.150.png' },
+        { size: '150 gram', weight: '150g', price: 9000, bundlePrice: 8000, stock: 2, image: '/Bspdj.150.png' },
         { size: '250 gram', weight: '250g', price: 18000, stock: 0, image: '/Bspdj.250.png' },
         { size: '500 gram', weight: '500g', price: 25000, stock: 0, image: '/Bspdj.500.png' }
       ]
@@ -980,7 +980,8 @@ const AdminDashboardPage = () => {
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
                             {product.sizeVariants?.map((s) => (
                               <div key={s.size} style={{ fontSize: '0.78rem' }}>
-                                • <strong>{s.size}</strong>: {formatRupiah(s.price)} (Stok: <strong>{s.stock}</strong>)
+                                • <strong>{s.size}</strong>: {formatRupiah(s.price)}
+                                {s.bundlePrice ? ` (Paketan: ${formatRupiah(s.bundlePrice)})` : ''} (Stok: <strong>{s.stock}</strong>)
                               </div>
                             ))}
                           </div>
@@ -1331,7 +1332,7 @@ const AdminDashboardPage = () => {
                         borderRadius: '8px',
                         padding: '12px 14px',
                         display: 'grid',
-                        gridTemplateColumns: '100px 1fr 1fr',
+                        gridTemplateColumns: v.bundlePrice !== undefined ? '100px 1fr 1fr 1fr' : '100px 1fr 1fr',
                         gap: '12px',
                         alignItems: 'center'
                       }}
@@ -1340,7 +1341,7 @@ const AdminDashboardPage = () => {
 
                       <div>
                         <label style={{ display: 'block', fontSize: '0.7rem', color: '#666', fontWeight: 700 }}>
-                          Harga (Rp):
+                          Harga Satuan (Rp):
                         </label>
                         <input
                           type="number"
@@ -1351,6 +1352,21 @@ const AdminDashboardPage = () => {
                           required
                         />
                       </div>
+
+                      {v.bundlePrice !== undefined && (
+                        <div>
+                          <label style={{ display: 'block', fontSize: '0.7rem', color: '#15803D', fontWeight: 700 }}>
+                            Paketan (Rp):
+                          </label>
+                          <input
+                            type="number"
+                            className="price-input"
+                            style={{ padding: '6px 10px', fontSize: '0.88rem' }}
+                            value={v.bundlePrice}
+                            onChange={(e) => handleVariantChange(idx, 'bundlePrice', e.target.value)}
+                          />
+                        </div>
+                      )}
 
                       <div>
                         <label style={{ display: 'block', fontSize: '0.7rem', color: '#666', fontWeight: 700 }}>

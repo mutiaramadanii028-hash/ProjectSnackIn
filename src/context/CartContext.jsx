@@ -1,9 +1,38 @@
 import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
-import { VOUCHERS, isProductActive } from '../data/productsData';
+import { VOUCHERS, isProductActive, getActiveProducts } from '../data/productsData';
 import { useToast } from './ToastContext';
 import { calculateTotalWeightInGrams, isOverWeightLimit, formatWeightDisplay, parseWeightInGrams } from '../utils/weightHelper';
 
 const CartContext = createContext();
+
+const getPackCountFromSize = (sizeStr = '') => {
+  const m = String(sizeStr).match(/(\d+)\s*x/i);
+  return m ? Math.max(1, parseInt(m[1], 10)) : 1;
+};
+
+const syncCartItemsWithProducts = (items) => {
+  const activeProds = getActiveProducts();
+  return (items || [])
+    .filter((item) => isProductActive(item.productId || item.product?.id || item.product?.slug))
+    .map((item) => {
+      const pid = item.productId || item.product?.id || item.product?.slug;
+      const freshProd = activeProds.find((p) => p.id === pid || p.slug === pid);
+      if (!freshProd) return item;
+      const sizeObj = freshProd.sizeVariants?.find((s) => s.size === item.size);
+      if (!sizeObj) return { ...item, product: freshProd };
+      const freshMaxStock = Number(sizeObj.stock) || 0;
+      return {
+        ...item,
+        product: freshProd,
+        regularPrice: sizeObj.price,
+        bundlePrice: sizeObj.bundlePrice || null,
+        price: sizeObj.price,
+        image: sizeObj.image || freshProd.mainImage || freshProd.image,
+        maxStock: freshMaxStock,
+        quantity: freshMaxStock > 0 ? Math.min(item.quantity, freshMaxStock) : item.quantity
+      };
+    });
+};
 
 export const CartProvider = ({ children }) => {
   const { addToast } = useToast();
@@ -12,7 +41,7 @@ export const CartProvider = ({ children }) => {
     try {
       const saved = localStorage.getItem('snakin_cart');
       const parsed = saved ? JSON.parse(saved) : [];
-      return parsed.filter((item) => isProductActive(item.productId || item.product?.id || item.product?.slug));
+      return syncCartItemsWithProducts(parsed);
     } catch {
       return [];
     }
@@ -21,22 +50,18 @@ export const CartProvider = ({ children }) => {
   const [appliedVoucher, setAppliedVoucher] = useState(null);
   const [, setProductVersion] = useState(0);
 
-  // Dengarkan perubahan status produk dari Admin & sinkronkan keranjang jika ada produk yang dihapus
+  // Dengarkan perubahan status produk dari Admin & sinkronkan keranjang jika ada produk yang dihapus/diubah
   useEffect(() => {
     const handleProductsUpdated = () => {
       setProductVersion((v) => v + 1);
       setCartItems((prevItems) => {
-        const filtered = prevItems.filter((item) =>
-          isProductActive(item.productId || item.product?.id || item.product?.slug)
-        );
-        if (filtered.length !== prevItems.length) {
-          try {
-            localStorage.setItem('snakin_cart', JSON.stringify(filtered));
-          } catch (e) {
-            console.error('Error saving filtered cart:', e);
-          }
+        const synced = syncCartItemsWithProducts(prevItems);
+        try {
+          localStorage.setItem('snakin_cart', JSON.stringify(synced));
+        } catch (e) {
+          console.error('Error saving filtered cart:', e);
         }
-        return filtered;
+        return synced;
       });
     };
 
@@ -62,7 +87,7 @@ export const CartProvider = ({ children }) => {
    * Tambah produk ke keranjang
    * Catatan: Produk dengan ukuran berbeda dianggap sebagai item berbeda
    */
-  const addToCart = (product, variant = null, size = '75 gram', quantity = 1) => {
+  const addToCart = (product, variant = null, size = '150 gram', quantity = 1) => {
     if (!product || !isProductActive(product.id || product.slug)) {
       addToast('Mohon maaf, camilan ini sudah tidak tersedia atau telah dihapus dari katalog.', 'error');
       return;
@@ -72,16 +97,23 @@ export const CartProvider = ({ children }) => {
 
     // Cari info ukuran spesifik untuk harga, foto, dan stok
     const sizeObj = product.sizeVariants?.find((s) => s.size === size) || {
-      size: size || '75 gram',
-      price: product.minPrice || 5000,
-      stock: 50,
+      size: size || '150 gram',
+      price: product.minPrice || 6000,
+      bundlePrice: null,
+      stock: 0,
       image: product.image
     };
 
     const cartItemId = `${product.id}-${variantName}-${size}`;
-    const unitPrice = sizeObj.price;
+    const regularPrice = sizeObj.price;
+    const bundlePrice = sizeObj.bundlePrice || null;
     const itemImage = sizeObj.image || product.image;
-    const maxStock = sizeObj.stock || 50;
+    const maxStock = Number(sizeObj.stock) || 0;
+
+    if (maxStock <= 0) {
+      addToast(`Maaf, stok untuk "${product.name}" (${size}) sedang habis!`, 'error');
+      return;
+    }
 
     setCartItems((prevItems) => {
       const existingIndex = prevItems.findIndex((item) => item.cartItemId === cartItemId);
@@ -93,7 +125,9 @@ export const CartProvider = ({ children }) => {
         updated[existingIndex] = {
           ...updated[existingIndex],
           quantity: finalQty,
-          price: unitPrice,
+          regularPrice,
+          bundlePrice,
+          price: regularPrice,
           image: itemImage,
           maxStock: maxStock
         };
@@ -107,7 +141,9 @@ export const CartProvider = ({ children }) => {
             product,
             variant: variantName,
             size,
-            price: unitPrice,
+            regularPrice,
+            bundlePrice,
+            price: regularPrice,
             image: itemImage,
             maxStock: maxStock,
             quantity: Math.min(quantity, maxStock),
@@ -202,24 +238,58 @@ export const CartProvider = ({ children }) => {
     addToast('Voucher dihapus', 'info');
   };
 
+  // Total bungkus terpilih (termasuk isi Paket Bundling mis. 2x / 3x)
+  const totalSelectedPouches = useMemo(() => {
+    return cartItems
+      .filter((item) => item.selected && isProductActive(item.productId || item.product?.id))
+      .reduce((acc, item) => acc + item.quantity * getPackCountFromSize(item.size), 0);
+  }, [cartItems]);
+
+  // Harga Paketan aktif otomatis jika total pembelian >= 2 bungkus
+  const isPaketanActive = totalSelectedPouches >= 2;
+
+  const pricedCartItems = useMemo(() => {
+    return cartItems.map((item) => {
+      const regularPrice = Number(item.regularPrice ?? item.price) || 0;
+      const bundlePrice = Number(item.bundlePrice) || null;
+      const isPaketanApplied = Boolean(
+        isPaketanActive && item.selected && bundlePrice && bundlePrice < regularPrice
+      );
+      return {
+        ...item,
+        regularPrice,
+        bundlePrice,
+        isPaketanApplied,
+        price: isPaketanApplied ? bundlePrice : regularPrice
+      };
+    });
+  }, [cartItems, isPaketanActive]);
+
   // Total jumlah barang di keranjang
   const totalItemCount = useMemo(() => {
-    return cartItems.reduce((acc, item) => acc + item.quantity, 0);
-  }, [cartItems]);
+    return pricedCartItems.reduce((acc, item) => acc + item.quantity, 0);
+  }, [pricedCartItems]);
 
   // Subtotal semua item terpilih dan masih aktif tersedia
   const selectedSubtotal = useMemo(() => {
-    return cartItems
+    return pricedCartItems
       .filter((item) => item.selected && isProductActive(item.productId || item.product?.id))
       .reduce((acc, item) => acc + item.price * item.quantity, 0);
-  }, [cartItems]);
+  }, [pricedCartItems]);
+
+  // Total hemat dari harga paketan
+  const paketanSavings = useMemo(() => {
+    return pricedCartItems
+      .filter((item) => item.selected && isProductActive(item.productId || item.product?.id) && item.isPaketanApplied)
+      .reduce((acc, item) => acc + (item.regularPrice - item.price) * item.quantity, 0);
+  }, [pricedCartItems]);
 
   // Jumlah item yang dicentang dan masih aktif tersedia
   const selectedItemCount = useMemo(() => {
-    return cartItems
+    return pricedCartItems
       .filter((item) => item.selected && isProductActive(item.productId || item.product?.id))
       .reduce((acc, item) => acc + item.quantity, 0);
-  }, [cartItems]);
+  }, [pricedCartItems]);
 
   // Ongkos kirim dibuat 0 semua (Gratis Ongkir ke seluruh Indonesia)
   const baseShippingCost = 0;
@@ -243,15 +313,15 @@ export const CartProvider = ({ children }) => {
   // Perhitungan Berat Pesanan (Ketentuan Estimasi Waktu Pesanan > 1 Kg)
   // Total berat seluruh item di keranjang (dalam satuan gram)
   const totalWeightInGrams = useMemo(() => {
-    return calculateTotalWeightInGrams(cartItems);
-  }, [cartItems]);
+    return calculateTotalWeightInGrams(pricedCartItems);
+  }, [pricedCartItems]);
 
   // Total berat dari seluruh produk terpilih/dicentang yang masih aktif tersedia (dalam satuan gram)
   const selectedTotalWeightInGrams = useMemo(() => {
     return calculateTotalWeightInGrams(
-      cartItems.filter((item) => item.selected && isProductActive(item.productId || item.product?.id))
+      pricedCartItems.filter((item) => item.selected && isProductActive(item.productId || item.product?.id))
     );
-  }, [cartItems]);
+  }, [pricedCartItems]);
 
   // Status apakah total pesanan melebihi 1 kg (> 1000 gram)
   // Jika <= 1 kg: proses normal; jika > 1 kg: estimasi persiapan 2–3 hari
@@ -265,9 +335,12 @@ export const CartProvider = ({ children }) => {
   return (
     <CartContext.Provider
       value={{
-        cartItems,
+        cartItems: pricedCartItems,
         totalItemCount,
         selectedItemCount,
+        totalSelectedPouches,
+        isPaketanActive,
+        paketanSavings,
         selectedSubtotal,
         totalWeightInGrams,
         selectedTotalWeightInGrams,

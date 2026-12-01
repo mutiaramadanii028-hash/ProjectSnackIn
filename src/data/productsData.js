@@ -45,7 +45,7 @@ export const PRODUCTS_DATA = [
     "rating": 4.9,
     "reviewCount": 2506,
     "soldCount": 8950,
-    "minPrice": 5000,
+    "minPrice": 9000,
     "description": "Basreng stik renyah dari ikan tenggiri segar yang digoreng garing, dibalur cabai rawit merah pedas dan taburan daun jeruk purut harum melimpah.",
     "ingredients": "Bahan alami pilihan nusantara, cabai rawit merah asli, daun jeruk segar, minyak kelapa, garam, bumbu rempah tradisional.",
     "shelfLife": "6 Bulan dalam kemasan standing pouch kedap udara",
@@ -68,12 +68,13 @@ export const PRODUCTS_DATA = [
         "id": "snak-basreng-stik-pedas-daun-jeruk-150",
         "size": "150 gram",
         "weight": "150g",
-        "price": 10000,
-        "originalPrice": 13000,
-        "stock": 40,
+        "price": 9000,
+        "originalPrice": 12000,
+        "stock": 2,
         "image": "/Bspdj.150.png",
         "badge": "Pas Buat Nonton",
-        "sku": "SNAK-BASRENG-STIK-PEDAS-DAUN-JERUK-150"
+        "sku": "SNAK-BASRENG-STIK-PEDAS-DAUN-JERUK-150",
+        "bundlePrice": 8000
       },
       {
         "id": "snak-basreng-stik-pedas-daun-jeruk-250",
@@ -100,16 +101,16 @@ export const PRODUCTS_DATA = [
     ],
     "flavorVariants": [
       {
-        "name": "Pedas Daun Jeruk (Sedang)",
-        "level": "Level 2"
+        "name": "Pedas",
+        "level": "Pedas Daun Jeruk"
       },
       {
-        "name": "Extra Pedas Nampol",
-        "level": "Level 4"
+        "name": "Balado",
+        "level": "Manis Pedas"
       },
       {
-        "name": "Original Gurih",
-        "level": "Level 0"
+        "name": "Original",
+        "level": "Gurih"
       }
     ]
   },
@@ -126,7 +127,7 @@ export const PRODUCTS_DATA = [
     "rating": 4.8,
     "reviewCount": 954,
     "soldCount": 3410,
-    "minPrice": 5000,
+    "minPrice": 9000,
     "description": "Basreng renyah dengan rasa gurih alami daging ikan pilihan tanpa rasa pedas, cocok dinikmati segala usia.",
     "ingredients": "Bahan alami pilihan nusantara, cabai rawit merah asli, daun jeruk segar, minyak kelapa, garam, bumbu rempah tradisional.",
     "shelfLife": "6 Bulan dalam kemasan standing pouch kedap udara",
@@ -149,12 +150,13 @@ export const PRODUCTS_DATA = [
         "id": "snak-basreng-original-150",
         "size": "150 gram",
         "weight": "150g",
-        "price": 10000,
-        "originalPrice": 13000,
-        "stock": 40,
+        "price": 9000,
+        "originalPrice": 12000,
+        "stock": 2,
         "image": "/Bso.150.png",
         "badge": "Pas Buat Nonton",
-        "sku": "SNAK-BASRENG-ORIGINAL-150"
+        "sku": "SNAK-BASRENG-ORIGINAL-150",
+        "bundlePrice": 8000
       },
       {
         "id": "snak-basreng-original-250",
@@ -181,16 +183,16 @@ export const PRODUCTS_DATA = [
     ],
     "flavorVariants": [
       {
-        "name": "Pedas Daun Jeruk (Sedang)",
-        "level": "Level 2"
+        "name": "Pedas",
+        "level": "Pedas Daun Jeruk"
       },
       {
-        "name": "Extra Pedas Nampol",
-        "level": "Level 4"
+        "name": "Balado",
+        "level": "Manis Pedas"
       },
       {
-        "name": "Original Gurih",
-        "level": "Level 0"
+        "name": "Original",
+        "level": "Gurih"
       }
     ]
   },
@@ -207,7 +209,7 @@ export const PRODUCTS_DATA = [
     "rating": 4.9,
     "reviewCount": 1831,
     "soldCount": 6540,
-    "minPrice": 5000,
+    "minPrice": 9000,
     "description": "Sensasi basreng ekstra pedas membara dengan racikan cabai setan giling asli, bikin keringatan dan ketagihan.",
     "ingredients": "Bahan alami pilihan nusantara, cabai rawit merah asli, daun jeruk segar, minyak kelapa, garam, bumbu rempah tradisional.",
     "shelfLife": "6 Bulan dalam kemasan standing pouch kedap udara",
@@ -230,12 +232,13 @@ export const PRODUCTS_DATA = [
         "id": "snak-basreng-extra-pedas-150",
         "size": "150 gram",
         "weight": "150g",
-        "price": 10000,
-        "originalPrice": 13000,
-        "stock": 40,
+        "price": 9000,
+        "originalPrice": 12000,
+        "stock": 0,
         "image": "/Bsep.150.png",
         "badge": "Pas Buat Nonton",
-        "sku": "SNAK-BASRENG-EXTRA-PEDAS-150"
+        "sku": "SNAK-BASRENG-EXTRA-PEDAS-150",
+        "bundlePrice": 8000
       },
       {
         "id": "snak-basreng-extra-pedas-250",
@@ -262,16 +265,16 @@ export const PRODUCTS_DATA = [
     ],
     "flavorVariants": [
       {
-        "name": "Pedas Daun Jeruk (Sedang)",
-        "level": "Level 2"
+        "name": "Pedas",
+        "level": "Pedas Daun Jeruk"
       },
       {
-        "name": "Extra Pedas Nampol",
-        "level": "Level 4"
+        "name": "Balado",
+        "level": "Manis Pedas"
       },
       {
-        "name": "Original Gurih",
-        "level": "Level 0"
+        "name": "Original",
+        "level": "Gurih"
       }
     ]
   },
@@ -288,7 +291,7 @@ export const PRODUCTS_DATA = [
     "rating": 4.8,
     "reviewCount": 1178,
     "soldCount": 4210,
-    "minPrice": 5000,
+    "minPrice": 9000,
     "description": "Basreng potongan renyah dengan aroma wangi semerbak daun jeruk purut pilihan dan bumbu gurih khas nusantara.",
     "ingredients": "Bahan alami pilihan nusantara, cabai rawit merah asli, daun jeruk segar, minyak kelapa, garam, bumbu rempah tradisional.",
     "shelfLife": "6 Bulan dalam kemasan standing pouch kedap udara",
@@ -311,12 +314,13 @@ export const PRODUCTS_DATA = [
         "id": "snak-basreng-daun-jeruk-150",
         "size": "150 gram",
         "weight": "150g",
-        "price": 10000,
-        "originalPrice": 13000,
-        "stock": 40,
+        "price": 9000,
+        "originalPrice": 12000,
+        "stock": 0,
         "image": "/Bsdj.150.png",
         "badge": "Pas Buat Nonton",
-        "sku": "SNAK-BASRENG-DAUN-JERUK-150"
+        "sku": "SNAK-BASRENG-DAUN-JERUK-150",
+        "bundlePrice": 8000
       },
       {
         "id": "snak-basreng-daun-jeruk-250",
@@ -343,16 +347,16 @@ export const PRODUCTS_DATA = [
     ],
     "flavorVariants": [
       {
-        "name": "Pedas Daun Jeruk (Sedang)",
-        "level": "Level 2"
+        "name": "Pedas",
+        "level": "Pedas Daun Jeruk"
       },
       {
-        "name": "Extra Pedas Nampol",
-        "level": "Level 4"
+        "name": "Balado",
+        "level": "Manis Pedas"
       },
       {
-        "name": "Original Gurih",
-        "level": "Level 0"
+        "name": "Original",
+        "level": "Gurih"
       }
     ]
   },
@@ -369,7 +373,7 @@ export const PRODUCTS_DATA = [
     "rating": 4.9,
     "reviewCount": 2189,
     "soldCount": 7820,
-    "minPrice": 5000,
+    "minPrice": 9000,
     "description": "Basreng dengan balutan bumbu balado khas Padang yang pedas manis gurih, tekstur kriuk mantap di setiap gigitan.",
     "ingredients": "Bahan alami pilihan nusantara, cabai rawit merah asli, daun jeruk segar, minyak kelapa, garam, bumbu rempah tradisional.",
     "shelfLife": "6 Bulan dalam kemasan standing pouch kedap udara",
@@ -392,12 +396,13 @@ export const PRODUCTS_DATA = [
         "id": "snak-basreng-balado-150",
         "size": "150 gram",
         "weight": "150g",
-        "price": 10000,
-        "originalPrice": 13000,
-        "stock": 40,
+        "price": 9000,
+        "originalPrice": 12000,
+        "stock": 2,
         "image": "/Bsbl.150.png",
         "badge": "Pas Buat Nonton",
-        "sku": "SNAK-BASRENG-BALADO-150"
+        "sku": "SNAK-BASRENG-BALADO-150",
+        "bundlePrice": 8000
       },
       {
         "id": "snak-basreng-balado-250",
@@ -424,16 +429,16 @@ export const PRODUCTS_DATA = [
     ],
     "flavorVariants": [
       {
-        "name": "Pedas Daun Jeruk (Sedang)",
-        "level": "Level 2"
+        "name": "Pedas",
+        "level": "Pedas Daun Jeruk"
       },
       {
-        "name": "Extra Pedas Nampol",
-        "level": "Level 4"
+        "name": "Balado",
+        "level": "Manis Pedas"
       },
       {
-        "name": "Original Gurih",
-        "level": "Level 0"
+        "name": "Original",
+        "level": "Gurih"
       }
     ]
   },
@@ -450,7 +455,7 @@ export const PRODUCTS_DATA = [
     "rating": 4.7,
     "reviewCount": 809,
     "soldCount": 2890,
-    "minPrice": 5000,
+    "minPrice": 9000,
     "description": "Basreng renyah dipadukan dengan bumbu smokey Barbeque khas yang manis gurih dan lezat.",
     "ingredients": "Bahan alami pilihan nusantara, cabai rawit merah asli, daun jeruk segar, minyak kelapa, garam, bumbu rempah tradisional.",
     "shelfLife": "6 Bulan dalam kemasan standing pouch kedap udara",
@@ -473,12 +478,13 @@ export const PRODUCTS_DATA = [
         "id": "snak-basreng-bbq-150",
         "size": "150 gram",
         "weight": "150g",
-        "price": 10000,
-        "originalPrice": 13000,
-        "stock": 40,
+        "price": 9000,
+        "originalPrice": 12000,
+        "stock": 0,
         "image": "/Bsbbq.150.png",
         "badge": "Pas Buat Nonton",
-        "sku": "SNAK-BASRENG-BBQ-150"
+        "sku": "SNAK-BASRENG-BBQ-150",
+        "bundlePrice": 8000
       },
       {
         "id": "snak-basreng-bbq-250",
@@ -505,16 +511,16 @@ export const PRODUCTS_DATA = [
     ],
     "flavorVariants": [
       {
-        "name": "Pedas Daun Jeruk (Sedang)",
-        "level": "Level 2"
+        "name": "Pedas",
+        "level": "Pedas Daun Jeruk"
       },
       {
-        "name": "Extra Pedas Nampol",
-        "level": "Level 4"
+        "name": "Balado",
+        "level": "Manis Pedas"
       },
       {
-        "name": "Original Gurih",
-        "level": "Level 0"
+        "name": "Original",
+        "level": "Gurih"
       }
     ]
   },
@@ -556,7 +562,7 @@ export const PRODUCTS_DATA = [
         "weight": "150g",
         "price": 10000,
         "originalPrice": 13000,
-        "stock": 40,
+        "stock": 0,
         "image": "/kro.150.jpeg",
         "badge": "Pas Buat Nonton",
         "sku": "SNAK-KERIPIK-KACA-ORIGINAL-150"
@@ -637,7 +643,7 @@ export const PRODUCTS_DATA = [
         "weight": "150g",
         "price": 10000,
         "originalPrice": 13000,
-        "stock": 40,
+        "stock": 0,
         "image": "/krp.150.jpeg",
         "badge": "Pas Buat Nonton",
         "sku": "SNAK-KERIPIK-KACA-PEDAS-150"
@@ -718,7 +724,7 @@ export const PRODUCTS_DATA = [
         "weight": "150g",
         "price": 10000,
         "originalPrice": 13000,
-        "stock": 40,
+        "stock": 0,
         "image": "/krdj.150.jpeg",
         "badge": "Pas Buat Nonton",
         "sku": "SNAK-KERIPIK-KACA-DAUN-JERUK-150"
@@ -799,7 +805,7 @@ export const PRODUCTS_DATA = [
         "weight": "150g",
         "price": 10000,
         "originalPrice": 13000,
-        "stock": 40,
+        "stock": 0,
         "image": "/krbl.150.jpeg",
         "badge": "Pas Buat Nonton",
         "sku": "SNAK-KERIPIK-KACA-BALADO-150"
@@ -880,7 +886,7 @@ export const PRODUCTS_DATA = [
         "weight": "150g",
         "price": 10000,
         "originalPrice": 13000,
-        "stock": 40,
+        "stock": 0,
         "image": "/krlp.150.jpeg",
         "badge": "Pas Buat Nonton",
         "sku": "SNAK-KERIPIK-KACA-LEVEL-PEDAS-150"
@@ -961,7 +967,7 @@ export const PRODUCTS_DATA = [
         "weight": "150g",
         "price": 10000,
         "originalPrice": 13000,
-        "stock": 40,
+        "stock": 0,
         "image": "",
         "badge": "Pas Buat Nonton",
         "sku": "SNAK-KERIPIK-KACA-KEMASAN-MINI-150"
@@ -1040,12 +1046,13 @@ export const PRODUCTS_DATA = [
         "id": "snak-sosis-goreng-original-150",
         "size": "150 gram",
         "weight": "150g",
-        "price": 12000,
-        "originalPrice": 15000,
-        "stock": 40,
+        "price": 6000,
+        "originalPrice": 8000,
+        "stock": 3,
         "image": "/so.150.jpg",
         "badge": "Pas Buat Nonton",
-        "sku": "SNAK-SOSIS-GORENG-ORIGINAL-150"
+        "sku": "SNAK-SOSIS-GORENG-ORIGINAL-150",
+        "bundlePrice": 5000
       },
       {
         "id": "snak-sosis-goreng-original-250",
@@ -1072,16 +1079,16 @@ export const PRODUCTS_DATA = [
     ],
     "flavorVariants": [
       {
-        "name": "Pedas Daun Jeruk (Sedang)",
-        "level": "Level 2"
+        "name": "Pedas",
+        "level": "Pedas Daun Jeruk"
       },
       {
-        "name": "Extra Pedas Nampol",
-        "level": "Level 4"
+        "name": "Balado",
+        "level": "Manis Pedas"
       },
       {
-        "name": "Original Gurih",
-        "level": "Level 0"
+        "name": "Original",
+        "level": "Gurih"
       }
     ]
   },
@@ -1098,7 +1105,7 @@ export const PRODUCTS_DATA = [
     "rating": 4.9,
     "reviewCount": 1587,
     "soldCount": 5670,
-    "minPrice": 6000,
+    "minPrice": 8000,
     "description": "Sosis goreng mekar ditaburi cabai merah pedas khas Snack.in yang meresap ke dalam lekukan sosis.",
     "ingredients": "Bahan alami pilihan nusantara, cabai rawit merah asli, daun jeruk segar, minyak kelapa, garam, bumbu rempah tradisional.",
     "shelfLife": "6 Bulan dalam kemasan standing pouch kedap udara",
@@ -1121,12 +1128,13 @@ export const PRODUCTS_DATA = [
         "id": "snak-sosis-goreng-pedas-150",
         "size": "150 gram",
         "weight": "150g",
-        "price": 12000,
-        "originalPrice": 15000,
-        "stock": 40,
+        "price": 8000,
+        "originalPrice": 10000,
+        "stock": 3,
         "image": "/sp.150.jpg",
         "badge": "Pas Buat Nonton",
-        "sku": "SNAK-SOSIS-GORENG-PEDAS-150"
+        "sku": "SNAK-SOSIS-GORENG-PEDAS-150",
+        "bundlePrice": 7000
       },
       {
         "id": "snak-sosis-goreng-pedas-250",
@@ -1153,16 +1161,16 @@ export const PRODUCTS_DATA = [
     ],
     "flavorVariants": [
       {
-        "name": "Pedas Daun Jeruk (Sedang)",
-        "level": "Level 2"
+        "name": "Pedas",
+        "level": "Pedas Daun Jeruk"
       },
       {
-        "name": "Extra Pedas Nampol",
-        "level": "Level 4"
+        "name": "Balado",
+        "level": "Manis Pedas"
       },
       {
-        "name": "Original Gurih",
-        "level": "Level 0"
+        "name": "Original",
+        "level": "Gurih"
       }
     ]
   },
@@ -1179,7 +1187,7 @@ export const PRODUCTS_DATA = [
     "rating": 4.8,
     "reviewCount": 1148,
     "soldCount": 4100,
-    "minPrice": 6000,
+    "minPrice": 8000,
     "description": "Sosis goreng mekar dibalut bumbu balado manis gurih yang nikmat dan renyah gurih.",
     "ingredients": "Bahan alami pilihan nusantara, cabai rawit merah asli, daun jeruk segar, minyak kelapa, garam, bumbu rempah tradisional.",
     "shelfLife": "6 Bulan dalam kemasan standing pouch kedap udara",
@@ -1202,12 +1210,13 @@ export const PRODUCTS_DATA = [
         "id": "snak-sosis-goreng-balado-150",
         "size": "150 gram",
         "weight": "150g",
-        "price": 12000,
-        "originalPrice": 15000,
-        "stock": 40,
+        "price": 8000,
+        "originalPrice": 10000,
+        "stock": 3,
         "image": "/sb.150.jpg",
         "badge": "Pas Buat Nonton",
-        "sku": "SNAK-SOSIS-GORENG-BALADO-150"
+        "sku": "SNAK-SOSIS-GORENG-BALADO-150",
+        "bundlePrice": 7000
       },
       {
         "id": "snak-sosis-goreng-balado-250",
@@ -1234,16 +1243,16 @@ export const PRODUCTS_DATA = [
     ],
     "flavorVariants": [
       {
-        "name": "Pedas Daun Jeruk (Sedang)",
-        "level": "Level 2"
+        "name": "Pedas",
+        "level": "Pedas Daun Jeruk"
       },
       {
-        "name": "Extra Pedas Nampol",
-        "level": "Level 4"
+        "name": "Balado",
+        "level": "Manis Pedas"
       },
       {
-        "name": "Original Gurih",
-        "level": "Level 0"
+        "name": "Original",
+        "level": "Gurih"
       }
     ]
   },
@@ -1260,7 +1269,7 @@ export const PRODUCTS_DATA = [
     "rating": 4.8,
     "reviewCount": 966,
     "soldCount": 3450,
-    "minPrice": 6000,
+    "minPrice": 8000,
     "description": "Sosis goreng potongan renyah berlumur saus bumbu BBQ asap pedas manis yang lezat.",
     "ingredients": "Bahan alami pilihan nusantara, cabai rawit merah asli, daun jeruk segar, minyak kelapa, garam, bumbu rempah tradisional.",
     "shelfLife": "6 Bulan dalam kemasan standing pouch kedap udara",
@@ -1283,12 +1292,13 @@ export const PRODUCTS_DATA = [
         "id": "snak-sosis-goreng-bbq-150",
         "size": "150 gram",
         "weight": "150g",
-        "price": 12000,
-        "originalPrice": 15000,
-        "stock": 40,
+        "price": 8000,
+        "originalPrice": 10000,
+        "stock": 0,
         "image": "/sbbq.150.jpg",
         "badge": "Pas Buat Nonton",
-        "sku": "SNAK-SOSIS-GORENG-BBQ-150"
+        "sku": "SNAK-SOSIS-GORENG-BBQ-150",
+        "bundlePrice": 7000
       },
       {
         "id": "snak-sosis-goreng-bbq-250",
@@ -1315,16 +1325,16 @@ export const PRODUCTS_DATA = [
     ],
     "flavorVariants": [
       {
-        "name": "Pedas Daun Jeruk (Sedang)",
-        "level": "Level 2"
+        "name": "Pedas",
+        "level": "Pedas Daun Jeruk"
       },
       {
-        "name": "Extra Pedas Nampol",
-        "level": "Level 4"
+        "name": "Balado",
+        "level": "Manis Pedas"
       },
       {
-        "name": "Original Gurih",
-        "level": "Level 0"
+        "name": "Original",
+        "level": "Gurih"
       }
     ]
   },
@@ -1341,7 +1351,7 @@ export const PRODUCTS_DATA = [
     "rating": 4.9,
     "reviewCount": 1394,
     "soldCount": 4980,
-    "minPrice": 6000,
+    "minPrice": 8000,
     "description": "Sosis kering digoreng sangat garing bertekstur krispi kriuk dibalut cabai pedas kering nampol.",
     "ingredients": "Bahan alami pilihan nusantara, cabai rawit merah asli, daun jeruk segar, minyak kelapa, garam, bumbu rempah tradisional.",
     "shelfLife": "6 Bulan dalam kemasan standing pouch kedap udara",
@@ -1364,12 +1374,13 @@ export const PRODUCTS_DATA = [
         "id": "snak-sosis-kering-pedas-150",
         "size": "150 gram",
         "weight": "150g",
-        "price": 12000,
-        "originalPrice": 15000,
-        "stock": 40,
+        "price": 8000,
+        "originalPrice": 10000,
+        "stock": 0,
         "image": "/skp.150.jpg",
         "badge": "Pas Buat Nonton",
-        "sku": "SNAK-SOSIS-KERING-PEDAS-150"
+        "sku": "SNAK-SOSIS-KERING-PEDAS-150",
+        "bundlePrice": 7000
       },
       {
         "id": "snak-sosis-kering-pedas-250",
@@ -1396,16 +1407,16 @@ export const PRODUCTS_DATA = [
     ],
     "flavorVariants": [
       {
-        "name": "Pedas Daun Jeruk (Sedang)",
-        "level": "Level 2"
+        "name": "Pedas",
+        "level": "Pedas Daun Jeruk"
       },
       {
-        "name": "Extra Pedas Nampol",
-        "level": "Level 4"
+        "name": "Balado",
+        "level": "Manis Pedas"
       },
       {
-        "name": "Original Gurih",
-        "level": "Level 0"
+        "name": "Original",
+        "level": "Gurih"
       }
     ]
   },
@@ -1422,7 +1433,7 @@ export const PRODUCTS_DATA = [
     "rating": 4.7,
     "reviewCount": 770,
     "soldCount": 2750,
-    "minPrice": 6000,
+    "minPrice": 8000,
     "description": "Sosis potongan mini sekali lahap yang renyah dan gurih, camilan pas di perjalanan.",
     "ingredients": "Bahan alami pilihan nusantara, cabai rawit merah asli, daun jeruk segar, minyak kelapa, garam, bumbu rempah tradisional.",
     "shelfLife": "6 Bulan dalam kemasan standing pouch kedap udara",
@@ -1445,12 +1456,13 @@ export const PRODUCTS_DATA = [
         "id": "snak-sosis-goreng-mini-150",
         "size": "150 gram",
         "weight": "150g",
-        "price": 12000,
-        "originalPrice": 15000,
-        "stock": 40,
+        "price": 8000,
+        "originalPrice": 10000,
+        "stock": 0,
         "image": "/sm.150.jpg",
         "badge": "Pas Buat Nonton",
-        "sku": "SNAK-SOSIS-GORENG-MINI-150"
+        "sku": "SNAK-SOSIS-GORENG-MINI-150",
+        "bundlePrice": 7000
       },
       {
         "id": "snak-sosis-goreng-mini-250",
@@ -1477,16 +1489,16 @@ export const PRODUCTS_DATA = [
     ],
     "flavorVariants": [
       {
-        "name": "Pedas Daun Jeruk (Sedang)",
-        "level": "Level 2"
+        "name": "Pedas",
+        "level": "Pedas Daun Jeruk"
       },
       {
-        "name": "Extra Pedas Nampol",
-        "level": "Level 4"
+        "name": "Balado",
+        "level": "Manis Pedas"
       },
       {
-        "name": "Original Gurih",
-        "level": "Level 0"
+        "name": "Original",
+        "level": "Gurih"
       }
     ]
   },
@@ -1503,7 +1515,7 @@ export const PRODUCTS_DATA = [
     "rating": 4.9,
     "reviewCount": 2744,
     "soldCount": 9800,
-    "minPrice": 5000,
+    "minPrice": 6000,
     "description": "Makaroni goreng bantet renyah tidak keras, berbalur bubuk cabai merah asli berlimpah yang pedas nagih.",
     "ingredients": "Bahan alami pilihan nusantara, cabai rawit merah asli, daun jeruk segar, minyak kelapa, garam, bumbu rempah tradisional.",
     "shelfLife": "6 Bulan dalam kemasan standing pouch kedap udara",
@@ -1526,12 +1538,13 @@ export const PRODUCTS_DATA = [
         "id": "snak-makaroni-pedas-150",
         "size": "150 gram",
         "weight": "150g",
-        "price": 10000,
-        "originalPrice": 13000,
-        "stock": 40,
+        "price": 6000,
+        "originalPrice": 8000,
+        "stock": 6,
         "image": "/mp.150.jpg",
         "badge": "Pas Buat Nonton",
-        "sku": "SNAK-MAKARONI-PEDAS-150"
+        "sku": "SNAK-MAKARONI-PEDAS-150",
+        "bundlePrice": 5000
       },
       {
         "id": "snak-makaroni-pedas-250",
@@ -1558,16 +1571,16 @@ export const PRODUCTS_DATA = [
     ],
     "flavorVariants": [
       {
-        "name": "Pedas Daun Jeruk (Sedang)",
-        "level": "Level 2"
+        "name": "Pedas",
+        "level": "Pedas Daun Jeruk"
       },
       {
-        "name": "Extra Pedas Nampol",
-        "level": "Level 4"
+        "name": "Balado",
+        "level": "Manis Pedas"
       },
       {
-        "name": "Original Gurih",
-        "level": "Level 0"
+        "name": "Original",
+        "level": "Gurih"
       }
     ]
   },
@@ -1584,7 +1597,7 @@ export const PRODUCTS_DATA = [
     "rating": 4.8,
     "reviewCount": 1027,
     "soldCount": 3670,
-    "minPrice": 5000,
+    "minPrice": 6000,
     "description": "Makaroni goreng garing asin gurih dengan taburan bawang putih goreng wangi dan garam laut.",
     "ingredients": "Bahan alami pilihan nusantara, cabai rawit merah asli, daun jeruk segar, minyak kelapa, garam, bumbu rempah tradisional.",
     "shelfLife": "6 Bulan dalam kemasan standing pouch kedap udara",
@@ -1607,12 +1620,13 @@ export const PRODUCTS_DATA = [
         "id": "snak-makaroni-original-150",
         "size": "150 gram",
         "weight": "150g",
-        "price": 10000,
-        "originalPrice": 13000,
-        "stock": 40,
+        "price": 6000,
+        "originalPrice": 8000,
+        "stock": 6,
         "image": "/mo.150.jpg",
         "badge": "Pas Buat Nonton",
-        "sku": "SNAK-MAKARONI-ORIGINAL-150"
+        "sku": "SNAK-MAKARONI-ORIGINAL-150",
+        "bundlePrice": 5000
       },
       {
         "id": "snak-makaroni-original-250",
@@ -1639,16 +1653,16 @@ export const PRODUCTS_DATA = [
     ],
     "flavorVariants": [
       {
-        "name": "Pedas Daun Jeruk (Sedang)",
-        "level": "Level 2"
+        "name": "Pedas",
+        "level": "Pedas Daun Jeruk"
       },
       {
-        "name": "Extra Pedas Nampol",
-        "level": "Level 4"
+        "name": "Balado",
+        "level": "Manis Pedas"
       },
       {
-        "name": "Original Gurih",
-        "level": "Level 0"
+        "name": "Original",
+        "level": "Gurih"
       }
     ]
   },
@@ -1665,7 +1679,7 @@ export const PRODUCTS_DATA = [
     "rating": 4.8,
     "reviewCount": 1265,
     "soldCount": 4520,
-    "minPrice": 5000,
+    "minPrice": 6000,
     "description": "Makaroni kriuk bumbu balado pedas manis gurih, tekstur renyah pas di lidah.",
     "ingredients": "Bahan alami pilihan nusantara, cabai rawit merah asli, daun jeruk segar, minyak kelapa, garam, bumbu rempah tradisional.",
     "shelfLife": "6 Bulan dalam kemasan standing pouch kedap udara",
@@ -1688,12 +1702,13 @@ export const PRODUCTS_DATA = [
         "id": "snak-makaroni-balado-150",
         "size": "150 gram",
         "weight": "150g",
-        "price": 10000,
-        "originalPrice": 13000,
-        "stock": 40,
+        "price": 6000,
+        "originalPrice": 8000,
+        "stock": 6,
         "image": "/mb.150.jpg",
         "badge": "Pas Buat Nonton",
-        "sku": "SNAK-MAKARONI-BALADO-150"
+        "sku": "SNAK-MAKARONI-BALADO-150",
+        "bundlePrice": 5000
       },
       {
         "id": "snak-makaroni-balado-250",
@@ -1720,16 +1735,16 @@ export const PRODUCTS_DATA = [
     ],
     "flavorVariants": [
       {
-        "name": "Pedas Daun Jeruk (Sedang)",
-        "level": "Level 2"
+        "name": "Pedas",
+        "level": "Pedas Daun Jeruk"
       },
       {
-        "name": "Extra Pedas Nampol",
-        "level": "Level 4"
+        "name": "Balado",
+        "level": "Manis Pedas"
       },
       {
-        "name": "Original Gurih",
-        "level": "Level 0"
+        "name": "Original",
+        "level": "Gurih"
       }
     ]
   },
@@ -1746,7 +1761,7 @@ export const PRODUCTS_DATA = [
     "rating": 4.9,
     "reviewCount": 1766,
     "soldCount": 6310,
-    "minPrice": 5000,
+    "minPrice": 6000,
     "description": "Makaroni renyah bertabur cincangan daun jeruk purut segar yang harum dan cabai pedas nikmat.",
     "ingredients": "Bahan alami pilihan nusantara, cabai rawit merah asli, daun jeruk segar, minyak kelapa, garam, bumbu rempah tradisional.",
     "shelfLife": "6 Bulan dalam kemasan standing pouch kedap udara",
@@ -1769,12 +1784,13 @@ export const PRODUCTS_DATA = [
         "id": "snak-makaroni-daun-jeruk-150",
         "size": "150 gram",
         "weight": "150g",
-        "price": 10000,
-        "originalPrice": 13000,
-        "stock": 40,
+        "price": 6000,
+        "originalPrice": 8000,
+        "stock": 0,
         "image": "/mdj.150.jpg",
         "badge": "Pas Buat Nonton",
-        "sku": "SNAK-MAKARONI-DAUN-JERUK-150"
+        "sku": "SNAK-MAKARONI-DAUN-JERUK-150",
+        "bundlePrice": 5000
       },
       {
         "id": "snak-makaroni-daun-jeruk-250",
@@ -1801,16 +1817,16 @@ export const PRODUCTS_DATA = [
     ],
     "flavorVariants": [
       {
-        "name": "Pedas Daun Jeruk (Sedang)",
-        "level": "Level 2"
+        "name": "Pedas",
+        "level": "Pedas Daun Jeruk"
       },
       {
-        "name": "Extra Pedas Nampol",
-        "level": "Level 4"
+        "name": "Balado",
+        "level": "Manis Pedas"
       },
       {
-        "name": "Original Gurih",
-        "level": "Level 0"
+        "name": "Original",
+        "level": "Gurih"
       }
     ]
   },
@@ -1827,7 +1843,7 @@ export const PRODUCTS_DATA = [
     "rating": 4.7,
     "reviewCount": 834,
     "soldCount": 2980,
-    "minPrice": 5000,
+    "minPrice": 6000,
     "description": "Makaroni renyah rasa BBQ panggang dengan bumbu rempah gurih khas daging asap.",
     "ingredients": "Bahan alami pilihan nusantara, cabai rawit merah asli, daun jeruk segar, minyak kelapa, garam, bumbu rempah tradisional.",
     "shelfLife": "6 Bulan dalam kemasan standing pouch kedap udara",
@@ -1850,12 +1866,13 @@ export const PRODUCTS_DATA = [
         "id": "snak-makaroni-bbq-150",
         "size": "150 gram",
         "weight": "150g",
-        "price": 10000,
-        "originalPrice": 13000,
-        "stock": 40,
+        "price": 6000,
+        "originalPrice": 8000,
+        "stock": 0,
         "image": "/mbq.150.jpg",
         "badge": "Pas Buat Nonton",
-        "sku": "SNAK-MAKARONI-BBQ-150"
+        "sku": "SNAK-MAKARONI-BBQ-150",
+        "bundlePrice": 5000
       },
       {
         "id": "snak-makaroni-bbq-250",
@@ -1882,16 +1899,16 @@ export const PRODUCTS_DATA = [
     ],
     "flavorVariants": [
       {
-        "name": "Pedas Daun Jeruk (Sedang)",
-        "level": "Level 2"
+        "name": "Pedas",
+        "level": "Pedas Daun Jeruk"
       },
       {
-        "name": "Extra Pedas Nampol",
-        "level": "Level 4"
+        "name": "Balado",
+        "level": "Manis Pedas"
       },
       {
-        "name": "Original Gurih",
-        "level": "Level 0"
+        "name": "Original",
+        "level": "Gurih"
       }
     ]
   },
@@ -1908,7 +1925,7 @@ export const PRODUCTS_DATA = [
     "rating": 4.9,
     "reviewCount": 1993,
     "soldCount": 7120,
-    "minPrice": 5000,
+    "minPrice": 6000,
     "description": "Makaroni goreng bantet berbalur cabai rawit super pedas level maksimal, bikin melek seketika!",
     "ingredients": "Bahan alami pilihan nusantara, cabai rawit merah asli, daun jeruk segar, minyak kelapa, garam, bumbu rempah tradisional.",
     "shelfLife": "6 Bulan dalam kemasan standing pouch kedap udara",
@@ -1931,12 +1948,13 @@ export const PRODUCTS_DATA = [
         "id": "snak-makaroni-extra-pedas-150",
         "size": "150 gram",
         "weight": "150g",
-        "price": 10000,
-        "originalPrice": 13000,
-        "stock": 40,
+        "price": 6000,
+        "originalPrice": 8000,
+        "stock": 0,
         "image": "/mep.150.jpg",
         "badge": "Pas Buat Nonton",
-        "sku": "SNAK-MAKARONI-EXTRA-PEDAS-150"
+        "sku": "SNAK-MAKARONI-EXTRA-PEDAS-150",
+        "bundlePrice": 5000
       },
       {
         "id": "snak-makaroni-extra-pedas-250",
@@ -1963,16 +1981,16 @@ export const PRODUCTS_DATA = [
     ],
     "flavorVariants": [
       {
-        "name": "Pedas Daun Jeruk (Sedang)",
-        "level": "Level 2"
+        "name": "Pedas",
+        "level": "Pedas Daun Jeruk"
       },
       {
-        "name": "Extra Pedas Nampol",
-        "level": "Level 4"
+        "name": "Balado",
+        "level": "Manis Pedas"
       },
       {
-        "name": "Original Gurih",
-        "level": "Level 0"
+        "name": "Original",
+        "level": "Gurih"
       }
     ]
   },
@@ -2014,7 +2032,7 @@ export const PRODUCTS_DATA = [
         "weight": "150g",
         "price": 10000,
         "originalPrice": 13000,
-        "stock": 40,
+        "stock": 0,
         "image": "/ml.150.jpeg",
         "badge": "Pas Buat Nonton",
         "sku": "SNAK-MIE-LIDI-PEDAS-150"
@@ -2095,7 +2113,7 @@ export const PRODUCTS_DATA = [
         "weight": "150g",
         "price": 10000,
         "originalPrice": 13000,
-        "stock": 40,
+        "stock": 0,
         "image": "/ks.150.jpeg",
         "badge": "Pas Buat Nonton",
         "sku": "SNAK-KERIPIK-SINGKONG-BALADO-150"
@@ -2176,7 +2194,7 @@ export const PRODUCTS_DATA = [
         "weight": "150g",
         "price": 10000,
         "originalPrice": 13000,
-        "stock": 40,
+        "stock": 0,
         "image": "/cc.150.jpeg",
         "badge": "Pas Buat Nonton",
         "sku": "SNAK-PAKET-CAMILAN-CAMPUR-150"
@@ -2257,7 +2275,7 @@ export const PRODUCTS_DATA = [
         "weight": "150g",
         "price": 10000,
         "originalPrice": 13000,
-        "stock": 40,
+        "stock": 0,
         "image": "/ktp.150.jpeg",
         "badge": "Pas Buat Nonton",
         "sku": "SNAK-KACANG-TELUR-PEDAS-150"
@@ -2313,8 +2331,8 @@ export const PRODUCTS_DATA = [
     "rating": 4.9,
     "reviewCount": 1066,
     "soldCount": 3810,
-    "minPrice": 19000,
-    "description": "Paket bundling aneka varian basreng favorit (Pedas, Balado, Daun Jeruk) dengan harga lebih hemat.",
+    "minPrice": 16000,
+    "description": "Paket bundling aneka varian basreng favorit (Pedas, Balado, Original) ukuran 150g dengan harga paketan Rp8.000/bks (hemat Rp1.000/bks dari harga satuan Rp9.000).",
     "ingredients": "Kombinasi bahan pilihan: Ikan tenggiri, singkong super, sosis sapi/ayam, gandum durum, cabai rawit merah asli, daun jeruk purut, garam laut, rempah gurih.",
     "shelfLife": "5-6 Bulan",
     "pirt": "P-IRT No. 206320400033-28",
@@ -2325,22 +2343,22 @@ export const PRODUCTS_DATA = [
         "id": "snak-paket-hemat-basreng-pkg-1",
         "size": "Paket 2 Pouch Mix Rasa Original dan Balado (2x 150g)",
         "weight": "Paket 2 Pouch Mix Rasa Original dan Balado (2x 150g)",
-        "price": 19000,
-        "originalPrice": 24000,
-        "stock": 30,
+        "price": 16000,
+        "originalPrice": 18000,
+        "stock": 2,
         "image": "/b2p_origibal 150.jpeg",
-        "badge": "Hemat 5rb",
+        "badge": "Hemat 2rb (Rp8rb/bks)",
         "sku": "SNAK-PAKET-HEMAT-BASRENG-PKG-1"
       },
       {
         "id": "snak-paket-hemat-basreng-pkg-2",
-        "size": "Paket 3 Pouch Mix Rasa Pedas, Balado, dan Daun Jeruk (3x 150g)",
-        "weight": "Paket 3 Pouch Mix Rasa Pedas, Balado, dan Daun Jeruk (3x 150g)",
-        "price": 27000,
-        "originalPrice": 35000,
-        "stock": 25,
+        "size": "Paket 3 Pouch Mix Rasa Pedas, Balado, dan Original (3x 150g)",
+        "weight": "Paket 3 Pouch Mix Rasa Pedas, Balado, dan Original (3x 150g)",
+        "price": 24000,
+        "originalPrice": 27000,
+        "stock": 2,
         "image": "/b3p_pedbaldaun 150.jpeg",
-        "badge": "Paling Laris",
+        "badge": "Hemat 3rb (Rp8rb/bks)",
         "sku": "SNAK-PAKET-HEMAT-BASRENG-PKG-2"
       },
       {
@@ -2449,8 +2467,8 @@ export const PRODUCTS_DATA = [
     "rating": 4.9,
     "reviewCount": 1114,
     "soldCount": 3980,
-    "minPrice": 18000,
-    "description": "Paket makaroni renyah lengkap dengan pilihan rasa pedas daun jeruk, balado, dan original.",
+    "minPrice": 10000,
+    "description": "Paket makaroni renyah ukuran 150g pilihan rasa Pedas, Balado, dan Original dengan harga paketan Rp5.000/bks (hemat Rp1.000/bks dari harga satuan Rp6.000).",
     "ingredients": "Kombinasi bahan pilihan: Ikan tenggiri, singkong super, sosis sapi/ayam, gandum durum, cabai rawit merah asli, daun jeruk purut, garam laut, rempah gurih.",
     "shelfLife": "5-6 Bulan",
     "pirt": "P-IRT No. 206320400035-28",
@@ -2461,22 +2479,22 @@ export const PRODUCTS_DATA = [
         "id": "snak-paket-hemat-makaroni-pkg-1",
         "size": "Paket 2 Pouch Mix Rasa Original dan Balado (2x 150g)",
         "weight": "Paket 2 Pouch Mix Rasa Original dan Balado (2x 150g)",
-        "price": 18000,
-        "originalPrice": 23000,
-        "stock": 35,
+        "price": 10000,
+        "originalPrice": 12000,
+        "stock": 6,
         "image": "/m2p_origibal 150.jpeg",
-        "badge": "Hemat 5rb",
+        "badge": "Hemat 2rb (Rp5rb/bks)",
         "sku": "SNAK-PAKET-HEMAT-MAKARONI-PKG-1"
       },
       {
         "id": "snak-paket-hemat-makaroni-pkg-2",
-        "size": "Paket 3 Pouch Mix Rasa Pedas Daun Jeruk, Balado, dan Original (3x 150g)",
-        "weight": "Paket 3 Pouch Mix Rasa Pedas Daun Jeruk, Balado, dan Original (3x 150g)",
-        "price": 26000,
-        "originalPrice": 33000,
-        "stock": 25,
+        "size": "Paket 3 Pouch Mix Rasa Pedas, Balado, dan Original (3x 150g)",
+        "weight": "Paket 3 Pouch Mix Rasa Pedas, Balado, dan Original (3x 150g)",
+        "price": 15000,
+        "originalPrice": 18000,
+        "stock": 6,
         "image": "/m3p_peddaunbalori 150.jpeg",
-        "badge": "Best Seller",
+        "badge": "Hemat 3rb (Rp5rb/bks)",
         "sku": "SNAK-PAKET-HEMAT-MAKARONI-PKG-2"
       },
       {
@@ -2517,8 +2535,8 @@ export const PRODUCTS_DATA = [
     "rating": 4.8,
     "reviewCount": 646,
     "soldCount": 2310,
-    "minPrice": 21000,
-    "description": "Paket bundling sosis goreng mekar aneka rasa (Pedas, Balado, BBQ) dengan porsi hemat.",
+    "minPrice": 12000,
+    "description": "Paket bundling sosis goreng (sosreng) ukuran 150g aneka rasa (Pedas, Balado, Original) dengan harga paketan lebih hemat (Pedas/Balado Rp7.000/bks, Original Rp5.000/bks).",
     "ingredients": "Kombinasi bahan pilihan: Ikan tenggiri, singkong super, sosis sapi/ayam, gandum durum, cabai rawit merah asli, daun jeruk purut, garam laut, rempah gurih.",
     "shelfLife": "5-6 Bulan",
     "pirt": "P-IRT No. 206320400036-28",
@@ -2529,22 +2547,22 @@ export const PRODUCTS_DATA = [
         "id": "snak-paket-hemat-sosis-goreng-pkg-1",
         "size": "Paket 2 Pouch Mix Rasa Original dan Balado (2x 150g)",
         "weight": "Paket 2 Pouch Mix Rasa Original dan Balado (2x 150g)",
-        "price": 21000,
-        "originalPrice": 26000,
-        "stock": 25,
+        "price": 12000,
+        "originalPrice": 14000,
+        "stock": 3,
         "image": "/s2p_origibal 150.jpeg",
-        "badge": "Hemat",
+        "badge": "Hemat 2rb",
         "sku": "SNAK-PAKET-HEMAT-SOSIS-GORENG-PKG-1"
       },
       {
         "id": "snak-paket-hemat-sosis-goreng-pkg-2",
-        "size": "Paket 3 Pouch Mix Rasa Pedas, Balado, dan BBQ (3x 150g)",
-        "weight": "Paket 3 Pouch Mix Rasa Pedas, Balado, dan BBQ (3x 150g)",
-        "price": 30000,
-        "originalPrice": 39000,
-        "stock": 20,
+        "size": "Paket 3 Pouch Mix Rasa Pedas, Balado, dan Original (3x 150g)",
+        "weight": "Paket 3 Pouch Mix Rasa Pedas, Balado, dan Original (3x 150g)",
+        "price": 19000,
+        "originalPrice": 22000,
+        "stock": 3,
         "image": "/s3p_pedbalbbq 150.jpeg",
-        "badge": "Paling Diminati",
+        "badge": "Hemat 3rb",
         "sku": "SNAK-PAKET-HEMAT-SOSIS-GORENG-PKG-2"
       },
       {
@@ -2897,38 +2915,34 @@ export const KRIPCA_PRODUCT_IDS = [
   'snak-paket-mix-4-varian'
 ];
 
-// Konfigurasi Resmi Produk Ready Sesuai Pricelist Toko Snack.in:
-// 1. Makaroni (pedas daun jeruk, original, balado) -> Ready semua ukuran (75g, 150g, 250g, 500g)
-// 2. Basreng (original, pedas, balado) -> Ready semua ukuran (75g, 150g, 250g, 500g)
-// 3. Sosreng (pedas daun jeruk, balado, original daun jeruk) -> HANYA ukuran 75g dan 150g ready. 250g & 500g stok 0.
-// Semua menu lain di luar daftar ini: Stok 0 (Stok Habis / Abu-abu).
+// Konfigurasi Resmi Produk Ready Sesuai Daftar Stok & Harga (Hanya Ukuran 150 gram):
+// 1. Basreng (150 gr) -> Pedas: 2 bks, Balado: 2 bks, Original: 2 bks (Rp9.000/bks, Paketan: Rp8.000/bks)
+// 2. Makaroni (150 gr) -> Pedas: 6 bks, Balado: 6 bks, Original: 6 bks (Rp6.000/bks, Paketan: Rp5.000/bks)
+// 3. Sosreng (150 gr) -> Pedas: 3 bks & Balado: 3 bks (Rp8.000/bks, Paketan: Rp7.000/bks), Original: 3 bks (Rp6.000/bks, Paketan: Rp5.000/bks)
+// Semua ukuran lain (75g, 250g, 500g) dan menu lain di luar daftar ini: Stok 0 (Stok Habis / Abu-abu).
 export const READY_MAKARONI_IDS = [
   'snak-makaroni-pedas',
   'snak-makaroni-original',
   'snak-makaroni-balado',
-  'snak-makaroni-daun-jeruk',
   'snak-paket-hemat-makaroni'
 ];
 
 export const READY_BASRENG_IDS = [
   'snak-basreng-stik-pedas-daun-jeruk',
   'snak-basreng-original',
-  'snak-basreng-extra-pedas',
-  'snak-basreng-daun-jeruk',
   'snak-basreng-balado',
   'snak-paket-hemat-basreng'
 ];
 
 export const READY_SOSRENG_IDS = [
   'snak-sosis-goreng-original',
-  'snak-sosis-kering-pedas',
   'snak-sosis-goreng-pedas',
   'snak-sosis-goreng-balado',
   'snak-paket-hemat-sosis-goreng'
 ];
 
 const PRODUCTS_VERSION_KEY = 'snakin_products_version';
-const CURRENT_PRODUCTS_VERSION = '20261130_only_150g_v9';
+const CURRENT_PRODUCTS_VERSION = '20261201_pricelist_150g_v10';
 
 /**
  * Mengambil semua produk camilan aktif (tersinkronisasi dengan perubahan Admin)
@@ -2962,6 +2976,7 @@ export const getActiveProducts = () => {
                   const defVariant = defaultProd.sizeVariants?.[idx];
                   return {
                     ...v,
+                    bundlePrice: v.bundlePrice ?? defVariant?.bundlePrice,
                     image: v.image || defVariant?.image || ''
                   };
                 })
@@ -2983,16 +2998,17 @@ export const getActiveProducts = () => {
 
   // Terapkan aturan ketat stok siap saji (Ready) dan stok habis (Abu-abu)
   return filtered.map((p) => {
+    const isCustomAdminProduct = !PRODUCTS_DATA.some((d) => d.id === p.id);
     const isKripca = KRIPCA_PRODUCT_IDS.includes(p.id) || p.category === 'keripik-kaca';
     const isMakaroniReady = READY_MAKARONI_IDS.includes(p.id);
     const isBasrengReady = READY_BASRENG_IDS.includes(p.id);
     const isSosrengReady = READY_SOSRENG_IDS.includes(p.id);
 
-    const isReadyProduct = isMakaroniReady || isBasrengReady || isSosrengReady || p.id === 'snak-paket-camilan-anak-kos' || p.category === 'paket-bundling';
+    const isReadyProduct = isCustomAdminProduct || isMakaroniReady || isBasrengReady || isSosrengReady;
 
-    // 1. Menu di luar daftar produk resmi (misal Keripik Kaca, Mie Lidi, camilan dummy lain):
+    // 1. Menu di luar daftar produk resmi (misal Keripik Kaca, camilan stok kosong):
     // Seluruh varian ukuran stok 0 (Stok Habis / Abu-abu).
-    if (isKripca || !isReadyProduct) {
+    if (!isCustomAdminProduct && (isKripca || !isReadyProduct)) {
       return {
         ...p,
         sizeVariants: (p.sizeVariants || []).map((sv) => ({
@@ -3002,9 +3018,9 @@ export const getActiveProducts = () => {
       };
     }
 
-    // 2. Untuk SEMUA produk resmi (Makaroni, Basreng, Sosreng, Paket Hemat):
-    // HANYA ukuran 150 gram yang TERSEDIA (READY).
-    // Ukuran 75 gram, 250 gram, dan 500 gram (serta ukuran lainnya) STOK 0 (Stok Habis / Abu-abu).
+    // 2. Untuk SEMUA produk resmi (Basreng, Makaroni, Sosreng, dan Paket Hematnya):
+    // HANYA ukuran 150 gram yang TERSEDIA (READY) sesuai stok masing-masing.
+    // Ukuran 75 gram, 250 gram, dan 500 gram STOK 0 (Stok Habis / Abu-abu).
     return {
       ...p,
       sizeVariants: (p.sizeVariants || []).map((sv) => {
@@ -3017,13 +3033,9 @@ export const getActiveProducts = () => {
           !sizeStr.includes('250') && !weightStr.includes('250')
         );
 
-        let readyStock = 0;
-        if (is150g) {
-          readyStock = Number(sv.stock) > 0 ? Number(sv.stock) : 40;
-        } else {
-          // Ukuran 75g, 250g, 500g, kiloan stok 0 (Stok Habis / Abu-abu)
-          readyStock = 0;
-        }
+        const readyStock = (is150g || isCustomAdminProduct)
+          ? Math.max(0, Number(sv.stock) || 0)
+          : 0;
 
         return {
           ...sv,

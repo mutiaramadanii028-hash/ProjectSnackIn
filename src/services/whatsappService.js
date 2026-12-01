@@ -55,11 +55,12 @@ export const generateWhatsAppOrderUrl = (items, options = {}) => {
  */
 export const generateSingleProductWhatsAppUrl = (product, selectedVariant, selectedSize, quantity) => {
   const sizeObj = product.sizeVariants?.find((s) => s.size === selectedSize) || {
-    size: selectedSize || '75 gram',
-    price: product.minPrice || 5000
+    size: selectedSize || '150 gram',
+    price: product.minPrice || 6000
   };
 
-  const unitPrice = sizeObj.price;
+  const isPaketan = Boolean(sizeObj.bundlePrice && quantity >= 2);
+  const unitPrice = isPaketan ? sizeObj.bundlePrice : sizeObj.price;
   const totalPrice = unitPrice * quantity;
   const variantName = selectedVariant?.name || selectedVariant || 'Original';
   const orderNumber = generateOrderNumber();
@@ -105,12 +106,13 @@ export const generateSingleProductWhatsAppUrl = (product, selectedVariant, selec
   message += `1. ${product.name}${variantStr}\n`;
   message += `- Ukuran: ${selectedSize}\n`;
   message += `- Jumlah: ${quantity} bungkus\n`;
-  message += `- Harga Satuan: ${formatRupiah(unitPrice)}\n`;
+  message += `- Harga Satuan: ${formatRupiah(unitPrice)}${isPaketan ? ' (Harga Paketan)' : ''}\n`;
   message += `- Subtotal: ${formatRupiah(totalPrice)}\n\n`;
 
   message += `------------------------------\n\n`;
   message += `TOTAL PEMBAYARAN:\n`;
   message += `- Subtotal Produk: ${formatRupiah(totalPrice)}\n`;
+  message += `- Ongkos Kirim: GRATIS (Rp 0)\n`;
   message += `- TOTAL TAGIHAN: ${formatRupiah(totalPrice)}\n`;
   if (totalWeightInGrams > 0) {
     message += `- Total Berat: ${formatWeightDisplay(totalWeightInGrams)}\n`;

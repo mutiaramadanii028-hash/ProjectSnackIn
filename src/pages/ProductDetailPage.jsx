@@ -59,19 +59,24 @@ const findProductForFlavor = (baseProduct, flavorName, allProducts) => {
 const getInitialFlavor = (prod) => {
   if (!prod || !prod.flavorVariants || prod.flavorVariants.length === 0) return null;
   const pName = prod.name.toLowerCase();
+  if (
+    pName.includes('bbq') ||
+    pName.includes('mini') ||
+    pName.includes('extra pedas') ||
+    pName.includes('kering pedas') ||
+    pName === 'basreng daun jeruk' ||
+    pName === 'makaroni daun jeruk'
+  ) {
+    return null;
+  }
   const matched = prod.flavorVariants.find((f) => {
     const fName = f.name.toLowerCase();
     if (pName.includes('original') && fName.includes('original')) return true;
-    if (pName.includes('extra pedas') && fName.includes('extra pedas')) return true;
-    if (
-      (pName.includes('daun jeruk') || pName.includes('stik pedas') || pName.includes('kering pedas')) &&
-      (fName.includes('daun jeruk') || fName.includes('pedas daun'))
-    ) return true;
     if (pName.includes('balado') && fName.includes('balado')) return true;
-    if (pName.includes('bbq') && fName.includes('bbq')) return true;
+    if (pName.includes('pedas') && fName.includes('pedas')) return true;
     return false;
   });
-  return matched || prod.flavorVariants[0];
+  return matched || null;
 };
 
 const ProductDetailPage = () => {
@@ -328,26 +333,63 @@ const ProductDetailPage = () => {
             </span>
           </div>
 
-          {/* Box Harga Dinamis (Berubah sesuai ukuran terpilih) */}
-          <div className="detail-price-box">
-            <div className="price-main-wrap">
-              <span className="detail-price-current">
-                {currentSizeObj
-                  ? formatRupiah(currentSizeObj.price)
-                  : `Mulai ${formatRupiah(displayedProduct.minPrice || displayedProduct.sizeVariants?.[0]?.price || 5000)}`}
-              </span>
-              {currentSizeObj && currentSizeObj.originalPrice && (
-                <span className="detail-price-original">
-                  {formatRupiah(currentSizeObj.originalPrice)}
-                </span>
-              )}
-            </div>
-            <span className="detail-badge-size-info">
-              {currentSizeObj
-                ? currentSizeObj.badge || `Porsi ${selectedSizeName}`
-                : 'Pilih Ukuran di Bawah'}
-            </span>
-          </div>
+          {/* Box Harga Dinamis (Berubah sesuai ukuran & kuantitas paketan) */}
+          {(() => {
+            const isPaketanActive = Boolean(currentSizeObj?.bundlePrice && quantity >= 2);
+            const activeUnitPrice = currentSizeObj
+              ? (isPaketanActive ? currentSizeObj.bundlePrice : currentSizeObj.price)
+              : null;
+            const fallback150 = displayedProduct.sizeVariants?.find((s) => s.weight === '150g' || (s.size || '').includes('150'));
+            const displayBundlePrice = currentSizeObj?.bundlePrice || fallback150?.bundlePrice || null;
+
+            return (
+              <div className="detail-price-box" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: '8px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', flexWrap: 'wrap', gap: '8px' }}>
+                  <div className="price-main-wrap">
+                    <span className="detail-price-current">
+                      {activeUnitPrice
+                        ? formatRupiah(activeUnitPrice)
+                        : `Mulai ${formatRupiah(displayedProduct.minPrice || displayedProduct.sizeVariants?.[0]?.price || 6000)}`}
+                    </span>
+                    {isPaketanActive ? (
+                      <span className="detail-price-original">
+                        {formatRupiah(currentSizeObj.price)}
+                      </span>
+                    ) : (
+                      currentSizeObj && currentSizeObj.originalPrice && (
+                        <span className="detail-price-original">
+                          {formatRupiah(currentSizeObj.originalPrice)}
+                        </span>
+                      )
+                    )}
+                  </div>
+                  <span className="detail-badge-size-info">
+                    {isPaketanActive
+                      ? '🎁 Harga Paketan Aktif (≥2 bks)'
+                      : currentSizeObj
+                      ? currentSizeObj.badge || `Porsi ${selectedSizeName}`
+                      : 'Pilih Ukuran di Bawah'}
+                  </span>
+                </div>
+
+                {displayBundlePrice && !isOutOfStock && (
+                  <div style={{
+                    fontSize: '0.82rem',
+                    fontWeight: 700,
+                    color: '#15803D',
+                    background: '#DCFCE7',
+                    border: '1px solid #86EFAC',
+                    padding: '4px 10px',
+                    borderRadius: '8px'
+                  }}>
+                    {isPaketanActive
+                      ? `✅ Hemat Paketan: ${formatRupiah(displayBundlePrice)}/bks (Total ${quantity} bks: ${formatRupiah(displayBundlePrice * quantity)})`
+                      : `🎁 Harga Paketan (min. 2 bks): ${formatRupiah(displayBundlePrice)}/bks`}
+                  </div>
+                )}
+              </div>
+            );
+          })()}
 
           {/* 1. PILIHAN UKURAN CAMILAN (Tetap bisa diklik meski stok 0 untuk cek status) */}
           <div className="option-select-row">
@@ -367,6 +409,11 @@ const ProductDetailPage = () => {
                       {isSizeEmpty && <span className="size-empty-tag">Stok Habis</span>}
                     </div>
                     <span className="size-price">{formatRupiah(s.price)}</span>
+                    {!isSizeEmpty && s.bundlePrice && (
+                      <span style={{ fontSize: '0.7rem', color: '#15803D', fontWeight: 700 }}>
+                        Paketan: {formatRupiah(s.bundlePrice)}/bks
+                      </span>
+                    )}
                     <span className="size-stock-info">
                       {isSizeEmpty ? 'Kosong' : `Stok: ${s.stock}`}
                     </span>

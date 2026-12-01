@@ -219,7 +219,7 @@ const Navbar = () => {
                     <span className="cat-drop-emoji">🍟</span>
                     <div>
                       <div className="dropdown-item-title">Basreng (Bakso Goreng)</div>
-                      <div className="dropdown-item-sub">Pedas Daun Jeruk, Original, Balado (Porsi 150g Ready)</div>
+                      <div className="dropdown-item-sub">Pedas, Balado, Original — 150g Rp9.000 (Paketan Rp8.000)</div>
                     </div>
                   </button>
 
@@ -234,7 +234,7 @@ const Navbar = () => {
                     <span className="cat-drop-emoji">🌶️</span>
                     <div>
                       <div className="dropdown-item-title">Makaroni Pedas</div>
-                      <div className="dropdown-item-sub">Pedas Daun Jeruk, Original, Balado (Porsi 150g Ready)</div>
+                      <div className="dropdown-item-sub">Pedas, Balado, Original — 150g Rp6.000 (Paketan Rp5.000)</div>
                     </div>
                   </button>
 
@@ -249,7 +249,7 @@ const Navbar = () => {
                     <span className="cat-drop-emoji">🌭</span>
                     <div>
                       <div className="dropdown-item-title">Sosis Goreng (Sosreng)</div>
-                      <div className="dropdown-item-sub">Original, Pedas Daun Jeruk, Balado (Porsi 150g Ready)</div>
+                      <div className="dropdown-item-sub">Pedas/Balado Rp8.000, Original Rp6.000 (150g Ready)</div>
                     </div>
                   </button>
 

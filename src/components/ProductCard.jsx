@@ -5,7 +5,18 @@ import ProductImage from './ProductImage';
 import '../styles/product-card.css';
 
 const ProductCard = ({ product }) => {
-  const lowestPrice = product.minPrice || (product.sizeVariants ? product.sizeVariants[0]?.price : product.price);
+  const readyVariants = (product.sizeVariants || []).filter((sv) => (Number(sv.stock) || 0) > 0);
+  const active150Variant =
+    readyVariants[0] ||
+    (product.sizeVariants || []).find((sv) => sv.weight === '150g' || (sv.size || '').includes('150')) ||
+    product.sizeVariants?.[0];
+
+  const lowestPrice =
+    readyVariants.length > 0
+      ? Math.min(...readyVariants.map((sv) => sv.price))
+      : (product.minPrice || active150Variant?.price || product.price);
+
+  const bundlePrice = active150Variant?.bundlePrice || null;
 
   const totalStock = product.sizeVariants && product.sizeVariants.length > 0
     ? product.sizeVariants.reduce((sum, sv) => sum + (Number(sv.stock) || 0), 0)
@@ -24,7 +35,8 @@ const ProductCard = ({ product }) => {
             </span>
           ) : (
             <span className="card-badge-ready">
-              <span className="ready-bullet"></span> Stok Ready
+              <span className="ready-bullet"></span>{' '}
+              {product.category === 'paket-bundling' ? 'Stok Ready' : `Stok: ${totalStock} bks`}
             </span>
           )}
 
@@ -45,8 +57,13 @@ const ProductCard = ({ product }) => {
             {product.name}
           </h3>
 
-          <div className="card-price-row">
+          <div className="card-price-row" style={{ flexDirection: 'column', gap: '3px', marginBottom: '4px' }}>
             <span className="card-price-value">{formatRupiah(lowestPrice)}</span>
+            {!isOutOfStock && bundlePrice && (
+              <span style={{ fontSize: '0.73rem', fontWeight: 700, color: '#16A34A' }}>
+                Paketan: {formatRupiah(bundlePrice)}/bks
+              </span>
+            )}
           </div>
         </div>
       </Link>

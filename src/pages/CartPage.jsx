@@ -34,6 +34,8 @@ const CartPage = () => {
     cartItems,
     totalItemCount,
     selectedItemCount,
+    totalSelectedPouches,
+    paketanSavings,
     selectedSubtotal,
     selectedTotalWeightInGrams,
     isOverOneKilogram,
@@ -397,9 +399,23 @@ const CartPage = () => {
                   </div>
                 </div>
 
-              {/* Harga Satuan Sesuai Ukuran */}
-              <div className="cart-unit-price">
-                {formatRupiah(item.price)}
+              {/* Harga Satuan Sesuai Ukuran & Status Paketan */}
+              <div className="cart-unit-price" style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+                {item.isPaketanApplied ? (
+                  <>
+                    <span style={{ textDecoration: 'line-through', color: '#9CA3AF', fontSize: '0.78rem' }}>
+                      {formatRupiah(item.regularPrice)}
+                    </span>
+                    <span style={{ color: '#16A34A', fontWeight: 800 }}>
+                      {formatRupiah(item.price)}
+                    </span>
+                    <span style={{ fontSize: '0.68rem', background: '#DCFCE7', color: '#15803D', padding: '1px 6px', borderRadius: '999px', fontWeight: 700, width: 'fit-content' }}>
+                      Harga Paketan
+                    </span>
+                  </>
+                ) : (
+                  <span>{formatRupiah(item.price)}</span>
+                )}
               </div>
 
               {/* Stepper Jumlah */}
@@ -425,7 +441,7 @@ const CartPage = () => {
                     type="button"
                     className="qty-btn"
                     onClick={() => updateQuantity(item.cartItemId, item.quantity + 1)}
-                    disabled={item.quantity >= (item.maxStock || 50)}
+                    disabled={item.quantity >= (item.maxStock ?? 0)}
                     aria-label="Tambah kuantitas"
                   >
                     +
@@ -488,9 +504,31 @@ const CartPage = () => {
           {/* Rincian Angka */}
           <div className="summary-rows">
             <div className="summary-row">
-              <span>Subtotal ({selectedItemCount} bungkus terpilih):</span>
+              <span>Subtotal ({selectedItemCount} item terpilih):</span>
               <strong>{formatRupiah(selectedSubtotal)}</strong>
             </div>
+
+            {paketanSavings > 0 && (
+              <div className="summary-row discount">
+                <span>Hemat Harga Paketan:</span>
+                <span>-{formatRupiah(paketanSavings)}</span>
+              </div>
+            )}
+
+            {totalSelectedPouches === 1 && (
+              <div style={{
+                background: '#FFFBEB',
+                border: '1px solid #FDE68A',
+                color: '#92400E',
+                borderRadius: '8px',
+                padding: '8px 10px',
+                fontSize: '0.78rem',
+                fontWeight: 600,
+                marginBottom: '6px'
+              }}>
+                🎁 Tambah 1 bungkus lagi untuk dapat <strong>Harga Paketan</strong> (hemat Rp1.000/bks)!
+              </div>
+            )}
 
             {voucherDiscount > 0 && (
               <div className="summary-row discount">
