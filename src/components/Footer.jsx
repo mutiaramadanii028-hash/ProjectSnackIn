@@ -10,10 +10,12 @@ import {
 import SnakLogo from './SnakLogo';
 import { STORE_INFO } from '../data/productsData';
 import { useToast } from '../context/ToastContext';
+import { useWhatsAppCheckoutRedirect } from '../hooks/useWhatsAppCheckoutRedirect';
 import '../styles/footer.css';
 
 const Footer = () => {
   const { addToast } = useToast();
+  const handleWhatsAppRedirect = useWhatsAppCheckoutRedirect();
   const [emailInput, setEmailInput] = useState('');
 
   const handleSubscribe = (e) => {
@@ -51,10 +53,12 @@ const Footer = () => {
             <li><Link to="/admin">Panel Admin</Link></li>
             <li><a href="#kenapa-snackin">Tentang Kami</a></li>
             <li>
-              <a 
-                href={`https://wa.me/${STORE_INFO.whatsapp.number}?text=Halo%20Admin%20Snack.in`} 
-                target="_blank" 
-                rel="noopener noreferrer"
+              <a
+                href="#checkout-whatsapp"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleWhatsAppRedirect();
+                }}
               >
                 Kontak
               </a>
@@ -79,7 +83,13 @@ const Footer = () => {
           <ul className="footer-contact-list-ref">
             <li>
               <Phone size={14} className="contact-icon-ref" />
-              <a href={`https://wa.me/${STORE_INFO.whatsapp.number}`} target="_blank" rel="noopener noreferrer">
+              <a
+                href="#checkout-whatsapp"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleWhatsAppRedirect();
+                }}
+              >
                 {STORE_INFO.whatsapp.formatted}
               </a>
             </li>

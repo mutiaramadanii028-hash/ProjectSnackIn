@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { 
   ShoppingCart, 
   Trash2, 
@@ -29,6 +29,7 @@ import '../styles/cart.css';
 
 const CartPage = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { addToast } = useToast();
   const {
     cartItems,
@@ -77,6 +78,15 @@ const CartPage = () => {
     };
   }, []);
 
+  // Buka otomatis modal Checkout & Pemesanan WhatsApp jika diarahkan dari halaman produk/WA
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    if (params.get('checkoutWa') === '1' && selectedItemCount > 0) {
+      setShowWhatsAppModal(true);
+      navigate('/keranjang', { replace: true });
+    }
+  }, [location.search, selectedItemCount, navigate]);
+
   const isAllSelected = cartItems.length > 0 && cartItems.every((item) => item.selected);
 
   const handleApplyVoucher = (e) => {
@@ -107,7 +117,7 @@ const CartPage = () => {
       return;
     }
 
-    // Ketentuan 1: Pelanggan mengisi nama dan nomor WhatsApp saat checkout
+    // Ketentuan 1: Pelanggan mengisi nama, nomor WhatsApp, dan alamat lengkap saat checkout
     if (!customerName.trim()) {
       addToast('Mohon isi Nama Lengkap pemesan terlebih dahulu', 'warning');
       return;
@@ -115,6 +125,11 @@ const CartPage = () => {
 
     if (!customerPhone.trim()) {
       addToast('Mohon isi Nomor WhatsApp aktif pemesan', 'warning');
+      return;
+    }
+
+    if (!customerAddress.trim()) {
+      addToast('Mohon isi Alamat Lengkap Pengiriman terlebih dahulu', 'warning');
       return;
     }
 
@@ -641,10 +656,10 @@ const CartPage = () => {
 
             <div className="wa-modal-body">
               <p style={{ fontSize: '0.88rem', color: 'var(--snak-text-body)', marginBottom: '16px' }}>
-                Silakan lengkapi nama dan nomor WhatsApp Anda. Sistem akan menghasilkan nomor pesanan resmi berstatus <strong>Menunggu Konfirmasi</strong> dan membukanya ke WhatsApp Business Snack.in.
+                Silakan lengkapi nama, nomor WhatsApp, dan alamat pengiriman Anda. Sistem akan menghasilkan nomor pesanan resmi berstatus <strong>Menunggu Konfirmasi</strong> dan membukanya ke WhatsApp Business Snack.in.
               </p>
 
-              {/* Ketentuan 1: Pelanggan mengisi nama dan nomor WhatsApp saat checkout */}
+              {/* Ketentuan 1: Pelanggan mengisi nama, nomor WhatsApp, dan alamat lengkap saat checkout */}
               <div className="wa-form-group">
                 <label>Nama Lengkap Pemesan * :</label>
                 <input
@@ -670,14 +685,41 @@ const CartPage = () => {
               </div>
 
               <div className="wa-form-group">
-                <label>Alamat Lengkap Pengiriman (Opsional):</label>
+                <label>Alamat Lengkap Pengiriman * :</label>
                 <textarea
-                  placeholder="Nama jalan, nomor rumah, RT/RW, kota/kabupaten"
+                  placeholder="Nama jalan, nomor rumah, RT/RW, kelurahan/kecamatan, kota/kabupaten"
                   rows={2}
                   value={customerAddress}
                   onChange={(e) => setCustomerAddress(e.target.value)}
                   className="price-input"
+                  required
                 />
+              </div>
+
+              <div className="wa-form-group">
+                <label>Metode Pembayaran:</label>
+                <div style={{ display: 'flex', gap: '10px', marginTop: '4px' }}>
+                  <label style={{ flex: 1, display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 12px', borderRadius: '8px', border: selectedPaymentMethod === 'QRIS' ? '2px solid var(--snak-orange)' : '1px solid #DDD', cursor: 'pointer', fontWeight: 700, fontSize: '0.86rem' }}>
+                    <input
+                      type="radio"
+                      name="modalPaymentMethod"
+                      value="QRIS"
+                      checked={selectedPaymentMethod === 'QRIS'}
+                      onChange={() => setSelectedPaymentMethod('QRIS')}
+                    />
+                    <span>QRIS (E-Wallet / Bank)</span>
+                  </label>
+                  <label style={{ flex: 1, display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 12px', borderRadius: '8px', border: selectedPaymentMethod === 'COD' ? '2px solid var(--snak-green)' : '1px solid #DDD', cursor: 'pointer', fontWeight: 700, fontSize: '0.86rem' }}>
+                    <input
+                      type="radio"
+                      name="modalPaymentMethod"
+                      value="COD"
+                      checked={selectedPaymentMethod === 'COD'}
+                      onChange={() => setSelectedPaymentMethod('COD')}
+                    />
+                    <span>COD (Bayar di Tempat)</span>
+                  </label>
+                </div>
               </div>
 
               <div className="wa-form-group">
@@ -706,7 +748,11 @@ const CartPage = () => {
                     </li>
                   ))}
                 </ul>
-                <div style={{ marginTop: '10px', borderTop: '1px dashed #DDD', paddingTop: '8px', display: 'flex', justifyContent: 'space-between', fontWeight: 800 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', marginTop: '6px', color: '#16A34A', fontWeight: 700 }}>
+                  <span>Ongkos Kirim:</span>
+                  <span>GRATIS (Rp 0)</span>
+                </div>
+                <div style={{ marginTop: '8px', borderTop: '1px dashed #DDD', paddingTop: '8px', display: 'flex', justifyContent: 'space-between', fontWeight: 800 }}>
                   <span>Total Tagihan:</span>
                   <span style={{ color: 'var(--snak-red)', fontSize: '1.15rem' }}>{formatRupiah(grandTotal)}</span>
                 </div>

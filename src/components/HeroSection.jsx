@@ -10,10 +10,13 @@ import {
   Sparkles
 } from 'lucide-react';
 import { STORE_INFO, PRODUCTS_DATA } from '../data/productsData';
+import { useWhatsAppCheckoutRedirect } from '../hooks/useWhatsAppCheckoutRedirect';
 import ProductImage from './ProductImage';
 import '../styles/hero.css';
 
 const HeroSection = () => {
+  const handleWhatsAppOrderClick = useWhatsAppCheckoutRedirect();
+
   return (
     <section className="snak-hero-clean-section">
       <div className="container hero-clean-container">
@@ -44,15 +47,14 @@ const HeroSection = () => {
               <ArrowRight size={17} />
             </Link>
 
-            <a
-              href={`https://wa.me/${STORE_INFO.whatsapp.number}?text=Halo%20Admin%20Snack.in,%20saya%20mau%20pesan%20camilan`}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={handleWhatsAppOrderClick}
               className="btn-hero-wa"
             >
               <Phone size={18} color="var(--snak-green-ready)" />
               <span>Pesan Cepat via WhatsApp</span>
-            </a>
+            </button>
           </div>
 
           {/* 3 Pilar Kepercayaan (Aksen Oranye, Merah & Kuning Logo) */}

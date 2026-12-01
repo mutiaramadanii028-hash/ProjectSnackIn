@@ -1,24 +1,21 @@
 import React from 'react';
-import { STORE_INFO } from '../data/productsData';
+import { useWhatsAppCheckoutRedirect } from '../hooks/useWhatsAppCheckoutRedirect';
 
 /**
  * Tombol Chat WhatsApp Mengambang (Floating Action Button)
- * Selalu mengarahkan ke nomor WhatsApp resmi baru Snack.in: 6285840043843
+ * Mewajibkan pelanggan memasukkan produk ke keranjang & mengisi Checkout & Pemesanan WhatsApp.
  */
 const FloatingWhatsApp = () => {
-  const waNumber = STORE_INFO.whatsapp.number; // 6285840043843
-  const defaultMessage = encodeURIComponent('Halo Admin Snack.in, saya mau tanya seputar produk camilan.');
-  const waUrl = `https://wa.me/${waNumber}?text=${defaultMessage}`;
+  const handleWhatsAppClick = useWhatsAppCheckoutRedirect();
 
   return (
     <aside aria-label="Bantuan WhatsApp Snack.in">
-      <a
-        href={waUrl}
-        target="_blank"
-        rel="noopener noreferrer"
+      <button
+        type="button"
+        onClick={handleWhatsAppClick}
         className="snak-floating-wa-btn"
-        aria-label="Hubungi Customer Service Snack.in via WhatsApp"
-        title="Chat Customer Service Snack.in di WhatsApp (0858-4004-3843)"
+        aria-label="Checkout & Pemesanan WhatsApp Snack.in"
+        title="Masukkan camilan ke keranjang & isi Checkout & Pemesanan WhatsApp"
         style={{
           position: 'fixed',
           bottom: '24px',
@@ -26,6 +23,7 @@ const FloatingWhatsApp = () => {
           zIndex: 990,
           backgroundColor: '#25D366',
           color: '#FFFFFF',
+          border: 'none',
           borderRadius: '50px',
           padding: '12px 18px 12px 14px',
           display: 'flex',
@@ -53,7 +51,7 @@ const FloatingWhatsApp = () => {
           <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
         </svg>
         <span className="wa-floating-label">Chat WhatsApp</span>
-      </a>
+      </button>
     </aside>
   );
 };

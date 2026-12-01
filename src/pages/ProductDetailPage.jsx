@@ -25,7 +25,6 @@ import {
 } from '../data/productsData';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
-import { generateSingleProductWhatsAppUrl } from '../services/whatsappService';
 import { parseWeightInGrams } from '../utils/weightHelper';
 import WeightPreparationNotice from '../components/WeightPreparationNotice';
 import ProductCard from '../components/ProductCard';
@@ -197,7 +196,7 @@ const ProductDetailPage = () => {
     addToCart(displayedProduct, selectedVariant, selectedSizeName, quantity);
   };
 
-  // Buka WhatsApp langsung untuk pesan produk ini
+  // Masukkan ke keranjang terlebih dahulu lalu arahkan ke Checkout & Pemesanan WhatsApp
   const handleBuyViaWhatsApp = () => {
     if (!selectedSizeName) {
       addToast('Silakan pilih ukuran terlebih dahulu!', 'warning');
@@ -207,8 +206,8 @@ const ProductDetailPage = () => {
       addToast(`Maaf, ukuran ${selectedSizeName} sedang habis stok!`, 'error');
       return;
     }
-    const waUrl = generateSingleProductWhatsAppUrl(displayedProduct, selectedVariant, selectedSizeName, quantity);
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
+    addToCart(displayedProduct, selectedVariant, selectedSizeName, quantity);
+    navigate('/keranjang?checkoutWa=1');
   };
 
   // Produk Terkait / Serupa (hanya dari produk camilan aktif)
