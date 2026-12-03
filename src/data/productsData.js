@@ -3,6 +3,7 @@
 // Tagline: "Snack.in — Camilan Enak, Gak Perlu Banyak."
 
 import { resolveProductImage, DEFAULT_FALLBACK_IMAGE, getProductMainImage, getProductSizeImage } from '../utils/imageHelper';
+import { supabase, isSupabaseConfigured } from '../lib/supabaseClient';
 
 export { resolveProductImage, DEFAULT_FALLBACK_IMAGE, getProductMainImage, getProductSizeImage };
 
@@ -22,13 +23,13 @@ export const STORE_INFO = {
 };
 
 export const CATEGORIES = [
-  { id: 'semua', name: 'Semua Camilan', icon: 'Sparkles', emoji: '🍿', count: 36 },
-  { id: 'basreng', name: 'Basreng', icon: 'Flame', emoji: '🍟', count: 6 },
-  { id: 'keripik-kaca', name: 'Keripik Kaca', icon: 'Layers', emoji: '🥓', count: 6 },
-  { id: 'sosis-goreng', name: 'Sosis Goreng', icon: 'Utensils', emoji: '🌭', count: 6 },
-  { id: 'makaroni-pedas', name: 'Makaroni Pedas', icon: 'Zap', emoji: '🌶️', count: 6 },
-  { id: 'camilan-lain', name: 'Camilan Tambahan', icon: 'Smile', emoji: '🥣', count: 4 },
-  { id: 'paket-bundling', name: 'Paket Bundling', icon: 'Package', emoji: '🎁', count: 8 }
+  { id: 'semua', name: 'Semua Camilan', icon: 'Sparkles', emoji: '🍿' },
+  { id: 'basreng', name: 'Basreng', icon: 'Flame', emoji: '🍟' },
+  { id: 'keripik-kaca', name: 'Keripik Kaca', icon: 'Layers', emoji: '🥓' },
+  { id: 'sosis-goreng', name: 'Sosis Goreng', icon: 'Utensils', emoji: '🌭' },
+  { id: 'makaroni-pedas', name: 'Makaroni Pedas', icon: 'Zap', emoji: '🌶️' },
+  { id: 'camilan-lain', name: 'Camilan Tambahan', icon: 'Smile', emoji: '🥣' },
+  { id: 'paket-bundling', name: 'Paket Bundling', icon: 'Package', emoji: '🎁' }
 ];
 
 export const PRODUCTS_DATA = [
@@ -2848,12 +2849,6 @@ export const VOUCHERS = [
     description: 'Diskon 10% s.d Rp 15.000 min. belanja Rp 25.000'
   },
   {
-    code: 'GRATISONGKIR',
-    shippingDiscount: 10000,
-    minPurchase: 30000,
-    description: 'Potongan Ongkir Rp 10.000 min. belanja Rp 30.000'
-  },
-  {
     code: 'PEDASJUARA',
     discountPercent: 15,
     maxDiscount: 20000,
@@ -2872,9 +2867,8 @@ export const formatRupiah = (number) => {
 };
 
 // ===================================================================
-// SISTEM SINKRONISASI DATA PRODUK AKTIF (ADMIN & PELANGGAN)
-// Menjamin produk yang dihapus oleh Admin langsung tersinkronisasi dan
-// hilang secara permanen dari katalog, kategori, pencarian, dan rekomendasi.
+// SISTEM SINKRONISASI DATA PRODUK AKTIF (SUPABASE POSTGRESQL & CACHE MEMORI)
+// Menggantikan localStorage agar Admin & Pelanggan tersinkron lintas perangkat.
 // ===================================================================
 
 export const PERMANENTLY_REMOVED_PRODUCT_IDS = [
@@ -2884,24 +2878,6 @@ export const PERMANENTLY_REMOVED_PRODUCT_IDS = [
   'snak-keripik-usus'
 ];
 
-const DELETED_PRODUCTS_KEY = 'snakin_deleted_products_ids';
-const CUSTOM_PRODUCTS_KEY = 'snakin_products_db';
-
-/**
- * Mengambil daftar ID produk yang telah dihapus
- */
-export const getDeletedProductIds = () => {
-  if (typeof window === 'undefined') return [...PERMANENTLY_REMOVED_PRODUCT_IDS];
-  try {
-    const saved = localStorage.getItem(DELETED_PRODUCTS_KEY);
-    const parsed = saved ? JSON.parse(saved) : [];
-    return Array.from(new Set([...PERMANENTLY_REMOVED_PRODUCT_IDS, ...parsed]));
-  } catch {
-    return [...PERMANENTLY_REMOVED_PRODUCT_IDS];
-  }
-};
-
-// Daftar ID Menu yang Mengandung Keripik Kaca (Kripca) — Stok Kosong / Abu-Abu
 export const KRIPCA_PRODUCT_IDS = [
   'snak-keripik-kaca-original',
   'snak-keripik-kaca-pedas',
@@ -2915,11 +2891,6 @@ export const KRIPCA_PRODUCT_IDS = [
   'snak-paket-mix-4-varian'
 ];
 
-// Konfigurasi Resmi Produk Ready Sesuai Daftar Stok & Harga (Hanya Ukuran 150 gram):
-// 1. Basreng (150 gr) -> Pedas: 2 bks, Balado: 2 bks, Original: 2 bks (Rp9.000/bks, Paketan: Rp8.000/bks)
-// 2. Makaroni (150 gr) -> Pedas: 6 bks, Balado: 6 bks, Original: 6 bks (Rp6.000/bks, Paketan: Rp5.000/bks)
-// 3. Sosreng (150 gr) -> Pedas: 3 bks & Balado: 3 bks (Rp8.000/bks, Paketan: Rp7.000/bks), Original: 3 bks (Rp6.000/bks, Paketan: Rp5.000/bks)
-// Semua ukuran lain (75g, 250g, 500g) dan menu lain di luar daftar ini: Stok 0 (Stok Habis / Abu-abu).
 export const READY_MAKARONI_IDS = [
   'snak-makaroni-pedas',
   'snak-makaroni-original',
@@ -2941,219 +2912,246 @@ export const READY_SOSRENG_IDS = [
   'snak-paket-hemat-sosis-goreng'
 ];
 
-const PRODUCTS_VERSION_KEY = 'snakin_products_version';
-const CURRENT_PRODUCTS_VERSION = '20261201_pricelist_150g_v10';
+// Cache in-memory (sumber utama ketika Supabase aktif)
+let cachedProducts = null;
+let cachedCategories = null;
+let cachedVouchers = null;
+let cachedStoreInfo = null;
+let catalogFetchPromise = null;
 
-/**
- * Mengambil semua produk camilan aktif (tersinkronisasi dengan perubahan Admin)
- */
-export const getActiveProducts = () => {
-  const deletedIds = new Set(getDeletedProductIds());
-  let baseProducts = PRODUCTS_DATA;
-
-  if (typeof window !== 'undefined') {
-    try {
-      // Sinkronisasi versi produk agar cache lokal browser terbarui otomatis
-      const storedVersion = localStorage.getItem(PRODUCTS_VERSION_KEY);
-      if (storedVersion !== CURRENT_PRODUCTS_VERSION) {
-        localStorage.removeItem(CUSTOM_PRODUCTS_KEY);
-        localStorage.setItem(PRODUCTS_VERSION_KEY, CURRENT_PRODUCTS_VERSION);
-      }
-
-      const customData = localStorage.getItem(CUSTOM_PRODUCTS_KEY);
-      if (customData) {
-        const parsed = JSON.parse(customData);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          baseProducts = parsed.map((item) => {
-            const defaultProd = PRODUCTS_DATA.find((d) => d.id === item.id);
-            if (defaultProd) {
-              return {
-                ...defaultProd,
-                ...item,
-                mainImage: item.mainImage || defaultProd.mainImage || '',
-                image: item.image || defaultProd.image || '',
-                sizeVariants: (item.sizeVariants || []).map((v, idx) => {
-                  const defVariant = defaultProd.sizeVariants?.[idx];
-                  return {
-                    ...v,
-                    bundlePrice: v.bundlePrice ?? defVariant?.bundlePrice,
-                    image: v.image || defVariant?.image || ''
-                  };
-                })
-              };
-            }
-            return item;
-          });
-        }
-      }
-    } catch (e) {
-      console.warn('Error reading snakin_products_db:', e);
-    }
-  }
-
-  // Filter ketat: hilangkan semua produk yang telah dihapus
-  const filtered = baseProducts.filter(
-    (p) => !deletedIds.has(p.id) && !deletedIds.has(p.slug)
-  );
-
-  // Terapkan aturan ketat stok siap saji (Ready) dan stok habis (Abu-abu)
-  return filtered.map((p) => {
-    const isCustomAdminProduct = !PRODUCTS_DATA.some((d) => d.id === p.id);
-    const isKripca = KRIPCA_PRODUCT_IDS.includes(p.id) || p.category === 'keripik-kaca';
-    const isMakaroniReady = READY_MAKARONI_IDS.includes(p.id);
-    const isBasrengReady = READY_BASRENG_IDS.includes(p.id);
-    const isSosrengReady = READY_SOSRENG_IDS.includes(p.id);
-
-    const isReadyProduct = isCustomAdminProduct || isMakaroniReady || isBasrengReady || isSosrengReady;
-
-    // 1. Menu di luar daftar produk resmi (misal Keripik Kaca, camilan stok kosong):
-    // Seluruh varian ukuran stok 0 (Stok Habis / Abu-abu).
-    if (!isCustomAdminProduct && (isKripca || !isReadyProduct)) {
-      return {
-        ...p,
-        sizeVariants: (p.sizeVariants || []).map((sv) => ({
-          ...sv,
-          stock: 0
-        }))
-      };
-    }
-
-    // 2. Untuk SEMUA produk resmi (Basreng, Makaroni, Sosreng, dan Paket Hematnya):
-    // HANYA ukuran 150 gram yang TERSEDIA (READY) sesuai stok masing-masing.
-    // Ukuran 75 gram, 250 gram, dan 500 gram STOK 0 (Stok Habis / Abu-abu).
-    return {
-      ...p,
-      sizeVariants: (p.sizeVariants || []).map((sv) => {
-        const sizeStr = (sv.size || '').toLowerCase();
-        const weightStr = (sv.weight || '').toLowerCase();
-        
-        // Cek apakah varian ini adalah ukuran 150g
-        const is150g = (
-          (sizeStr.includes('150') || weightStr.includes('150')) &&
-          !sizeStr.includes('250') && !weightStr.includes('250')
-        );
-
-        const readyStock = (is150g || isCustomAdminProduct)
-          ? Math.max(0, Number(sv.stock) || 0)
-          : 0;
-
-        return {
-          ...sv,
-          stock: readyStock
-        };
-      })
-    };
+const computeCategoriesWithCount = (baseCats, prods) => {
+  const counts = {};
+  (prods || []).forEach((p) => {
+    const cid = p.category || p.category_id;
+    counts[cid] = (counts[cid] || 0) + 1;
   });
+
+  const catList = (baseCats && baseCats.length > 0 ? baseCats : CATEGORIES.filter((c) => c.id !== 'semua'))
+    .filter((c) => c.id !== 'semua')
+    .map((c) => ({
+      ...c,
+      count: counts[c.id] || 0
+    }));
+
+  return [
+    { id: 'semua', name: 'Semua Camilan', icon: 'Sparkles', emoji: '🍿', count: (prods || []).length },
+    ...catList
+  ];
+};
+
+const mapSupabaseProductRow = (row, categoriesMap) => {
+  const cat = categoriesMap[row.category_id];
+  const sizes = (row.product_sizes || [])
+    .slice()
+    .sort((a, b) => (Number(a.price) || 0) - (Number(b.price) || 0))
+    .map((s) => ({
+      id: s.id,
+      size: s.size,
+      weight: s.weight,
+      price: Number(s.price) || 0,
+      originalPrice: s.original_price != null ? Number(s.original_price) : null,
+      bundlePrice: s.bundle_price != null ? Number(s.bundle_price) : null,
+      stock: Math.max(0, Number(s.stock) || 0),
+      image: s.image || '',
+      badge: s.badge || '',
+      sku: s.sku || ''
+    }));
+
+  const flavors = (row.product_flavors || []).map((f) => ({
+    name: f.name,
+    level: f.level || ''
+  }));
+
+  return {
+    id: row.id,
+    name: row.name,
+    slug: row.slug,
+    category: row.category_id,
+    categoryName: cat?.name || row.category_id,
+    badge: row.badge || '',
+    isBestSeller: Boolean(row.is_best_seller),
+    isFlashSale: Boolean(row.is_flash_sale),
+    isNew: Boolean(row.is_new),
+    rating: Number(row.rating) || 4.9,
+    reviewCount: Number(row.review_count) || 0,
+    soldCount: Number(row.sold_count) || 0,
+    minPrice: Number(row.min_price) || (sizes[0]?.price ?? 6000),
+    description: row.description || '',
+    ingredients: row.ingredients || '',
+    shelfLife: row.shelf_life || '6 Bulan dalam kemasan standing pouch kedap udara',
+    pirt: row.pirt || '',
+    mainImage: row.main_image || '',
+    image: row.main_image || '',
+    sizeVariants: sizes,
+    flavorVariants: flavors
+  };
 };
 
 /**
- * Mencari produk camilan aktif berdasarkan ID atau Slug
+ * Mengambil seluruh katalog (categories, products, sizes, flavors, vouchers, store_info)
+ * secara langsung dari Supabase PostgreSQL dan menyiarkan pembaruan ke seluruh komponen.
  */
+export const fetchCatalogFromSupabase = async (force = false) => {
+  if (!isSupabaseConfigured || !supabase) {
+    return getActiveProducts();
+  }
+
+  if (catalogFetchPromise && !force) {
+    return catalogFetchPromise;
+  }
+
+  catalogFetchPromise = (async () => {
+    try {
+      const [catsRes, prodsRes, vouchersRes, storeRes] = await Promise.all([
+        supabase.from('categories').select('id, name, emoji, icon, status').order('created_at', { ascending: true }),
+        supabase
+          .from('products')
+          .select('*, product_sizes(*), product_flavors(*)')
+          .is('deleted_at', null)
+          .order('created_at', { ascending: true }),
+        supabase.from('vouchers').select('*').eq('is_active', true),
+        supabase.from('store_info').select('*').limit(1).maybeSingle()
+      ]);
+
+      if (catsRes.error) throw catsRes.error;
+      if (prodsRes.error) throw prodsRes.error;
+
+      const catsMap = {};
+      (catsRes.data || []).forEach((c) => {
+        catsMap[c.id] = c;
+      });
+
+      const mappedProducts = (prodsRes.data || [])
+        .filter((p) => !PERMANENTLY_REMOVED_PRODUCT_IDS.includes(p.id))
+        .map((row) => mapSupabaseProductRow(row, catsMap));
+
+      cachedProducts = mappedProducts;
+      cachedCategories = computeCategoriesWithCount(catsRes.data || [], mappedProducts);
+
+      if (!vouchersRes.error && Array.isArray(vouchersRes.data)) {
+        cachedVouchers = vouchersRes.data.map((v) => ({
+          code: v.code,
+          discountPercent: v.discount_percent,
+          maxDiscount: v.max_discount,
+          minPurchase: Number(v.min_purchase) || 0,
+          description: v.description || ''
+        }));
+      }
+
+      if (!storeRes.error && storeRes.data) {
+        const s = storeRes.data;
+        cachedStoreInfo = {
+          name: s.store_name,
+          tagline: s.tagline,
+          heroTitle: s.hero_title,
+          heroSubtitle: s.hero_subtitle,
+          phone: s.phone,
+          phoneFormatted: s.phone_formatted,
+          email: s.email,
+          address: s.address,
+          workingHours: s.working_hours
+        };
+      }
+
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('snakin_products_updated', { detail: { action: 'sync' } }));
+      }
+
+      return mappedProducts;
+    } catch (err) {
+      console.error('Gagal memuat katalog dari Supabase:', err);
+      return cachedProducts || PRODUCTS_DATA;
+    } finally {
+      catalogFetchPromise = null;
+    }
+  })();
+
+  return catalogFetchPromise;
+};
+
+export const getDeletedProductIds = () => [...PERMANENTLY_REMOVED_PRODUCT_IDS];
+
+/**
+ * Mengambil semua produk camilan aktif (dari cache Supabase atau fallback statis)
+ */
+export const getActiveProducts = () => {
+  if (cachedProducts && Array.isArray(cachedProducts)) {
+    return cachedProducts;
+  }
+
+  return PRODUCTS_DATA.filter(
+    (p) => !PERMANENTLY_REMOVED_PRODUCT_IDS.includes(p.id) && !PERMANENTLY_REMOVED_PRODUCT_IDS.includes(p.slug)
+  );
+};
+
+export const getActiveCategories = () => {
+  if (cachedCategories && Array.isArray(cachedCategories)) {
+    return cachedCategories;
+  }
+  return computeCategoriesWithCount(CATEGORIES, getActiveProducts());
+};
+
+export const getActiveVouchers = () => {
+  return cachedVouchers && cachedVouchers.length > 0 ? cachedVouchers : VOUCHERS;
+};
+
+export const getActiveStoreInfo = () => {
+  return (
+    cachedStoreInfo || {
+      name: STORE_INFO.name,
+      tagline: STORE_INFO.tagline,
+      heroTitle: STORE_INFO.heroTitle,
+      heroSubtitle: STORE_INFO.heroSubtitle,
+      phone: STORE_INFO.whatsapp.number,
+      phoneFormatted: STORE_INFO.whatsapp.formatted,
+      email: STORE_INFO.email,
+      address: STORE_INFO.address,
+      workingHours: STORE_INFO.workingHours
+    }
+  );
+};
+
 export const getActiveProductById = (idOrSlug) => {
   if (!idOrSlug) return null;
   const products = getActiveProducts();
   return products.find((p) => p.id === idOrSlug || p.slug === idOrSlug) || null;
 };
 
-/**
- * Memeriksa apakah suatu produk masih berstatus aktif (belum dihapus)
- */
 export const isProductActive = (idOrSlug) => {
   if (!idOrSlug) return false;
-  const deletedIds = new Set(getDeletedProductIds());
-  if (deletedIds.has(idOrSlug)) return false;
+  if (PERMANENTLY_REMOVED_PRODUCT_IDS.includes(idOrSlug)) return false;
   return getActiveProducts().some((p) => p.id === idOrSlug || p.slug === idOrSlug);
 };
 
-/**
- * Menghapus produk secara permanen oleh Admin dan menyinkronkan ke seluruh sistem (Pelanggan & Admin)
- * Memastikan produk terhapus total dari katalog, halaman detail, keranjang, dan toko publik
- */
 export const deleteProductById = (productId) => {
   if (!productId) return false;
-  if (typeof window === 'undefined') return true;
+  const base = getActiveProducts();
+  cachedProducts = base.filter((p) => p.id !== productId && p.slug !== productId);
+  cachedCategories = computeCategoriesWithCount(cachedCategories || CATEGORIES, cachedProducts);
 
-  try {
-    const targetProd = PRODUCTS_DATA.find((p) => p.id === productId || p.slug === productId);
-    const idsToAdd = [productId];
-    if (targetProd?.id && !idsToAdd.includes(targetProd.id)) idsToAdd.push(targetProd.id);
-    if (targetProd?.slug && !idsToAdd.includes(targetProd.slug)) idsToAdd.push(targetProd.slug);
-
-    const deleted = getDeletedProductIds();
-    let hasChanged = false;
-    idsToAdd.forEach((id) => {
-      if (!deleted.includes(id)) {
-        deleted.push(id);
-        hasChanged = true;
-      }
-    });
-
-    if (hasChanged) {
-      localStorage.setItem(DELETED_PRODUCTS_KEY, JSON.stringify(deleted));
-    }
-
-    // Bersihkan produk dari snakin_products_db (penyimpanan kustom lokal)
-    const currentActive = getActiveProducts().filter(
-      (p) => !idsToAdd.includes(p.id) && !idsToAdd.includes(p.slug)
-    );
-    localStorage.setItem(CUSTOM_PRODUCTS_KEY, JSON.stringify(currentActive));
-
-    // Bersihkan produk yang dihapus dari keranjang belanja pelanggan (snakin_cart)
-    try {
-      const rawCart = localStorage.getItem('snakin_cart');
-      if (rawCart) {
-        const cart = JSON.parse(rawCart);
-        const filteredCart = cart.filter((item) => {
-          const itemPid = item.productId || item.product?.id || item.product?.slug;
-          return !idsToAdd.includes(itemPid);
-        });
-        localStorage.setItem('snakin_cart', JSON.stringify(filteredCart));
-        window.dispatchEvent(new CustomEvent('snakin_cart_updated'));
-      }
-    } catch (cartErr) {
-      console.warn('Error clearing deleted product from cart:', cartErr);
-    }
-
-    // Siarkan pembaruan realtime ke seluruh halaman website pelanggan & admin
+  if (typeof window !== 'undefined') {
     window.dispatchEvent(
-      new CustomEvent('snakin_products_updated', {
-        detail: { action: 'delete', productId, ids: idsToAdd }
-      })
+      new CustomEvent('snakin_products_updated', { detail: { action: 'delete', productId } })
     );
-    return true;
-  } catch (e) {
-    console.error('Error deleting product from storage:', e);
-    return false;
   }
+  return true;
 };
 
-/**
- * Menyimpan / memperbarui produk camilan di database lokal
- */
 export const saveProductToDb = (productData) => {
-  if (!productData || !productData.id || typeof window === 'undefined') return;
-  try {
-    const current = getActiveProducts();
-    const existingIndex = current.findIndex((p) => p.id === productData.id);
-    let updated;
-    if (existingIndex > -1) {
-      updated = [...current];
-      updated[existingIndex] = { ...updated[existingIndex], ...productData };
-    } else {
-      updated = [productData, ...current];
-    }
-    localStorage.setItem(CUSTOM_PRODUCTS_KEY, JSON.stringify(updated));
+  if (!productData || !productData.id) return;
+  const current = [...getActiveProducts()];
+  const existingIndex = current.findIndex((p) => p.id === productData.id);
+  if (existingIndex > -1) {
+    current[existingIndex] = { ...current[existingIndex], ...productData };
+  } else {
+    current.unshift(productData);
+  }
+  cachedProducts = current;
+  cachedCategories = computeCategoriesWithCount(cachedCategories || CATEGORIES, cachedProducts);
 
-    // Jika produk sebelumnya terdaftar di deleted IDs, pulihkan
-    const deleted = getDeletedProductIds().filter((id) => id !== productData.id);
-    localStorage.setItem(DELETED_PRODUCTS_KEY, JSON.stringify(deleted));
-
+  if (typeof window !== 'undefined') {
     window.dispatchEvent(
-      new CustomEvent('snakin_products_updated', {
-        detail: { action: 'save', productId: productData.id }
-      })
+      new CustomEvent('snakin_products_updated', { detail: { action: 'save', productId: productData.id } })
     );
-  } catch (e) {
-    console.error('Error saving product to db:', e);
   }
 };

@@ -21,20 +21,19 @@ const AdminLoginPage = () => {
     setErrorMessage('');
 
     if (!identifier.trim() || !password) {
-      setErrorMessage('Username/Email dan kata sandi admin wajib diisi.');
+      setErrorMessage('Email dan kata sandi admin wajib diisi.');
       return;
     }
 
     setIsLoading(true);
 
     try {
-      // Autentikasi ke backend PHP dengan verifikasi password_hash BCRYPT
       const result = await apiService.adminLogin(identifier.trim(), password);
       addToast(result.message || 'Login Admin Berhasil! Selamat datang di Panel Snack.in.', 'success');
       // Arahkan ke dashboard admin
       navigate('/admin/dashboard', { replace: true });
     } catch (err) {
-      setErrorMessage(err.message || 'Login admin gagal. Periksa username dan password Anda.');
+      setErrorMessage(err.message || 'Email atau kata sandi admin salah.');
     } finally {
       setIsLoading(false);
     }
@@ -66,15 +65,15 @@ const AdminLoginPage = () => {
 
         <form onSubmit={handleLoginSubmit}>
           <div className="auth-input-group">
-            <label className="auth-input-label">Username atau Email Admin</label>
+            <label className="auth-input-label">Email Admin</label>
             <div className="auth-input-wrapper">
               <input
-                type="text"
+                type="email"
                 className="auth-input"
-                placeholder="admin atau admin@snack.in"
+                placeholder="Masukkan email admin"
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
-                autoComplete="username"
+                autoComplete="email"
                 required
               />
             </div>

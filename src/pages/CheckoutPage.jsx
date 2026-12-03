@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { 
   MapPin, 
@@ -19,7 +19,7 @@ import {
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
 import { STORE_INFO, formatRupiah, isProductActive } from '../data/productsData';
-import { createOrder, buildWhatsAppOrderMessage } from '../services/orderService';
+import { createOrder, buildWhatsAppOrderMessage, generateOrderNumber } from '../services/orderService';
 import { calculateTotalWeightInGrams, isOverWeightLimit } from '../utils/weightHelper';
 import WeightPreparationNotice from '../components/WeightPreparationNotice';
 import WhatsAppAutoReplyCard from '../components/WhatsAppAutoReplyCard';
@@ -78,23 +78,23 @@ const CheckoutPage = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [completedOrder, setCompletedOrder] = useState(null);
   const [copiedOrderNumber, setCopiedOrderNumber] = useState(false);
+  const pendingOrderNumberRef = useRef('');
 
   const shippingCost = 0;
   const netShipping = 0;
   const finalTotal = Math.max(0, selectedSubtotal - voucherDiscount);
 
-  // Proses Checkout & Simpan Pesanan (Ketentuan 1, 3, 4, 5, 6, 7)
-  const handlePlaceOrder = (e) => {
+  // Proses Checkout & Simpan Pesanan via RPC Atomik (dengan Idempotency Key)
+  const handlePlaceOrder = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
 
-    // Validasi ketersediaan produk (cegah produk yang sudah dihapus oleh Admin)
     if (hasUnavailableItems) {
       addToast('Terdapat produk yang sudah tidak tersedia dalam pesanan Anda. Harap kembali ke keranjang untuk menghapusnya.', 'error');
       navigate('/keranjang');
       return;
     }
 
-    // 1. Validasi Nama dan Nomor WhatsApp (Ketentuan 1)
     if (!recipientName.trim()) {
       addToast('Mohon isi Nama Lengkap pemesan terlebih dahulu', 'warning');
       return;
@@ -116,18 +116,21 @@ const CheckoutPage = () => {
       return;
     }
 
+    if (!pendingOrderNumberRef.current) {
+      pendingOrderNumberRef.current = generateOrderNumber();
+    }
+
     setIsSubmitting(true);
 
-    setTimeout(() => {
-      // 3. Sistem menyiapkan proses penyimpanan pesanan melalui backend pada Proses 2
-      // Status awal pesanan SELALU "Menunggu Konfirmasi" (Ketentuan 6)
-      // Stok TIDAK dikurangi pada tahap ini (Ketentuan 7)
+    try {
       const orderPayload = {
+        orderNumber: pendingOrderNumberRef.current,
         customerName: recipientName.trim(),
         customerPhone: phone.trim(),
-        customerAddress: `${fullAddress.trim()}, ${city.trim()} ${postalCode ? `(${postalCode})` : ''}`,
+        customerAddress: `${fullAddress.trim()}, ${city.trim()} ${postalCode ? `(${postalCode})` : ''}`.trim(),
+        voucherCode: appliedVoucher?.code || '',
         items: checkoutItems.map((item) => ({
-          productId: item.product?.id,
+          productId: item.productId || item.product?.id,
           name: item.product.name,
           variant: item.variant,
           size: item.size,
@@ -144,23 +147,24 @@ const CheckoutPage = () => {
         grandTotal: finalTotal
       };
 
-      // 4. Sistem menyimpan ke database & menghasilkan nomor pesanan unik
-      const savedOrder = createOrder(orderPayload);
+      const savedOrder = await createOrder(orderPayload);
 
-      // Hapus item yang dipesan dari keranjang
       checkoutItems.forEach((item) => {
         removeFromCart(item.cartItemId);
       });
 
-      setIsSubmitting(false);
+      pendingOrderNumberRef.current = '';
       setCompletedOrder(savedOrder);
 
-      // 5. Website membuka WhatsApp Business dengan nomor pesanan dan rincian pembelian
       const waUrl = buildWhatsAppOrderMessage(savedOrder);
       window.open(waUrl, '_blank', 'noopener,noreferrer');
 
       addToast(`Pesanan ${savedOrder.orderNumber} berhasil dibuat dengan status Menunggu Konfirmasi!`, 'success');
-    }, 500);
+    } catch (err) {
+      addToast(err?.message || 'Gagal memproses pesanan. Periksa kembali data dan stok produk.', 'error');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleCopyOrderNumber = () => {

@@ -11,6 +11,7 @@
     "api": "php -S 127.0.0.1:8000"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "lucide-react": "^1.61.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

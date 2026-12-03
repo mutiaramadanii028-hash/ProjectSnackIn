@@ -22,13 +22,22 @@ import {
   RefreshCw,
   Truck,
   BarChart3,
-  MessageSquare
+  MessageSquare,
+  History
 } from 'lucide-react';
-import { PRODUCTS_DATA, CATEGORIES, formatRupiah, getActiveProducts, deleteProductById, saveProductToDb } from '../../data/productsData';
+import {
+  formatRupiah,
+  getActiveProducts,
+  getActiveCategories,
+  deleteProductById
+} from '../../data/productsData';
+import { isSupabaseConfigured } from '../../lib/supabaseClient';
 import { useToast } from '../../context/ToastContext';
 import { apiService } from '../../services/api';
 import { 
   ORDER_STATUS_MAP, 
+  STOCK_LOG_TYPE_META,
+  normalizeStockLogType,
   normalizeOrderStatus, 
   maskPhoneNumber, 
   maskAddressToInitials, 
@@ -36,7 +45,7 @@ import {
   buildAdminWhatsAppUrl, 
   buildAdminAutoReplyWhatsAppUrl,
   checkOrderStockAvailability,
-  getAllOrders
+  formatOrderDate
 } from '../../services/orderService';
 import SalesReportTab from '../../components/admin/SalesReportTab';
 import ProductImage from '../../components/ProductImage';
@@ -52,12 +61,13 @@ const AdminDashboardPage = () => {
   const [currentAdmin, setCurrentAdmin] = useState(null);
 
   // State Konten & Data
-  const [activeTab, setActiveTab] = useState('pesanan'); // pesanan | laporan | produk | foto | kategori | toko
+  const [activeTab, setActiveTab] = useState('pesanan'); // pesanan | laporan | stok | produk | foto | kategori | toko
   const [adminOrderFilter, setAdminOrderFilter] = useState('semua');
   const [revealedAddressOrders, setRevealedAddressOrders] = useState({});
   const [productsList, setProductsList] = useState([]);
   const [categoriesList, setCategoriesList] = useState([]);
   const [ordersList, setOrdersList] = useState([]);
+  const [stockLogs, setStockLogs] = useState([]);
   const [, setStoreData] = useState(null);
 
   const toggleRevealAddress = (orderNumber) => {
@@ -99,19 +109,21 @@ const AdminDashboardPage = () => {
   // State Form Informasi Toko
   const [storeFormData, setStoreFormData] = useState(null);
 
-  // Muat data dari backend API
+  // Muat data dari backend Supabase / API
   const loadAllDashboardData = useCallback(async () => {
     try {
-      const [prods, cats, ords, sInfo] = await Promise.all([
+      const [prods, cats, ords, logs, sInfo] = await Promise.all([
         apiService.getAdminProducts(),
         apiService.getAdminCategories(),
         apiService.getAdminOrders(),
+        apiService.getStockHistory(),
         apiService.getStoreInfo()
       ]);
 
       setProductsList(prods || getActiveProducts());
-      setCategoriesList(cats || CATEGORIES);
+      setCategoriesList(cats || getActiveCategories());
       setOrdersList(ords || []);
+      setStockLogs(logs || []);
       setStoreData(sInfo);
       setStoreFormData(sInfo);
     } catch (err) {
@@ -133,15 +145,7 @@ const AdminDashboardPage = () => {
         return;
       }
 
-      // Ambil info admin yang tersimpan
-      const savedUser = localStorage.getItem('snakin_admin_session');
-      if (savedUser) {
-        try {
-          setCurrentAdmin(JSON.parse(savedUser));
-        } catch {
-          setCurrentAdmin({ username: 'admin' });
-        }
-      }
+      setCurrentAdmin(apiService.getCachedAdminUser() || { username: 'admin', email: 'admin@snack.in' });
 
       setIsCheckingAuth(false);
       loadAllDashboardData();
@@ -210,9 +214,15 @@ const AdminDashboardPage = () => {
         return;
       }
 
-      // Segarkan daftar pesanan & katalog produk terkini di dashboard admin
-      setOrdersList(getAllOrders());
-      setProductsList(getActiveProducts());
+      // Segarkan daftar pesanan, produk, kategori & riwayat stok terkini
+      const [latestOrders, latestProds, latestLogs] = await Promise.all([
+        apiService.getAdminOrders(),
+        apiService.getAdminProducts(),
+        apiService.getStockHistory()
+      ]);
+      setOrdersList(latestOrders || []);
+      setProductsList(latestProds || getActiveProducts());
+      setStockLogs(latestLogs || []);
 
       addToast(
         res?.message || `Status pesanan ${orderNumber} berhasil diperbarui menjadi "${normalizedNewStatus}".`,
@@ -250,30 +260,15 @@ const AdminDashboardPage = () => {
     e.preventDefault();
     if (!editFormData) return;
 
-    await apiService.updateProduct(editFormData.id, editFormData);
-
-    setProductsList((prev) =>
-      prev.map((p) => {
-        if (p.id === editFormData.id) {
-          const newMinPrice = Math.min(...editFormData.sizeVariants.map((s) => s.price));
-          return {
-            ...p,
-            name: editFormData.name,
-            category: editFormData.category,
-            categoryName: editFormData.categoryName,
-            mainImage: editFormData.mainImage,
-            image: editFormData.mainImage,
-            sizeVariants: editFormData.sizeVariants,
-            minPrice: newMinPrice
-          };
-        }
-        return p;
-      })
-    );
-
-    addToast(`Perubahan untuk "${editFormData.name}" berhasil disimpan!`, 'success');
-    setEditingProduct(null);
-    setEditFormData(null);
+    try {
+      await apiService.updateProduct(editFormData.id, editFormData);
+      await loadAllDashboardData();
+      addToast(`Perubahan untuk "${editFormData.name}" berhasil disimpan!`, 'success');
+      setEditingProduct(null);
+      setEditFormData(null);
+    } catch (err) {
+      addToast(err?.message || 'Gagal menyimpan perubahan produk.', 'error');
+    }
   };
 
   const handleVariantChange = (index, field, value) => {
@@ -294,10 +289,13 @@ const AdminDashboardPage = () => {
     const targetProduct = productsList.find((p) => p.id === productId);
     const prodName = targetProduct?.name || 'camilan ini';
     if (window.confirm(`Yakin ingin menghapus camilan "${prodName}" dari katalog Snack.in? Produk akan otomatis hilang dari halaman pelanggan secara permanen.`)) {
-      deleteProductById(productId);
-      await apiService.deleteProduct(productId);
-      setProductsList((prev) => prev.filter((p) => p.id !== productId));
-      addToast(`Camilan "${prodName}" berhasil dihapus secara permanen.`, 'info');
+      try {
+        await apiService.deleteProduct(productId);
+        await loadAllDashboardData();
+        addToast(`Camilan "${prodName}" berhasil dihapus secara permanen.`, 'info');
+      } catch (err) {
+        addToast(err?.message || 'Gagal menghapus produk.', 'error');
+      }
     }
   };
 
@@ -307,17 +305,22 @@ const AdminDashboardPage = () => {
 
     const newProd = {
       ...newProductForm,
-      id: 'snak-' + newProductForm.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+      id: 'snak-' + newProductForm.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString(36).slice(-4),
       categoryName: categoriesList.find((c) => c.id === newProductForm.category)?.name || 'Camilan',
       minPrice: Math.min(...newProductForm.sizeVariants.map((s) => s.price)),
       rating: 5.0,
       soldCount: 0
     };
 
-    await apiService.addProduct(newProd);
-    setProductsList([newProd, ...productsList]);
-    addToast(`Camilan baru "${newProd.name}" berhasil ditambahkan ke katalog!`, 'success');
-    setIsAddProductOpen(false);
+    try {
+      await apiService.addProduct(newProd);
+      await loadAllDashboardData();
+      addToast(`Camilan baru "${newProd.name}" berhasil ditambahkan ke katalog!`, 'success');
+      setIsAddProductOpen(false);
+    } catch (err) {
+      addToast(err?.message || 'Gagal menambahkan produk baru.', 'error');
+      return;
+    }
     setNewProductForm({
       name: '',
       category: 'basreng',
@@ -394,10 +397,14 @@ const AdminDashboardPage = () => {
         if (uploadRes && uploadRes.imageUrl) {
           finalImageUrl = uploadRes.imageUrl;
         }
-        addToast('File foto berhasil diunggah ke server!', 'success');
+        addToast('File foto berhasil diunggah ke Supabase Storage!', 'success');
       } catch (uploadErr) {
-        console.warn('Backend PHP offline, foto disimpan sebagai data gambar teroptimasi:', uploadErr.message);
-        addToast('Foto produk berhasil disimpan dan aktif!', 'success');
+        if (isSupabaseConfigured) {
+          setIsUploadingPhoto(false);
+          addToast(uploadErr?.message || 'Gagal mengunggah foto ke Supabase Storage.', 'error');
+          return;
+        }
+        addToast('Mode pratinjau lokal: foto disimpan teroptimasi.', 'info');
       } finally {
         setIsUploadingPhoto(false);
       }
@@ -409,14 +416,14 @@ const AdminDashboardPage = () => {
       image: finalImageUrl
     };
 
-    await apiService.updateProduct(photoProduct.id, updatedProd);
-
-    setProductsList((prev) =>
-      prev.map((p) => (p.id === photoProduct.id ? updatedProd : p))
-    );
-
-    addToast(`Foto produk untuk "${photoProduct.name}" berhasil diperbarui!`, 'success');
-    setPhotoProduct(null);
+    try {
+      await apiService.updateProduct(photoProduct.id, updatedProd);
+      await loadAllDashboardData();
+      addToast(`Foto produk untuk "${photoProduct.name}" berhasil diperbarui!`, 'success');
+      setPhotoProduct(null);
+    } catch (err) {
+      addToast(err?.message || 'Gagal menyimpan foto produk.', 'error');
+    }
   };
 
   // -----------------------------------------------------------------
@@ -427,18 +434,21 @@ const AdminDashboardPage = () => {
     if (!newCategoryName.trim()) return;
 
     const newCat = {
-      id: newCategoryName.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+      id: newCategoryName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
       name: newCategoryName.trim(),
       emoji: newCategoryEmoji,
-      icon: 'Sparkles',
-      count: 0
+      icon: 'Sparkles'
     };
 
-    await apiService.addCategory(newCat);
-    setCategoriesList([...categoriesList, newCat]);
-    addToast(`Kategori "${newCat.name}" dengan emoji ${newCat.emoji} berhasil ditambahkan!`, 'success');
-    setIsAddCategoryOpen(false);
-    setNewCategoryName('');
+    try {
+      await apiService.addCategory(newCat);
+      await loadAllDashboardData();
+      addToast(`Kategori "${newCat.name}" dengan emoji ${newCat.emoji} berhasil ditambahkan!`, 'success');
+      setIsAddCategoryOpen(false);
+      setNewCategoryName('');
+    } catch (err) {
+      addToast(err?.message || 'Gagal menambahkan kategori baru.', 'error');
+    }
   };
 
   // -----------------------------------------------------------------
@@ -448,9 +458,13 @@ const AdminDashboardPage = () => {
     e.preventDefault();
     if (!storeFormData) return;
 
-    await apiService.updateStoreInfo(storeFormData);
-    setStoreData(storeFormData);
-    addToast('Informasi toko Snack.in berhasil diperbarui!', 'success');
+    try {
+      await apiService.updateStoreInfo(storeFormData);
+      setStoreData(storeFormData);
+      addToast('Informasi toko Snack.in berhasil diperbarui!', 'success');
+    } catch (err) {
+      addToast(err?.message || 'Gagal memperbarui informasi toko.', 'error');
+    }
   };
 
   // Jika sedang memeriksa autentikasi
@@ -509,8 +523,8 @@ const AdminDashboardPage = () => {
         <div className="demo-data-notice" style={{ marginBottom: '22px' }}>
           <Info size={20} />
           <span>
-            <strong>Sistem Terintegrasi Snack.in:</strong> Semua aksi pengelolaan di panel ini dilindungi autentikasi sesi backend PHP. 
-            Stok camilan <strong>berkurang otomatis</strong> saat Admin mengklik tombol <strong>"Konfirmasi Pesanan"</strong> di bawah ini.
+            <strong>Sistem Terintegrasi Snack.in:</strong> Semua aksi pengelolaan di panel ini dilindungi autentikasi & RLS Supabase PostgreSQL. 
+            Stok camilan <strong>berkurang otomatis secara atomik</strong> saat Admin mengklik tombol <strong>"Konfirmasi Pesanan"</strong> di bawah ini.
           </span>
         </div>
 
@@ -578,6 +592,14 @@ const AdminDashboardPage = () => {
             onClick={() => setActiveTab('laporan')}
           >
             <BarChart3 size={17} /> Laporan Penjualan
+          </button>
+
+          <button
+            type="button"
+            className={`admin-tab-btn ${activeTab === 'stok' ? 'active' : ''}`}
+            onClick={() => setActiveTab('stok')}
+          >
+            <History size={17} /> Riwayat Stok ({stockLogs.length})
           </button>
 
           <button
@@ -927,8 +949,103 @@ const AdminDashboardPage = () => {
         {activeTab === 'laporan' && (
           <SalesReportTab
             ordersList={ordersList}
+            stockLogs={stockLogs}
             onRefreshData={loadAllDashboardData}
           />
+        )}
+
+        {/* =============================================================
+            TAB 2B: RIWAYAT MUTASI STOK (KELUAR, PENGEMBALIAN, PENYESUAIAN)
+            ============================================================= */}
+        {activeTab === 'stok' && (
+          <div className="admin-table-card">
+            <div className="admin-table-header">
+              <div>
+                <span className="admin-table-title">Riwayat Mutasi Stok Otomatis & Penyesuaian Admin</span>
+                <div style={{ fontSize: '0.8rem', color: '#777', marginTop: '2px' }}>
+                  Mencatat setiap pengurangan stok (KELUAR), pengembalian stok batal (PENGEMBALIAN), dan edit stok manual (PENYESUAIAN).
+                </div>
+              </div>
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                onClick={loadAllDashboardData}
+              >
+                <RefreshCw size={14} /> Muat Ulang
+              </button>
+            </div>
+
+            <div style={{ overflowX: 'auto' }}>
+              <table className="admin-data-table">
+                <thead>
+                  <tr>
+                    <th>Waktu</th>
+                    <th>Tipe</th>
+                    <th>Produk & Ukuran</th>
+                    <th>No. Pesanan</th>
+                    <th>Perubahan Stok</th>
+                    <th>Keterangan</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {stockLogs.length === 0 ? (
+                    <tr>
+                      <td colSpan={6} style={{ textAlign: 'center', padding: '36px 16px', color: '#888' }}>
+                        Belum ada catatan riwayat perubahan stok.
+                      </td>
+                    </tr>
+                  ) : (
+                    stockLogs.map((log) => {
+                      const normType = normalizeStockLogType(log.type);
+                      const meta = STOCK_LOG_TYPE_META[normType] || STOCK_LOG_TYPE_META.PENYESUAIAN;
+                      return (
+                        <tr key={log.id}>
+                          <td style={{ fontSize: '0.78rem', color: '#666' }}>
+                            {log.timestamp ? formatOrderDate(log.timestamp) : '-'}
+                          </td>
+                          <td>
+                            <span
+                              style={{
+                                display: 'inline-block',
+                                padding: '3px 9px',
+                                borderRadius: '999px',
+                                fontSize: '0.72rem',
+                                fontWeight: 800,
+                                color: meta.color,
+                                background: meta.background,
+                                border: `1px solid ${meta.borderColor}`
+                              }}
+                            >
+                              {normType} ({meta.label})
+                            </span>
+                          </td>
+                          <td>
+                            <strong style={{ display: 'block', fontSize: '0.86rem' }}>{log.productName}</strong>
+                            <span style={{ fontSize: '0.75rem', color: '#666' }}>
+                              {log.size}{log.variant ? ` • ${log.variant}` : ''}
+                            </span>
+                          </td>
+                          <td style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--snak-red)' }}>
+                            {log.orderNumber || '-'}
+                          </td>
+                          <td style={{ fontSize: '0.82rem' }}>
+                            <span>{log.stockBefore} → </span>
+                            <strong>{log.stockAfter} bks</strong>
+                            <span style={{ color: '#777', marginLeft: '4px' }}>
+                              ({normType === 'KELUAR' ? `-${log.quantity}` : normType === 'PENGEMBALIAN' ? `+${log.quantity}` : `Δ${log.quantity}`})
+                            </span>
+                          </td>
+                          <td style={{ fontSize: '0.78rem', color: '#555' }}>
+                            {log.description || '-'}
+                          </td>
+                        </tr>
+                      );
+                    })
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
         )}
 
         {/* =============================================================

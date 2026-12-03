@@ -1,417 +1,401 @@
 // ===================================================================
-// LAYANAN API SNACK.IN (FRONTEND REACT -> BACKEND PHP / MYSQL)
-// Menyediakan komunikasi modular untuk Autentikasi Admin, Produk,
-// Kategori, Pesanan Pelanggan, dan Informasi Toko.
+// LAYANAN API SNACK.IN (SUPABASE POSTGRESQL + AUTH + STORAGE + RPC)
+// Menggantikan endpoint PHP & penyimpanan localStorage untuk produksi.
 // ===================================================================
 
-import { 
-  PRODUCTS_DATA, 
-  CATEGORIES, 
-  STORE_INFO, 
-  getActiveProducts, 
-  deleteProductById, 
-  saveProductToDb, 
-  getDeletedProductIds 
+import { supabase, isSupabaseConfigured } from '../lib/supabaseClient';
+import {
+  STORE_INFO,
+  getActiveProducts,
+  getActiveCategories,
+  getActiveStoreInfo,
+  fetchCatalogFromSupabase,
+  deleteProductById,
+  saveProductToDb
 } from '../data/productsData';
-import { getAllOrders, confirmOrderByAdmin, cancelOrderByAdmin, updateOrderStatus } from './orderService';
+import {
+  getAllOrders,
+  getStockLogs,
+  addStockLog,
+  STOCK_LOG_TYPES,
+  confirmOrderByAdmin,
+  cancelOrderByAdmin,
+  updateOrderStatus as updateOrderStatusService
+} from './orderService';
 
-// Base URL backend PHP (dapat dikonfigurasi via environment variable VITE_API_BASE_URL)
-const API_BASE_URL = import.meta.env?.VITE_API_BASE_URL || '/api';
-
-/**
- * Helper fetch dengan konfigurasi credentials untuk mempertahankan session PHP cookie
- */
-async function apiFetch(endpoint, options = {}) {
-  const url = `${API_BASE_URL}${endpoint.startsWith('/') ? endpoint : `/${endpoint}`}`;
-  const defaultHeaders = {
-    'Accept': 'application/json',
-    ...(options.body instanceof FormData ? {} : { 'Content-Type': 'application/json' })
-  };
-
-  const response = await fetch(url, {
-    ...options,
-    credentials: 'include', // Kirim cookie PHPSESSID otomatis
-    headers: {
-      ...defaultHeaders,
-      ...options.headers
-    }
-  });
-
-  return response;
-}
+let cachedAdminUser = null;
 
 export const apiService = {
   // -----------------------------------------------------------------
-  // 1. AUTENTIKASI ADMIN (LOGIN, LOGOUT, CEK SESI)
+  // 1. AUTENTIKASI ADMIN (SUPABASE AUTH + VERIFIKASI TABEL public.admins)
   // -----------------------------------------------------------------
 
-  /**
-   * Login Admin melalui backend PHP dengan verifikasi password_hash,
-   * dilengkapi fallback instan jika server PHP/MySQL belum dinyalakan.
-   * @param {string} identifier - Username ('admin') atau Email ('admin@snack.in')
-   * @param {string} password - Kata sandi admin ('admin123')
-   */
   async adminLogin(identifier, password) {
     const idClean = (identifier || '').trim();
     const idLower = idClean.toLowerCase();
-    const isValidAdminDemo = (idLower === 'admin' || idLower === 'admin@snack.in') && password === 'admin123';
 
-    try {
-      const response = await apiFetch('/auth/login.php', {
-        method: 'POST',
-        body: JSON.stringify({ identifier: idClean, password })
-      });
-
-      const contentType = response.headers.get('content-type') || '';
-      const isJson = contentType.includes('application/json');
-
-      if (isJson) {
-        const data = await response.json().catch(() => null);
-
-        if (data) {
-          // 1. Jika backend PHP merespon berhasil
-          if (response.ok && data.success) {
-            localStorage.setItem('snakin_admin_session', JSON.stringify(data.user));
-            localStorage.setItem('snakin_admin_token', 'admin_active_' + Date.now());
-            return data;
-          }
-
-          // 2. Jika backend PHP aktif dan kredensial salah
-          if (response.status === 401 || (data.success === false && !data.backend_offline)) {
-            throw new Error(data.message || 'Username/Email atau kata sandi admin salah.');
-          }
-        }
-      }
-
-      // Jika server PHP offline (status 500/502/503/504/non-json dari Vite proxy)
-      console.warn('Backend PHP belum aktif, beralih ke validasi sesi lokal.');
-    } catch (err) {
-      // Jika pesan error berasal dari backend PHP yang aktif
-      if (err.message && (err.message.includes('terdaftar') || err.message.includes('sandi yang Anda masukkan salah'))) {
-        throw err;
-      }
-      console.warn('Koneksi backend PHP offline:', err.message);
+    const anonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY || '').trim();
+    if (anonKey.startsWith('sb_secret_')) {
+      throw new Error('VITE_SUPABASE_ANON_KEY memakai secret key (sb_secret_...). Ganti di .env.local dengan Publishable key (sb_publishable_...), lalu restart npm run dev.');
     }
 
-    // Fallback otomatis: langsung login jika kredensial admin benar
-    if (isValidAdminDemo) {
-      const fallbackUser = { id: 1, username: 'admin', email: 'admin@snack.in', role: 'admin' };
-      localStorage.setItem('snakin_admin_session', JSON.stringify(fallbackUser));
-      localStorage.setItem('snakin_admin_token', 'admin_active_' + Date.now());
-      return { 
-        success: true, 
-        user: fallbackUser, 
-        message: 'Login Admin Berhasil! Selamat datang di Panel Snack.in.' 
-      };
-    } else {
-      throw new Error('Username atau kata sandi admin salah. Gunakan admin atau admin@snack.in / admin123.');
+    if (!isSupabaseConfigured || !supabase) {
+      throw new Error('Autentikasi Admin belum terhubung ke Supabase. Periksa konfigurasi .env.local / Vercel.');
     }
+
+    if (!idLower.includes('@')) {
+      throw new Error('Email atau kata sandi admin salah.');
+    }
+
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: idLower,
+      password
+    });
+
+    if (error) {
+      const msg = (error.message || '').toLowerCase();
+      if (msg.includes('not confirmed')) {
+        throw new Error('Email Admin belum dikonfirmasi di Supabase Auth. Aktifkan Auto Confirm di Supabase Dashboard.');
+      }
+      if (msg.includes('secret') || msg.includes('forbidden') || msg.includes('invalid api key') || msg.includes('apikey')) {
+        throw new Error('Kunci API Supabase tidak valid untuk browser. Pastikan VITE_SUPABASE_ANON_KEY di .env.local memakai sb_publishable_..., bukan sb_secret_....');
+      }
+      if (msg.includes('fetch') || msg.includes('network')) {
+        throw new Error('Gagal terhubung ke server Supabase. Periksa VITE_SUPABASE_URL di .env.local dan koneksi internet.');
+      }
+      throw new Error('Email atau kata sandi admin salah.');
+    }
+
+    const { data: adminRow, error: adminErr } = await supabase
+      .from('admins')
+      .select('id, username, email, role')
+      .eq('id', data.user.id)
+      .maybeSingle();
+
+    if (adminErr) {
+      await supabase.auth.signOut();
+      cachedAdminUser = null;
+      const errMsg = (adminErr.message || '').toLowerCase();
+      if (adminErr.code === '42501' || errMsg.includes('permission denied')) {
+        throw new Error('Izin akses tabel public.admins di Supabase belum diberikan (42501). Jalankan query GRANT di SQL Editor Supabase.');
+      }
+      throw new Error(`Gagal memverifikasi hak akses Admin: ${adminErr.message}`);
+    }
+
+    if (!adminRow) {
+      await supabase.auth.signOut();
+      cachedAdminUser = null;
+      throw new Error('Akun ini tidak memiliki hak akses Admin Snack.in.');
+    }
+
+    cachedAdminUser = adminRow;
+    return {
+      success: true,
+      user: adminRow,
+      message: 'Login Admin Berhasil! Selamat datang di Panel Snack.in.'
+    };
   },
 
-  /**
-   * Cek apakah sesi login Admin masih valid di backend PHP
-   */
   async checkAdminSession() {
-    // Cek dulu apakah ada token lokal
-    const localSession = localStorage.getItem('snakin_admin_session') || localStorage.getItem('snakin_admin_token');
-    if (!localSession) {
+    if (!isSupabaseConfigured || !supabase) {
+      cachedAdminUser = null;
       return false;
     }
-
     try {
-      const response = await apiFetch('/auth/check_session.php', { method: 'GET' });
-      const contentType = response.headers.get('content-type') || '';
-      
-      if (!contentType.includes('application/json')) {
-        return !!localSession;
+      const { data: { session }, error } = await supabase.auth.getSession();
+      if (error || !session?.user) {
+        cachedAdminUser = null;
+        return false;
       }
 
-      if (response.ok) {
-        const data = await response.json().catch(() => null);
-        return !!data?.authenticated;
+      const { data: adminRow, error: adminErr } = await supabase
+        .from('admins')
+        .select('id, username, email, role')
+        .eq('id', session.user.id)
+        .maybeSingle();
+
+      if (adminErr || !adminRow) {
+        cachedAdminUser = null;
+        return false;
       }
 
-      // Jika 401 dari backend PHP aktif, sesi memang habis
-      if (response.status === 401) {
-        const data = await response.json().catch(() => null);
-        if (data && data.authenticated === false && !data.backend_offline) {
-          this.clearAdminSession();
-          return false;
-        }
-      }
-      return !!localSession;
+      cachedAdminUser = adminRow;
+      return true;
     } catch {
-      // Fallback jika backend offline: gunakan session storage lokal
-      return !!localSession;
+      cachedAdminUser = null;
+      return false;
     }
   },
 
-  /**
-   * Logout Admin & hancurkan sesi di backend PHP
-   */
+  getCachedAdminUser() {
+    return cachedAdminUser;
+  },
+
   async adminLogout() {
-    try {
-      await apiFetch('/auth/logout.php', { method: 'POST' });
-    } catch (e) {
-      // Abaikan error jaringan saat logout
-    } finally {
-      this.clearAdminSession();
+    cachedAdminUser = null;
+    if (typeof localStorage !== 'undefined') {
+      localStorage.removeItem('snakin_admin_session');
+      localStorage.removeItem('snakin_admin_token');
+    }
+    if (isSupabaseConfigured && supabase) {
+      await supabase.auth.signOut();
     }
     return { success: true };
   },
 
-  /**
-   * Bersihkan data sesi admin dari client
-   */
-  clearAdminSession() {
-    localStorage.removeItem('snakin_admin_session');
-    localStorage.removeItem('snakin_admin_token');
-  },
-
   // -----------------------------------------------------------------
-  // 2. PENGELOLAAN PRODUK & UKURAN
+  // 2. PENGELOLAAN PRODUK, UKURAN & HARGA PAKETAN
   // -----------------------------------------------------------------
 
-  /**
-   * Ambil daftar produk untuk admin (tersinkronisasi dengan database lokal)
-   */
   async getAdminProducts() {
-    try {
-      const response = await apiFetch('/admin/products.php', { method: 'GET' });
-      if (response.ok) {
-        const json = await response.json();
-        if (json.data && json.data.length > 0) {
-          const deletedIds = new Set(getDeletedProductIds());
-          return json.data.filter((p) => !deletedIds.has(p.id));
-        }
-      }
-    } catch (e) {
-      console.warn('Gagal memuat produk dari PHP, menggunakan data lokal.');
+    if (isSupabaseConfigured && supabase) {
+      return await fetchCatalogFromSupabase(true);
     }
     return getActiveProducts();
   },
 
-  /**
-   * Perbarui produk dan varian ukurannya
-   */
   async updateProduct(id, productData) {
+    if (isSupabaseConfigured && supabase) {
+      const sizeVariants = productData.sizeVariants || [];
+      const activeSizes = sizeVariants.filter((s) => (Number(s.stock) || 0) > 0);
+      const calcSource = activeSizes.length > 0 ? activeSizes : sizeVariants;
+      const minPrice = calcSource.length > 0
+        ? Math.min(...calcSource.map((s) => Number(s.price) || 0))
+        : (Number(productData.minPrice) || 6000);
+
+      // Ambil stok lama untuk mencatat riwayat penyesuaian stok manual admin
+      const { data: existingSizes } = await supabase
+        .from('product_sizes')
+        .select('size, stock')
+        .eq('product_id', id);
+
+      const prevStockMap = {};
+      (existingSizes || []).forEach((s) => {
+        prevStockMap[s.size] = Number(s.stock) || 0;
+      });
+
+      const { error: prodErr } = await supabase
+        .from('products')
+        .update({
+          name: productData.name,
+          category_id: productData.category,
+          min_price: minPrice,
+          main_image: productData.mainImage || productData.image || null
+        })
+        .eq('id', id);
+
+      if (prodErr) throw new Error(prodErr.message);
+
+      if (sizeVariants.length > 0) {
+        const rows = sizeVariants.map((v) => ({
+          product_id: id,
+          size: v.size,
+          weight: v.weight || v.size,
+          price: Number(v.price) || 0,
+          original_price: v.originalPrice != null ? Number(v.originalPrice) : null,
+          bundle_price: v.bundlePrice != null && v.bundlePrice !== '' ? Number(v.bundlePrice) : null,
+          stock: Math.max(0, Number(v.stock) || 0),
+          image: v.image || productData.mainImage || null,
+          badge: v.badge || null,
+          sku: v.sku || null
+        }));
+
+        const { error: sizeErr } = await supabase
+          .from('product_sizes')
+          .upsert(rows, { onConflict: 'product_id,size' });
+
+        if (sizeErr) throw new Error(sizeErr.message);
+
+        // Catat log PENYESUAIAN jika ada ukuran yang berubah stoknya
+        for (const v of sizeVariants) {
+          if (prevStockMap[v.size] !== undefined) {
+            const before = prevStockMap[v.size];
+            const after = Math.max(0, Number(v.stock) || 0);
+            if (before !== after) {
+              await addStockLog({
+                type: STOCK_LOG_TYPES.ADJUSTMENT,
+                orderNumber: null,
+                productId: id,
+                productName: productData.name,
+                size: v.size,
+                variant: 'Semua Rasa',
+                quantity: Math.abs(after - before),
+                stockBefore: before,
+                stockAfter: after,
+                description: `Penyesuaian stok manual oleh Admin (${before} -> ${after} bks)`
+              });
+            }
+          }
+        }
+      }
+
+      await fetchCatalogFromSupabase(true);
+      return { success: true, message: `Produk "${productData.name}" berhasil diperbarui di Supabase!` };
+    }
+
     const fullData = { id, ...productData };
     saveProductToDb(fullData);
-
-    try {
-      const response = await apiFetch('/admin/products.php', {
-        method: 'PUT',
-        body: JSON.stringify(fullData)
-      });
-      if (response.ok) {
-        return await response.json();
-      }
-    } catch (e) {
-      console.warn('Gagal memperbarui ke backend PHP, menggunakan penyimpanan lokal.');
-    }
     return { success: true, message: `Produk "${productData.name}" berhasil diperbarui!` };
   },
 
-  /**
-   * Tambah produk baru
-   */
   async addProduct(productData) {
-    saveProductToDb(productData);
+    if (isSupabaseConfigured && supabase) {
+      const slug = (productData.slug || productData.name || 'produk')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+      const id = productData.id || `snak-${slug}-${Date.now().toString(36).slice(-4)}`;
+      const sizeVariants = productData.sizeVariants || [];
+      const activeSizes = sizeVariants.filter((s) => (Number(s.stock) || 0) > 0);
+      const calcSource = activeSizes.length > 0 ? activeSizes : sizeVariants;
+      const minPrice = calcSource.length > 0
+        ? Math.min(...calcSource.map((s) => Number(s.price) || 0))
+        : 6000;
 
-    try {
-      const response = await apiFetch('/admin/products.php', {
-        method: 'POST',
-        body: JSON.stringify(productData)
+      const { error: prodErr } = await supabase.from('products').insert({
+        id,
+        name: productData.name,
+        slug: `${slug}-${Date.now().toString(36).slice(-3)}`,
+        category_id: productData.category,
+        badge: productData.badge || 'Menu Baru',
+        min_price: minPrice,
+        description: productData.description || 'Camilan lezat dan renyah khas Snack.in.',
+        main_image: productData.mainImage || '/Bspdj.full.png',
+        is_new: true
       });
-      if (response.ok) {
-        return await response.json();
+
+      if (prodErr) throw new Error(prodErr.message);
+
+      if (sizeVariants.length > 0) {
+        const sizeRows = sizeVariants.map((v) => ({
+          product_id: id,
+          size: v.size,
+          weight: v.weight || v.size,
+          price: Number(v.price) || 0,
+          bundle_price: v.bundlePrice != null && v.bundlePrice !== '' ? Number(v.bundlePrice) : null,
+          stock: Math.max(0, Number(v.stock) || 0),
+          image: v.image || productData.mainImage || '/Bspdj.full.png'
+        }));
+
+        const { error: sizeErr } = await supabase.from('product_sizes').insert(sizeRows);
+        if (sizeErr) throw new Error(sizeErr.message);
+
+        for (const v of sizeVariants) {
+          const stk = Math.max(0, Number(v.stock) || 0);
+          if (stk > 0) {
+            await addStockLog({
+              type: STOCK_LOG_TYPES.ADJUSTMENT,
+              orderNumber: null,
+              productId: id,
+              productName: productData.name,
+              size: v.size,
+              variant: 'Semua Rasa',
+              quantity: stk,
+              stockBefore: 0,
+              stockAfter: stk,
+              description: `Stok awal produk baru "${productData.name}" (${v.size})`
+            });
+          }
+        }
       }
-    } catch (e) {
-      console.warn('Gagal menambahkan ke backend PHP, menggunakan fallback lokal.');
+
+      await fetchCatalogFromSupabase(true);
+      return { success: true, productId: id, message: `Produk "${productData.name}" berhasil ditambahkan ke Supabase!` };
     }
+
+    saveProductToDb(productData);
     return { success: true, message: `Produk "${productData.name}" berhasil ditambahkan!` };
   },
 
-  /**
-   * Hapus produk secara permanen dari Admin dan pelanggan
-   */
   async deleteProduct(productId) {
-    // Selalu hapus dan sinkronkan ke local store dan broadcast event
-    deleteProductById(productId);
+    if (isSupabaseConfigured && supabase) {
+      const { error } = await supabase
+        .from('products')
+        .update({ deleted_at: new Date().toISOString() })
+        .eq('id', productId);
 
-    try {
-      const response = await apiFetch(`/admin/products.php?id=${encodeURIComponent(productId)}`, {
-        method: 'DELETE'
-      });
-      if (response.ok) {
-        return await response.json();
-      }
-    } catch (e) {
-      console.warn('Gagal menghapus di backend PHP, menggunakan fallback lokal.');
+      if (error) throw new Error(error.message);
+      await fetchCatalogFromSupabase(true);
+      return { success: true, message: 'Produk berhasil dihapus dari katalog.' };
     }
+
+    deleteProductById(productId);
     return { success: true, message: 'Produk berhasil dihapus.' };
   },
 
   // -----------------------------------------------------------------
-  // 3. PENGELOLAAN KATEGORI
+  // 3. PENGELOLAAN KATEGORI (TANPA KOLOM count HARDCODED)
   // -----------------------------------------------------------------
 
-  /**
-   * Ambil daftar kategori
-   */
   async getAdminCategories() {
-    try {
-      const response = await apiFetch('/admin/categories.php', { method: 'GET' });
-      if (response.ok) {
-        const json = await response.json();
-        if (json.data && json.data.length > 0) return json.data;
-      }
-    } catch (e) {
-      console.warn('Gagal memuat kategori dari PHP, menggunakan data lokal.');
+    if (isSupabaseConfigured && supabase) {
+      await fetchCatalogFromSupabase();
     }
-    return CATEGORIES;
+    return getActiveCategories();
   },
 
-  /**
-   * Tambah kategori baru
-   */
   async addCategory(categoryData) {
-    try {
-      const response = await apiFetch('/admin/categories.php', {
-        method: 'POST',
-        body: JSON.stringify(categoryData)
+    if (isSupabaseConfigured && supabase) {
+      const id =
+        categoryData.id ||
+        categoryData.name
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '');
+
+      const { error } = await supabase.from('categories').insert({
+        id,
+        name: categoryData.name,
+        emoji: categoryData.emoji || '🍿',
+        icon: categoryData.icon || 'Sparkles',
+        status: 'active'
       });
-      if (response.ok) {
-        return await response.json();
-      }
-    } catch (e) {
-      console.warn('Gagal menambah kategori ke PHP, menggunakan fallback lokal.');
+
+      if (error) throw new Error(error.message);
+      await fetchCatalogFromSupabase(true);
+      return { success: true, message: `Kategori "${categoryData.name}" berhasil ditambahkan!` };
     }
+
     return { success: true, message: `Kategori "${categoryData.name}" berhasil ditambahkan!` };
   },
 
   // -----------------------------------------------------------------
-  // 4. PENGELOLAAN PESANAN PELANGGAN
+  // 4. PENGELOLAAN PESANAN & RIWAYAT STOK (RPC ATOMIK)
   // -----------------------------------------------------------------
 
-  /**
-   * Ambil semua pesanan pelanggan
-   */
   async getAdminOrders() {
-    try {
-      const response = await apiFetch('/admin/orders.php', { method: 'GET' });
-      if (response.ok) {
-        const json = await response.json();
-        if (json.data) return json.data;
-      }
-    } catch (e) {
-      console.warn('Gagal memuat pesanan dari PHP, menggunakan data lokal.');
-    }
-    return getAllOrders();
+    return await getAllOrders();
   },
 
-  /**
-   * Konfirmasi pesanan pelanggan & kurangi stok
-   * Tersimpan permanen ke backend database / storage
-   */
+  async getStockHistory() {
+    return await getStockLogs();
+  },
+
   async confirmOrder(orderNumber) {
-    let backendData = null;
-    try {
-      const response = await apiFetch('/admin/orders.php', {
-        method: 'PUT',
-        body: JSON.stringify({ orderNumber, action: 'confirm' })
-      });
-      if (response.ok) {
-        backendData = await response.json().catch(() => null);
-      } else {
-        const errData = await response.json().catch(() => null);
-        if (errData && errData.message) {
-          throw new Error(errData.message);
-        }
-      }
-    } catch (err) {
-      if (err.message && err.message.toLowerCase().includes('stok')) {
-        throw err;
-      }
-      console.warn('Backend PHP offline, menyimpan konfirmasi ke database lokal.');
-    }
-
-    // Selalu sinkronkan perubahan status dan pengurangan stok ke database lokal
-    const localConfirmed = confirmOrderByAdmin(orderNumber);
-
-    return backendData || {
+    const res = await confirmOrderByAdmin(orderNumber);
+    return {
       success: true,
-      order: localConfirmed,
+      ...res,
       status: 'Sedang Diproses',
       message: `Pesanan ${orderNumber} berhasil dikonfirmasi! Stok camilan otomatis dikurangi.`
     };
   },
 
-  /**
-   * Batalkan pesanan pelanggan secara permanen
-   * Memastikan perubahan status disimpan permanen ke database
-   * dan stok dikembalikan jika sebelumnya sudah dipotong.
-   */
   async cancelOrder(orderNumber) {
-    let backendData = null;
-    try {
-      const response = await apiFetch('/admin/orders.php', {
-        method: 'PUT',
-        body: JSON.stringify({ orderNumber, action: 'cancel' })
-      });
-      if (response.ok) {
-        backendData = await response.json().catch(() => null);
-      } else {
-        const errData = await response.json().catch(() => null);
-        if (errData && errData.message) {
-          throw new Error(errData.message);
-        }
-      }
-    } catch (err) {
-      console.warn('Backend PHP offline, menyimpan pembatalan ke database lokal.');
-    }
-
-    // Selalu simpan status 'Pesanan Dibatalkan' ke database penyimpanan pesanan
-    const localCancelled = cancelOrderByAdmin(orderNumber);
-
-    return backendData || {
+    const res = await cancelOrderByAdmin(orderNumber);
+    return {
       success: true,
-      order: localCancelled,
+      ...res,
       status: 'Pesanan Dibatalkan',
       message: `Pesanan ${orderNumber} berhasil dibatalkan.`
     };
   },
 
-  /**
-   * Perbarui status pesanan pelanggan secara dinamis oleh Admin
-   */
   async updateOrderStatus(orderNumber, newStatus) {
-    let backendData = null;
-    try {
-      const response = await apiFetch('/admin/orders.php', {
-        method: 'PUT',
-        body: JSON.stringify({ orderNumber, action: 'update_status', status: newStatus })
-      });
-      if (response.ok) {
-        backendData = await response.json().catch(() => null);
-      } else {
-        const errData = await response.json().catch(() => null);
-        if (errData && errData.message) {
-          throw new Error(errData.message);
-        }
-      }
-    } catch (err) {
-      if (err.message && err.message.toLowerCase().includes('stok')) {
-        throw err;
-      }
-      console.warn('Backend PHP offline, menyimpan status ke database lokal.');
-    }
-
-    const localUpdated = updateOrderStatus(orderNumber, newStatus);
-
-    return backendData || {
+    const res = await updateOrderStatusService(orderNumber, newStatus);
+    return {
       success: true,
-      order: localUpdated,
+      ...res,
       status: newStatus,
       message: `Status pesanan ${orderNumber} berhasil diperbarui menjadi "${newStatus}".`
     };
@@ -421,18 +405,10 @@ export const apiService = {
   // 5. PENGELOLAAN INFORMASI TOKO
   // -----------------------------------------------------------------
 
-  /**
-   * Ambil data informasi toko Snack.in
-   */
   async getStoreInfo() {
-    try {
-      const response = await apiFetch('/admin/store_info.php', { method: 'GET' });
-      if (response.ok) {
-        const json = await response.json();
-        if (json.data) return json.data;
-      }
-    } catch (e) {
-      console.warn('Gagal memuat info toko dari PHP, menggunakan data lokal.');
+    if (isSupabaseConfigured && supabase) {
+      await fetchCatalogFromSupabase();
+      return getActiveStoreInfo();
     }
     return {
       name: STORE_INFO.name,
@@ -447,45 +423,76 @@ export const apiService = {
     };
   },
 
-  /**
-   * Perbarui data informasi toko Snack.in
-   */
   async updateStoreInfo(infoData) {
-    try {
-      const response = await apiFetch('/admin/store_info.php', {
-        method: 'PUT',
-        body: JSON.stringify(infoData)
-      });
-      if (response.ok) {
-        return await response.json();
-      }
-    } catch (e) {
-      console.warn('Gagal memperbarui info toko di PHP, menggunakan fallback lokal.');
+    if (isSupabaseConfigured && supabase) {
+      const { error } = await supabase
+        .from('store_info')
+        .upsert({
+          id: 1,
+          store_name: infoData.name || 'Snack.in',
+          tagline: infoData.tagline || 'Camilan Enak, Gak Perlu Banyak.',
+          hero_title: infoData.heroTitle || 'Lagi Pengen Ngemil? Snack.in Aja!',
+          hero_subtitle: infoData.heroSubtitle || '',
+          phone: infoData.phone || '6285840043843',
+          phone_formatted: infoData.phoneFormatted || '0858-4004-3843',
+          email: infoData.email || 'halo@snack.in',
+          address: infoData.address || '',
+          working_hours: infoData.workingHours || 'Buka Setiap Hari: 08.00 - 21.00 WIB'
+        });
+
+      if (error) throw new Error(error.message);
+      await fetchCatalogFromSupabase(true);
+      return { success: true, message: 'Informasi toko Snack.in berhasil diperbarui di Supabase!' };
     }
+
     return { success: true, message: 'Informasi toko Snack.in berhasil diperbarui!' };
   },
 
   // -----------------------------------------------------------------
-  // 6. PENGELOLAAN FOTO PRODUK (UPLOAD)
+  // 6. UNGGAH FOTO PRODUK VIA SUPABASE STORAGE (BUCKET: product-images)
   // -----------------------------------------------------------------
 
-  /**
-   * Unggah file foto produk baru
-   */
   async uploadProductImage(file) {
-    const formData = new FormData();
-    formData.append('image', file);
+    if (!file) throw new Error('File gambar tidak ditemukan.');
 
-    const response = await apiFetch('/admin/upload_image.php', {
-      method: 'POST',
-      body: formData
-    });
-
-    if (!response.ok) {
-      const err = await response.json().catch(() => null);
-      throw new Error(err?.message || 'Gagal mengunggah foto produk.');
+    const allowedExts = ['jpg', 'jpeg', 'png', 'webp'];
+    const ext = (file.name.split('.').pop() || '').toLowerCase();
+    if (!allowedExts.includes(ext)) {
+      throw new Error('Format file tidak didukung. Gunakan JPG, PNG, atau WEBP.');
     }
 
-    return await response.json();
+    if (file.size > 5 * 1024 * 1024) {
+      throw new Error('Ukuran file foto melebihi batas maksimal 5MB.');
+    }
+
+    if (isSupabaseConfigured && supabase) {
+      const baseName = file.name.replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_-]/g, '') || 'snack';
+      const filePath = `products/snack_${Date.now()}_${baseName}.${ext}`;
+
+      const { error: uploadErr } = await supabase.storage
+        .from('product-images')
+        .upload(filePath, file, {
+          cacheControl: '3600',
+          upsert: true,
+          contentType: file.type || undefined
+        });
+
+      if (uploadErr) {
+        throw new Error(uploadErr.message || 'Gagal mengunggah foto ke Supabase Storage.');
+      }
+
+      const { data: pubData } = supabase.storage
+        .from('product-images')
+        .getPublicUrl(filePath);
+
+      return {
+        success: true,
+        message: 'Foto produk berhasil diunggah ke Supabase Storage!',
+        imageUrl: pubData.publicUrl,
+        fileName: filePath
+      };
+    }
+
+    throw new Error('Unggah foto membutuhkan konfigurasi Supabase Storage (.env.local).');
   }
 };

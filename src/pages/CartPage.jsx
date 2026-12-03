@@ -1,18 +1,18 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { 
-  ShoppingCart, 
-  Trash2, 
-  ArrowRight, 
-  ArrowLeft, 
-  Tag, 
-  ShieldCheck, 
-  Phone, 
-  Info, 
-  QrCode, 
-  Banknote, 
-  Clock, 
-  CheckCircle2, 
+import {
+  ShoppingCart,
+  Trash2,
+  ArrowRight,
+  ArrowLeft,
+  Tag,
+  ShieldCheck,
+  Phone,
+  Info,
+  QrCode,
+  Banknote,
+  Clock,
+  CheckCircle2,
   Copy,
   AlertCircle,
   ShoppingBag
@@ -20,7 +20,7 @@ import {
 import { useCart } from '../context/CartContext';
 import { formatRupiah, STORE_INFO, isProductActive } from '../data/productsData';
 import { useToast } from '../context/ToastContext';
-import { createOrder, buildWhatsAppOrderMessage } from '../services/orderService';
+import { createOrder, buildWhatsAppOrderMessage, generateOrderNumber } from '../services/orderService';
 import { calculateTotalWeightInGrams } from '../utils/weightHelper';
 import WeightPreparationNotice from '../components/WeightPreparationNotice';
 import WhatsAppAutoReplyCard from '../components/WhatsAppAutoReplyCard';
@@ -63,7 +63,16 @@ const CartPage = () => {
   const [customerAddress, setCustomerAddress] = useState('');
   const [orderNotes, setOrderNotes] = useState('');
   const [orderSuccessData, setOrderSuccessData] = useState(null);
+  const [isSubmittingWa, setIsSubmittingWa] = useState(false);
+  const pendingOrderNumberRef = useRef('');
   const [, setProductVersion] = useState(0);
+
+  const openWhatsAppModal = () => {
+    if (!pendingOrderNumberRef.current) {
+      pendingOrderNumberRef.current = generateOrderNumber();
+    }
+    setShowWhatsAppModal(true);
+  };
 
   // Dengarkan perubahan status produk dari Admin secara realtime
   useEffect(() => {
@@ -82,7 +91,7 @@ const CartPage = () => {
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     if (params.get('checkoutWa') === '1' && selectedItemCount > 0) {
-      setShowWhatsAppModal(true);
+      openWhatsAppModal();
       navigate('/keranjang', { replace: true });
     }
   }, [location.search, selectedItemCount, navigate]);
@@ -101,8 +110,9 @@ const CartPage = () => {
     }
   };
 
-  // Checkout melalui WhatsApp (Ketentuan 1, 3, 4, 5, 6, 7)
-  const handleCheckoutViaWhatsApp = () => {
+  // Checkout melalui WhatsApp (Idempotency Key + Validasi Lengkap + RPC Atomik)
+  const handleCheckoutViaWhatsApp = async () => {
+    if (isSubmittingWa) return;
     const selectedItems = cartItems.filter((item) => item.selected);
 
     if (selectedItems.length === 0) {
@@ -110,14 +120,12 @@ const CartPage = () => {
       return;
     }
 
-    // Cegah checkout jika ada produk yang sudah tidak tersedia / telah dihapus
     const hasUnavailable = selectedItems.some((item) => !isProductActive(item.productId || item.product?.id));
     if (hasUnavailable) {
       addToast('Terdapat produk yang sudah tidak tersedia dalam pilihan Anda. Hapus produk tersebut dari keranjang untuk melanjutkan.', 'error');
       return;
     }
 
-    // Ketentuan 1: Pelanggan mengisi nama, nomor WhatsApp, dan alamat lengkap saat checkout
     if (!customerName.trim()) {
       addToast('Mohon isi Nama Lengkap pemesan terlebih dahulu', 'warning');
       return;
@@ -133,35 +141,43 @@ const CartPage = () => {
       return;
     }
 
-    // Ketentuan 3: Sistem menyiapkan proses penyimpanan pesanan melalui backend pada Proses 2
-    // Ketentuan 6: Status awal pesanan adalah "Menunggu Konfirmasi"
-    // Ketentuan 7: Jangan mengurangi stok ketika pelanggan baru melakukan checkout atau membuka WhatsApp
-    const savedOrder = createOrder({
-      customerName: customerName.trim(),
-      customerPhone: customerPhone.trim(),
-      customerAddress: customerAddress.trim(),
-      items: selectedItems,
-      subtotal: selectedSubtotal,
-      shippingCost: finalShippingCost,
-      discount: voucherDiscount,
-      grandTotal: grandTotal,
-      paymentMethod: selectedPaymentMethod,
-      notes: orderNotes.trim()
-    });
+    if (!pendingOrderNumberRef.current) {
+      pendingOrderNumberRef.current = generateOrderNumber();
+    }
 
-    // Ketentuan 4: Setelah pesanan berhasil disimpan, sistem menghasilkan nomor pesanan
-    // Ketentuan 5: Website membuka WhatsApp Business dengan nomor pesanan dan rincian pembelian
-    const waUrl = buildWhatsAppOrderMessage(savedOrder);
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
+    setIsSubmittingWa(true);
+    try {
+      const savedOrder = await createOrder({
+        orderNumber: pendingOrderNumberRef.current,
+        customerName: customerName.trim(),
+        customerPhone: customerPhone.trim(),
+        customerAddress: customerAddress.trim(),
+        voucherCode: appliedVoucher?.code || '',
+        items: selectedItems,
+        subtotal: selectedSubtotal,
+        shippingCost: finalShippingCost,
+        discount: voucherDiscount,
+        grandTotal: grandTotal,
+        paymentMethod: selectedPaymentMethod,
+        notes: orderNotes.trim()
+      });
 
-    // Hapus item yang dipesan dari keranjang belanja
-    selectedItems.forEach((item) => {
-      removeFromCart(item.cartItemId);
-    });
+      const waUrl = buildWhatsAppOrderMessage(savedOrder);
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
 
-    setShowWhatsAppModal(false);
-    setOrderSuccessData(savedOrder);
-    addToast(`Pesanan ${savedOrder.orderNumber} berhasil dibuat dengan status Menunggu Konfirmasi!`, 'success');
+      selectedItems.forEach((item) => {
+        removeFromCart(item.cartItemId);
+      });
+
+      pendingOrderNumberRef.current = '';
+      setShowWhatsAppModal(false);
+      setOrderSuccessData(savedOrder);
+      addToast(`Pesanan ${savedOrder.orderNumber} berhasil dibuat dengan status Menunggu Konfirmasi!`, 'success');
+    } catch (err) {
+      addToast(err?.message || 'Gagal menyimpan pesanan. Silakan periksa data & stok Anda.', 'error');
+    } finally {
+      setIsSubmittingWa(false);
+    }
   };
 
   const handleProceedToWebCheckout = () => {
@@ -219,8 +235,8 @@ const CartPage = () => {
           </div>
 
           {calculateTotalWeightInGrams(orderSuccessData.items) > 1000 && (
-            <WeightPreparationNotice 
-              totalWeightInGrams={calculateTotalWeightInGrams(orderSuccessData.items)} 
+            <WeightPreparationNotice
+              totalWeightInGrams={calculateTotalWeightInGrams(orderSuccessData.items)}
               style={{ textAlign: 'left', marginBottom: '20px' }}
             />
           )}
@@ -345,8 +361,8 @@ const CartPage = () => {
           {cartItems.map((item) => {
             const isAvailable = isProductActive(item.productId || item.product?.id);
             return (
-              <div 
-                key={item.cartItemId} 
+              <div
+                key={item.cartItemId}
                 className={`cart-item-row ${!isAvailable ? 'cart-item-unavailable' : ''}`}
                 style={!isAvailable ? { background: '#FFF8F8' } : {}}
               >
@@ -414,76 +430,76 @@ const CartPage = () => {
                   </div>
                 </div>
 
-              {/* Harga Satuan Sesuai Ukuran & Status Paketan */}
-              <div className="cart-unit-price" style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                {item.isPaketanApplied ? (
-                  <>
-                    <span style={{ textDecoration: 'line-through', color: '#9CA3AF', fontSize: '0.78rem' }}>
-                      {formatRupiah(item.regularPrice)}
-                    </span>
-                    <span style={{ color: '#16A34A', fontWeight: 800 }}>
-                      {formatRupiah(item.price)}
-                    </span>
-                    <span style={{ fontSize: '0.68rem', background: '#DCFCE7', color: '#15803D', padding: '1px 6px', borderRadius: '999px', fontWeight: 700, width: 'fit-content' }}>
-                      Harga Paketan
-                    </span>
-                  </>
-                ) : (
-                  <span>{formatRupiah(item.price)}</span>
-                )}
-              </div>
+                {/* Harga Satuan Sesuai Ukuran & Status Paketan */}
+                <div className="cart-unit-price" style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+                  {item.isPaketanApplied ? (
+                    <>
+                      <span style={{ textDecoration: 'line-through', color: '#9CA3AF', fontSize: '0.78rem' }}>
+                        {formatRupiah(item.regularPrice)}
+                      </span>
+                      <span style={{ color: '#16A34A', fontWeight: 800 }}>
+                        {formatRupiah(item.price)}
+                      </span>
+                      <span style={{ fontSize: '0.68rem', background: '#DCFCE7', color: '#15803D', padding: '1px 6px', borderRadius: '999px', fontWeight: 700, width: 'fit-content' }}>
+                        Harga Paketan
+                      </span>
+                    </>
+                  ) : (
+                    <span>{formatRupiah(item.price)}</span>
+                  )}
+                </div>
 
-              {/* Stepper Jumlah */}
-              <div className="cart-quantity-box" style={{ display: 'flex', justifyContent: 'center' }}>
-                <div className="quantity-stepper">
+                {/* Stepper Jumlah */}
+                <div className="cart-quantity-box" style={{ display: 'flex', justifyContent: 'center' }}>
+                  <div className="quantity-stepper">
+                    <button
+                      type="button"
+                      className="qty-btn"
+                      onClick={() => updateQuantity(item.cartItemId, item.quantity - 1)}
+                      disabled={item.quantity <= 1}
+                      aria-label="Kurangi kuantitas"
+                    >
+                      -
+                    </button>
+                    <input
+                      type="text"
+                      className="qty-input"
+                      value={item.quantity}
+                      readOnly
+                      aria-label="Kuantitas produk"
+                    />
+                    <button
+                      type="button"
+                      className="qty-btn"
+                      onClick={() => updateQuantity(item.cartItemId, item.quantity + 1)}
+                      disabled={item.quantity >= (item.maxStock ?? 0)}
+                      aria-label="Tambah kuantitas"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+
+                {/* Subtotal Item */}
+                <div className="cart-item-subtotal" style={{ textAlign: 'right' }}>
+                  {formatRupiah(item.price * item.quantity)}
+                </div>
+
+                {/* Hapus Item */}
+                <div style={{ textAlign: 'center' }}>
                   <button
                     type="button"
-                    className="qty-btn"
-                    onClick={() => updateQuantity(item.cartItemId, item.quantity - 1)}
-                    disabled={item.quantity <= 1}
-                    aria-label="Kurangi kuantitas"
+                    className="cart-delete-btn"
+                    onClick={() => removeFromCart(item.cartItemId)}
+                    title="Hapus camilan ini"
+                    aria-label="Hapus camilan ini"
                   >
-                    -
-                  </button>
-                  <input
-                    type="text"
-                    className="qty-input"
-                    value={item.quantity}
-                    readOnly
-                    aria-label="Kuantitas produk"
-                  />
-                  <button
-                    type="button"
-                    className="qty-btn"
-                    onClick={() => updateQuantity(item.cartItemId, item.quantity + 1)}
-                    disabled={item.quantity >= (item.maxStock ?? 0)}
-                    aria-label="Tambah kuantitas"
-                  >
-                    +
+                    <Trash2 size={18} />
                   </button>
                 </div>
               </div>
-
-              {/* Subtotal Item */}
-              <div className="cart-item-subtotal" style={{ textAlign: 'right' }}>
-                {formatRupiah(item.price * item.quantity)}
-              </div>
-
-              {/* Hapus Item */}
-              <div style={{ textAlign: 'center' }}>
-                <button
-                  type="button"
-                  className="cart-delete-btn"
-                  onClick={() => removeFromCart(item.cartItemId)}
-                  title="Hapus camilan ini"
-                  aria-label="Hapus camilan ini"
-                >
-                  <Trash2 size={18} />
-                </button>
-              </div>
-            </div>
-          );
-        })}
+            );
+          })}
         </div>
 
         {/* Kolom Kanan: Ringkasan Belanja & Opsi Checkout */}
@@ -611,7 +627,7 @@ const CartPage = () => {
           <button
             type="button"
             className="btn-checkout-wa"
-            onClick={() => setShowWhatsAppModal(true)}
+            onClick={openWhatsAppModal}
             disabled={selectedItemCount === 0}
           >
             <Phone size={19} />
@@ -781,8 +797,9 @@ const CartPage = () => {
                 type="button"
                 className="btn btn-whatsapp"
                 onClick={handleCheckoutViaWhatsApp}
+                disabled={isSubmittingWa}
               >
-                <Phone size={18} /> Simpan Pesanan & Buka WhatsApp
+                <Phone size={18} /> {isSubmittingWa ? 'Menyimpan Pesanan...' : 'Simpan Pesanan & Buka WhatsApp'}
               </button>
             </div>
           </div>

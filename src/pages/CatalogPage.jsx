@@ -2,7 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Info } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
-import { PRODUCTS_DATA, CATEGORIES, getActiveProducts } from '../data/productsData';
+import { getActiveCategories, getActiveProducts } from '../data/productsData';
 import '../styles/catalog.css';
 
 const CatalogPage = () => {
@@ -10,15 +10,17 @@ const CatalogPage = () => {
   const navigate = useNavigate();
 
   const [activeProducts, setActiveProducts] = useState(() => getActiveProducts());
+  const [categories, setCategories] = useState(() => getActiveCategories());
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('semua');
   const [sortBy, setSortBy] = useState('terkait');
   const [onlyFlashSale, setOnlyFlashSale] = useState(false);
 
-  // Dengarkan perubahan produk yang dilakukan oleh Admin
+  // Dengarkan perubahan produk yang dilakukan oleh Admin / Supabase sync
   useEffect(() => {
     const handleProductsUpdated = () => {
       setActiveProducts(getActiveProducts());
+      setCategories(getActiveCategories());
     };
     window.addEventListener('snakin_products_updated', handleProductsUpdated);
     window.addEventListener('storage', handleProductsUpdated);
@@ -115,7 +117,7 @@ const CatalogPage = () => {
         <main className="catalog-main">
           {/* Quick Category Filter Pills (Sangat Mudah Digunakan di HP & Layar Sentuh) */}
           <div className="catalog-category-tabs" aria-label="Filter Kategori Camilan">
-            {CATEGORIES.map((cat) => {
+            {categories.map((cat) => {
               const isSelected = selectedCategory === cat.id;
               return (
                 <button
@@ -191,7 +193,7 @@ const CatalogPage = () => {
                 <span>Hasil pencarian: "<strong>{searchQuery}</strong>" </span>
               )}
               {selectedCategory && selectedCategory !== 'semua' && (
-                <span>Kategori: <strong>{CATEGORIES.find(c => c.id === selectedCategory)?.name || selectedCategory}</strong> </span>
+                <span>Kategori: <strong>{categories.find(c => c.id === selectedCategory)?.name || selectedCategory}</strong> </span>
               )}
               <button 
                 type="button" 

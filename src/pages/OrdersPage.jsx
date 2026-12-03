@@ -49,15 +49,19 @@ const OrdersPage = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeStatusFilter, setActiveStatusFilter] = useState('semua');
   const [orders, setOrders] = useState([]);
+  const [isLoadingOrders, setIsLoadingOrders] = useState(true);
   const [copiedOrder, setCopiedOrder] = useState('');
 
-  // Muat data riwayat pesanan pelanggan
-  const loadOrders = useCallback(() => {
+  // Muat data riwayat pesanan pelanggan (async via RPC track_customer_orders)
+  const loadOrders = useCallback(async () => {
+    setIsLoadingOrders(true);
     try {
-      const data = getCustomerOrders(searchQuery);
-      setOrders(data);
+      const data = await getCustomerOrders(searchQuery);
+      setOrders(Array.isArray(data) ? data : []);
     } catch (err) {
       console.error('Error loading customer orders:', err);
+    } finally {
+      setIsLoadingOrders(false);
     }
   }, [searchQuery]);
 
@@ -158,7 +162,7 @@ const OrdersPage = () => {
           <input
             type="text"
             className="orders-search-input"
-            placeholder="Cari berdasarkan No. Pesanan (SNK-...) atau No. WhatsApp..."
+            placeholder="Masukkan No. Pesanan lengkap (SNK-...) atau No. WhatsApp lengkap..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             aria-label="Cari riwayat pesanan"
@@ -186,7 +190,13 @@ const OrdersPage = () => {
       </div>
 
       {/* Daftar Kartu Riwayat Pesanan */}
-      {filteredOrders.length === 0 ? (
+      {isLoadingOrders && orders.length === 0 ? (
+        <div className="orders-empty-card">
+          <div className="orders-empty-icon">⏳</div>
+          <h3 className="orders-empty-title">Memuat Status Pesanan...</h3>
+          <p className="orders-empty-desc">Sedang mengambil status pesanan terbaru Anda.</p>
+        </div>
+      ) : filteredOrders.length === 0 ? (
         <div className="orders-empty-card">
           <div className="orders-empty-icon">📦</div>
           <h3 className="orders-empty-title">

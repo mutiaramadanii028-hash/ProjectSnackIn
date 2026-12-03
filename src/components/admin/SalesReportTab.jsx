@@ -28,6 +28,8 @@ import { formatRupiah, PRODUCTS_DATA } from '../../data/productsData';
 import { calculateTotalWeightInGrams, formatWeightDisplay } from '../../utils/weightHelper';
 import { 
   ORDER_STATUS_MAP, 
+  STOCK_LOG_TYPE_META,
+  normalizeStockLogType,
   normalizeOrderStatus, 
   maskPhoneNumber, 
   maskAddressToInitials, 
@@ -49,7 +51,7 @@ const PERIOD_OPTIONS = [
   { id: 'kustom', label: 'Pilih Tanggal Sendiri' }
 ];
 
-const SalesReportTab = ({ ordersList = [], onRefreshData }) => {
+const SalesReportTab = ({ ordersList = [], stockLogs = [], onRefreshData }) => {
   const { addToast } = useToast();
 
   // State Filter Periode
@@ -1031,6 +1033,75 @@ const SalesReportTab = ({ ordersList = [], onRefreshData }) => {
                         >
                           <Eye size={13} /> Detail
                         </button>
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Ringkasan Mutasi Stok Terbaru (Sinkron dengan Riwayat Stok: KELUAR / PENGEMBALIAN / PENYESUAIAN) */}
+      <div className="report-table-card" style={{ marginTop: '20px' }}>
+        <div className="report-card-header">
+          <div>
+            <span className="report-card-title">Mutasi Stok Terbaru ({stockLogs.length})</span>
+            <div className="report-card-subtitle">
+              Log mutasi stok otomatis dari konfirmasi/pembatalan pesanan dan penyesuaian admin.
+            </div>
+          </div>
+        </div>
+        <div style={{ overflowX: 'auto' }}>
+          <table className="admin-data-table">
+            <thead>
+              <tr>
+                <th>Waktu</th>
+                <th>Tipe</th>
+                <th>Produk</th>
+                <th>No. Pesanan</th>
+                <th>Perubahan</th>
+              </tr>
+            </thead>
+            <tbody>
+              {stockLogs.length === 0 ? (
+                <tr>
+                  <td colSpan={5} style={{ textAlign: 'center', padding: '24px 16px', color: '#888' }}>
+                    Belum ada catatan mutasi stok.
+                  </td>
+                </tr>
+              ) : (
+                stockLogs.slice(0, 10).map((log) => {
+                  const normType = normalizeStockLogType(log.type);
+                  const meta = STOCK_LOG_TYPE_META[normType] || STOCK_LOG_TYPE_META.PENYESUAIAN;
+                  return (
+                    <tr key={log.id}>
+                      <td style={{ fontSize: '0.78rem', color: '#666' }}>
+                        {log.timestamp ? formatOrderDate(log.timestamp) : '-'}
+                      </td>
+                      <td>
+                        <span style={{
+                          display: 'inline-block',
+                          padding: '2px 8px',
+                          borderRadius: '12px',
+                          fontSize: '0.72rem',
+                          fontWeight: 800,
+                          color: meta.color,
+                          background: meta.background,
+                          border: `1px solid ${meta.borderColor}`
+                        }}>
+                          {normType}
+                        </span>
+                      </td>
+                      <td style={{ fontSize: '0.84rem' }}>
+                        <strong>{log.productName}</strong> ({log.size})
+                      </td>
+                      <td style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--snak-red)' }}>
+                        {log.orderNumber || '-'}
+                      </td>
+                      <td style={{ fontSize: '0.82rem' }}>
+                        {log.stockBefore} → <strong>{log.stockAfter}</strong> bks
                       </td>
                     </tr>
                   );

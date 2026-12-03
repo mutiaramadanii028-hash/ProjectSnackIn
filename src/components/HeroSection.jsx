@@ -1,11 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  ShoppingBag, 
-  Phone, 
-  ArrowRight, 
-  Heart, 
-  Truck, 
+import {
+  ShoppingBag,
+  Phone,
+  ArrowRight,
+  Heart,
+  Truck,
   Star,
   Sparkles
 } from 'lucide-react';
@@ -34,8 +34,8 @@ const HeroSection = () => {
           </div>
 
           <p className="hero-body-text">
-            Sensasi camilan renyah, gurih, dan pedas nagih khas nusantara. 
-            Dibalut bumbu cabai asli dan daun jeruk segar melimpah. 
+            Sensasi camilan renyah, gurih, dan pedas nagih khas nusantara.
+            Dibalut bumbu cabai asli dan daun jeruk segar melimpah.
             Kemasan standing pouch kedap udara mulai <strong>Rp5.000</strong>!
           </p>
 

@@ -15,7 +15,7 @@ import {
   ShieldCheck 
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
-import { STORE_INFO, CATEGORIES } from '../data/productsData';
+import { STORE_INFO, getActiveCategories } from '../data/productsData';
 import SnakLogo from './SnakLogo';
 import '../styles/navbar.css';
 
@@ -24,6 +24,7 @@ const Navbar = () => {
   const location = useLocation();
   const { totalItemCount } = useCart();
 
+  const [categories, setCategories] = useState(() => getActiveCategories());
   const [searchKeyword, setSearchKeyword] = useState('');
   const [isCategoryOpen, setIsCategoryOpen] = useState(false);
   const [isProductOpen, setIsProductOpen] = useState(false);
@@ -43,6 +44,13 @@ const Navbar = () => {
     const q = params.get('q');
     if (q) setSearchKeyword(q);
   }, [location.search]);
+
+  // Sinkronkan hitungan kategori dinamis saat katalog dari Supabase dimuat/diperbarui
+  useEffect(() => {
+    const syncCategories = () => setCategories(getActiveCategories());
+    window.addEventListener('snakin_products_updated', syncCategories);
+    return () => window.removeEventListener('snakin_products_updated', syncCategories);
+  }, []);
 
   // Handle klik di luar dropdown menu (desktop & mobile)
   useEffect(() => {
@@ -307,7 +315,7 @@ const Navbar = () => {
 
               {isCategoryOpen && (
                 <div className="nav-dropdown-card">
-                  {CATEGORIES.map((cat) => (
+                  {categories.map((cat) => (
                     <button
                       key={cat.id}
                       type="button"
@@ -405,7 +413,7 @@ const Navbar = () => {
             </button>
             {isMobileCategoryOpen && (
               <div className="mobile-dropdown-card">
-                {CATEGORIES.map((cat) => (
+                {categories.map((cat) => (
                   <button
                     key={cat.id}
                     type="button"

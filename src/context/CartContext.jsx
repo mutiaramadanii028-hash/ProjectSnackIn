@@ -1,5 +1,10 @@
 import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
-import { VOUCHERS, isProductActive, getActiveProducts } from '../data/productsData';
+import {
+  getActiveVouchers,
+  isProductActive,
+  getActiveProducts,
+  fetchCatalogFromSupabase
+} from '../data/productsData';
 import { useToast } from './ToastContext';
 import { calculateTotalWeightInGrams, isOverWeightLimit, formatWeightDisplay, parseWeightInGrams } from '../utils/weightHelper';
 
@@ -19,10 +24,11 @@ const syncCartItemsWithProducts = (items) => {
       const freshProd = activeProds.find((p) => p.id === pid || p.slug === pid);
       if (!freshProd) return item;
       const sizeObj = freshProd.sizeVariants?.find((s) => s.size === item.size);
-      if (!sizeObj) return { ...item, product: freshProd };
+      if (!sizeObj) return { ...item, productId: freshProd.id, product: freshProd };
       const freshMaxStock = Number(sizeObj.stock) || 0;
       return {
         ...item,
+        productId: freshProd.id,
         product: freshProd,
         regularPrice: sizeObj.price,
         bundlePrice: sizeObj.bundlePrice || null,
@@ -49,6 +55,11 @@ export const CartProvider = ({ children }) => {
 
   const [appliedVoucher, setAppliedVoucher] = useState(null);
   const [, setProductVersion] = useState(0);
+
+  // Muat katalog terbaru dari Supabase saat aplikasi pertama kali dibuka
+  useEffect(() => {
+    fetchCatalogFromSupabase();
+  }, []);
 
   // Dengarkan perubahan status produk dari Admin & sinkronkan keranjang jika ada produk yang dihapus/diubah
   useEffect(() => {
@@ -211,7 +222,7 @@ export const CartProvider = ({ children }) => {
 
   // Pasang voucher diskon
   const applyVoucher = (code) => {
-    const voucher = VOUCHERS.find(
+    const voucher = getActiveVouchers().find(
       (v) => v.code.toUpperCase() === code.trim().toUpperCase()
     );
 

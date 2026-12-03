@@ -1,25 +1,25 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { 
-  Star, 
-  ShoppingCart, 
-  ShieldCheck, 
-  Truck, 
-  ArrowLeft, 
-  ChevronRight, 
-  Check, 
-  Info, 
-  Phone, 
-  Package, 
-  Clock, 
+import {
+  Star,
+  ShoppingCart,
+  ShieldCheck,
+  Truck,
+  ArrowLeft,
+  ChevronRight,
+  Check,
+  Info,
+  Phone,
+  Package,
+  Clock,
   Award,
-  AlertTriangle 
+  AlertTriangle
 } from 'lucide-react';
-import { 
-  PRODUCTS_DATA, 
-  STORE_INFO, 
-  formatRupiah, 
-  getProductSizeImage, 
+import {
+  PRODUCTS_DATA,
+  STORE_INFO,
+  formatRupiah,
+  getProductSizeImage,
   getProductMainImage,
   getActiveProducts
 } from '../data/productsData';
@@ -366,8 +366,8 @@ const ProductDetailPage = () => {
                     {isPaketanActive
                       ? '🎁 Harga Paketan Aktif (≥2 bks)'
                       : currentSizeObj
-                      ? currentSizeObj.badge || `Porsi ${selectedSizeName}`
-                      : 'Pilih Ukuran di Bawah'}
+                        ? currentSizeObj.badge || `Porsi ${selectedSizeName}`
+                        : 'Pilih Ukuran di Bawah'}
                   </span>
                 </div>
 
@@ -516,8 +516,8 @@ const ProductDetailPage = () => {
               {!selectedSizeName
                 ? 'Pilih Ukuran Dahulu'
                 : isOutOfStock
-                ? 'Stok Habis'
-                : 'Tambah ke Keranjang'}
+                  ? 'Stok Habis'
+                  : 'Tambah ke Keranjang'}
             </button>
 
             <button
