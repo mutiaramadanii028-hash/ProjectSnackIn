@@ -782,6 +782,54 @@ export const cancelOrderByAdmin = async (orderNumber, onStockRestored = null) =>
 };
 
 /**
+ * Hapus data pesanan pelanggan oleh Admin secara permanen (cascades order_items)
+ */
+export const deleteOrderByAdmin = async (orderNumber) => {
+  if (!orderNumber) {
+    throw new Error('Nomor pesanan wajib diisi.');
+  }
+
+  if (isSupabaseConfigured && supabase) {
+    const { data, error } = await supabase
+      .from('orders')
+      .delete()
+      .eq('order_number', orderNumber)
+      .select('id');
+
+    if (error) {
+      throw new Error(error.message || 'Gagal menghapus pesanan pelanggan.');
+    }
+    if (!data || data.length === 0) {
+      throw new Error(`Pesanan ${orderNumber} tidak ditemukan atau tidak dapat dihapus.`);
+    }
+
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(
+        new CustomEvent('snakin_orders_updated', {
+          detail: { action: 'deleted', orderNumber }
+        })
+      );
+    }
+
+    return { deleted: true, orderNumber };
+  }
+
+  const raw = localStorage.getItem(ORDERS_STORAGE_KEY);
+  const orders = raw ? JSON.parse(raw) : [];
+  const filtered = orders.filter((o) => o.orderNumber !== orderNumber);
+  localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(filtered));
+
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(
+      new CustomEvent('snakin_orders_updated', {
+        detail: { action: 'deleted', orderNumber }
+      })
+    );
+  }
+  return { deleted: true, orderNumber };
+};
+
+/**
  * Format pesan WhatsApp Business lengkap dengan Nomor Pesanan & Status
  */
 export const buildWhatsAppOrderMessage = (order) => {

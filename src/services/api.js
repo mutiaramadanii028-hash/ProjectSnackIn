@@ -20,6 +20,7 @@ import {
   STOCK_LOG_TYPES,
   confirmOrderByAdmin,
   cancelOrderByAdmin,
+  deleteOrderByAdmin,
   updateOrderStatus as updateOrderStatusService
 } from './orderService';
 
@@ -398,6 +399,15 @@ export const apiService = {
       ...res,
       status: newStatus,
       message: `Status pesanan ${orderNumber} berhasil diperbarui menjadi "${newStatus}".`
+    };
+  },
+
+  async deleteOrder(orderNumber) {
+    const res = await deleteOrderByAdmin(orderNumber);
+    return {
+      success: true,
+      ...res,
+      message: `Data pesanan ${orderNumber} berhasil dihapus.`
     };
   },
 

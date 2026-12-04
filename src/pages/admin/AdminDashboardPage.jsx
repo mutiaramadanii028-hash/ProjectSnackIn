@@ -67,6 +67,7 @@ const AdminDashboardPage = () => {
   const [productsList, setProductsList] = useState([]);
   const [categoriesList, setCategoriesList] = useState([]);
   const [ordersList, setOrdersList] = useState([]);
+  const [deletingOrderNumber, setDeletingOrderNumber] = useState(null);
   const [stockLogs, setStockLogs] = useState([]);
   const [, setStoreData] = useState(null);
 
@@ -239,6 +240,37 @@ const AdminDashboardPage = () => {
 
   const handleCancelOrder = async (orderNumber) => {
     return handleUpdateOrderStatus(orderNumber, 'Pesanan Dibatalkan');
+  };
+
+  const handleDeleteOrder = async (order) => {
+    if (!order?.orderNumber) return;
+    const customerLabel = order.customerName || 'pelanggan ini';
+    const hasActiveDeductedStock =
+      Boolean(order.stockDeducted) &&
+      !order.stockRestored &&
+      order.status !== 'Pesanan Selesai';
+    const stockNote = hasActiveDeductedStock
+      ? '\n\nCatatan: Stok yang sudah terpotong tidak otomatis dikembalikan jika langsung dihapus. Ubah ke "Pesanan Dibatalkan" dulu jika stok ingin dikembalikan.'
+      : '';
+
+    if (
+      !window.confirm(
+        `Yakin ingin menghapus data pesanan "${customerLabel}" (#${order.orderNumber}) secara permanen?${stockNote}`
+      )
+    ) {
+      return;
+    }
+
+    setDeletingOrderNumber(order.orderNumber);
+    try {
+      const res = await apiService.deleteOrder(order.orderNumber);
+      setOrdersList((prev) => prev.filter((o) => o.orderNumber !== order.orderNumber));
+      addToast(res?.message || `Pesanan ${order.orderNumber} berhasil dihapus.`, 'info');
+    } catch (err) {
+      addToast(err?.message || 'Gagal menghapus pesanan pelanggan.', 'error');
+    } finally {
+      setDeletingOrderNumber(null);
+    }
   };
 
   // -----------------------------------------------------------------
@@ -930,6 +962,32 @@ const AdminDashboardPage = () => {
                                 >
                                   <Phone size={12} /> Chat Pelanggan via WA
                                 </a>
+
+                                <button
+                                  type="button"
+                                  disabled={deletingOrderNumber === order.orderNumber}
+                                  onClick={() => handleDeleteOrder(order)}
+                                  className="btn btn-sm"
+                                  style={{
+                                    background: '#FEE2E2',
+                                    color: '#B91C1C',
+                                    border: '1px solid #FECACA',
+                                    fontSize: '0.72rem',
+                                    padding: '5px 8px',
+                                    borderRadius: '6px',
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    gap: '5px',
+                                    fontWeight: 700,
+                                    cursor: deletingOrderNumber === order.orderNumber ? 'not-allowed' : 'pointer',
+                                    opacity: deletingOrderNumber === order.orderNumber ? 0.65 : 1
+                                  }}
+                                  title={`Hapus data pesanan pelanggan ${order.customerName} (${order.orderNumber})`}
+                                >
+                                  <Trash2 size={12} />{' '}
+                                  {deletingOrderNumber === order.orderNumber ? 'Menghapus...' : 'Hapus Pelanggan'}
+                                </button>
                               </div>
                             </div>
                           </td>
